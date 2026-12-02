@@ -1,66 +1,79 @@
 # SkillSwap Campus
 
-**校园技能互助与预约履约平台** · Web 编程课程期末大作业 · 题目Ⅰ（3 人小组）
+校园技能互助与预约履约平台 · Web 编程课程期末大作业 · 题目Ⅰ · 三人小组。
 
-> 当前状态：**V0.1 项目初始化（scaffold）**，尚未通过 Codex 的开发前审查，业务功能尚未实现。严禁将占位页或种子数据当作已完成的产品。
+当前处于**正式业务开发前的公共工程基线**：共享类型、统一 API、MSW、演示身份、路由接缝和测试设施已准备。三个业务模块仍为占位入口，不代表最终产品或两条 UI 业务流程已完成。实际检查记录见 [docs/VALIDATION.md](docs/VALIDATION.md)。
 
-## MVP
+## 产品范围
 
-学生发布可以提供的技能（offer）或希望得到的帮助（need）；其他学生申请预约，作者接受后双方完成互助，由实际需求者确认并评价。无真实支付、无即时聊天、无强制双向交换。
+- 流程 A：甲发布 offer → 乙申请 → 甲接受 → 乙完成并评价 → 历史。
+- 流程 B：乙发布 need → 甲回应 → 乙接受 → 乙完成并评价 → 历史。
+- 不做真实支付、聊天、强制双向交换、仲裁或复杂审批。唯一产品方案为 docs/reference 中 V1.1；原始课程文件与设计文档保持不变。
 
-- **流程 A：** 技能提供 → 浏览 → 申请 → 接受 → 完成 → 评价 → 历史。
-- **流程 B：** 发布求助 → 回应 → 接受 → 完成 → 评价 → 历史。
+## 安装与运行
 
-## 开发准备
-
-需要 Node.js 20+、npm、Git。首次运行：
+推荐 Node.js 24 LTS（也支持 22.12+；精确范围见 package.json）、npm、Git。
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址。首次运行后还应执行：
+按终端地址访问。首次安装浏览器后运行检查：
 
 ```bash
-npm run typecheck
-npm run lint
-npm run format:check
-npm run test
-npm run build
 npx playwright install chromium
+npm run check
+npm run test:coverage
 npm run test:e2e
 ```
 
-**注意：本文件包创建环境无法访问 npm registry，因此未安装依赖、没有 `package-lock.json`，以上检查必须在本机安装依赖后由 Codex 实际运行；不能将它们视为已验证通过。** 首次成功安装后请提交 `package-lock.json`，后续使用 `npm ci`。
-
-## 三人独立开发
-
-| 成员 | 业务模块 | 目录 | 跨模块工作 |
-| --- | --- | --- | --- |
-| A | 技能供需发布/探索 | `src/features/listings/` | UI 规范、公共组件 |
-| B | 匹配和预约 | `src/features/booking/` | 统一 API、MSW 模拟数据 |
-| C | 履约与评价 | `src/features/fulfillment/` | 单测/E2E 设施、持续集成与部署 |
-
-`main` 保持稳定，`develop` 进行日常集成，成员分支为 `feature/listings`、`feature/booking`、`feature/fulfillment`。更改共享数据契约前在群内说明并同步 `CONTRACT.md`，**不需要签名或书面审批**。
-
-## 资料与指导
-
-- `docs/reference/`：课程 PPT、V1.1 精简方案（唯一有效的产品方案；V1.0 已废弃）。
-- `CONTRACT.md`：公共数据、状态、路由和 API 约束（当前草案，待 Codex 审查）。
-- `AGENTS.md`：Codex 项目级指令。
-- `docs/tasks/`：A/B/C 独立开发任务。
-- `docs/CODEX_START.md`：审查与后续执行顺序。
-
-## Git 远程仓库
-
-本压缩包内包含已经初始化的**本地 Git 仓库**和初始提交，远程仓库需要在 GitHub/Gitee 创建一个**空仓库**（名称建议 `skillswap-campus`，不勾选初始化 README）。然后在项目目录执行：
+Playwright 自动构建并启动生产预览，不复用已有服务。开发功能前先读 [CONTRACT.md](CONTRACT.md)。生成的依赖、dist、覆盖率和浏览器报告均不提交；package-lock.json 提交并用 npm ci 安装。
 
 ```bash
-git remote add origin https://gitee.com/<用户名>/skillswap-campus.git
-# 或 GitHub: git remote add origin https://github.com/<用户名>/skillswap-campus.git
-git push -u origin main
-git push -u origin develop
+npm run build
+npm run preview -- --host 127.0.0.1
 ```
 
-上面两条 remote 命令只能选一条。不要把旧的 WebTodoW7/W13 项目当作此项目基础，也不要覆盖旧仓库。
+开发和生产预览**均默认启用 MSW**。数据只存在当前标签页内存，同页切换身份共享，刷新恢复种子，不同标签页/设备不共享。不是真实登录或数据库。静态部署需要 HTTPS，并为 BrowserRouter 设置所有非静态页面回退 index.html；public/mockServiceWorker.js 须原样提供。最终在线部署与真实 UI 流程验收由业务集成后完成，不能用本地 preview 代替。
+
+## 三人并行开发
+
+| 成员 | 分支                | 文件归属                    | 跨模块工程责任（在已完成公共基础上持续维护） |
+| ---- | ------------------- | --------------------------- | -------------------------------------------- |
+| A    | feature/skills      | src/features/listings/**    | UI 规范、公共组件与响应式                    |
+| B    | feature/matching    | src/features/booking/**     | 共享 API/Mock 契约与错误反馈维护             |
+| C    | feature/fulfillment | src/features/fulfillment/** | 测试/CI 维护、最终部署与在线验证             |
+
+main 是验证过的稳定基线，develop 用于集成。三个 feature 分支从统一 develop 基线开始。公共基础已直接完成，A/C 无需等 B 写 API，A/B 无需等 C 搭测试。不要为了登记路由修改同一个 App.tsx；公共壳已通过插槽组合各模块入口。
+
+任务、接口、固定种子 ID 与验收条件：
+
+- [A：技能供需](docs/tasks/A-listings.md)
+- [B：匹配预约](docs/tasks/B-booking.md)
+- [C：履约评价](docs/tasks/C-fulfillment.md)
+- [API 与独立模拟数据](src/shared/api/README.md)
+
+使用共享上下文调用 API，处理 loading/empty/error，并在组件卸载或身份切换时忽略旧请求：
+
+```tsx
+import { useApi, useSession } from '../../shared/session';
+
+const api = useApi();
+const { activeUserId } = useSession();
+// 例如事件处理器中：const result = await api.getListing(listingId);
+// result.ok 为 false 时显示 result.error.message，禁止假装成功。
+```
+
+当前已有占位入口，不要提前取消 e2e/smoke.spec.ts 中两条完整 UI 业务流程的 skip。完成实际页面后再补真实点击、表单、状态和历史断言。
+
+## 审查与证据
+
+- [开发前审查与执行计划](docs/PREPARATION_REVIEW.md)
+- [公共契约](CONTRACT.md)
+- [实际验证记录](docs/VALIDATION.md)
+- [Skills 检查与来源](docs/SKILLS.md)
+- [后续执行顺序](docs/CODEX_START.md)
+- [GitHub 仓库与协作](docs/REMOTE_REPO.md)
+
+课程最终还需在线 URL、八章小组文档、个人报告、真实 ACU/关键 ADR 与答辩；这些不能由公共基线测试通过替代，也不虚构成员贡献。

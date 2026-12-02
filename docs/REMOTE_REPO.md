@@ -1,26 +1,44 @@
-# 对应远程仓库的创建与首次推送
+# GitHub 仓库与分支协作
 
-## Gitee（与之前的 Web 课程作业仓库保持同一平台）
-1. 登录 Gitee，打开 https://gitee.com/projects/new 创建一个**空仓库**。
-2. 建议：仓库名 `skillswap-campus`；描述 `SkillSwap Campus - Web 编程三人期末大作业`；按需要选择私有/公开；**不要初始化 README 或 .gitignore**。
-3. 在本目录执行：
+仓库已创建为 [DakerDack/skillswap-campus](https://github.com/DakerDack/skillswap-campus)，类型 Private，默认分支 main。`origin` 为 `https://github.com/DakerDack/skillswap-campus.git`。不要再次创建同名仓库、执行 `git init` 或重复添加 origin。
+
+## 分支关系
+
+| 分支                  | 用途                                 |
+| --------------------- | ------------------------------------ |
+| `main`                | 保存验证过的稳定基线和后续可演示版本 |
+| `develop`             | 三人日常集成                         |
+| `feature/skills`      | A：`src/features/listings/**`        |
+| `feature/matching`    | B：`src/features/booking/**`         |
+| `feature/fulfillment` | C：`src/features/fulfillment/**`     |
+
+首次准备时五个分支基于同一初始化提交 `867af7de11a591ea12d3062a1065cbd3d9d2b6d6`。本次公共基线提交、推送和远程核验以 [VALIDATION.md](VALIDATION.md) 为准；三人开工前应取得同一 develop 基线。V1.1 附件中的旧名 feature/listings、feature/booking 已由本次明确要求替换，业务目录保持不变。
+
+## 首次取用公共基线
+
+成员取得仓库访问权限后，在干净工作区执行；以下用 A 为例，B/C 改为自己的分支：
 
 ```bash
-git remote add origin https://gitee.com/<你的账号>/skillswap-campus.git
-git push -u origin main
-git push -u origin develop
+git remote -v
+git fetch origin
+git switch develop
+git merge --ff-only origin/develop
+git switch feature/skills
+git merge --ff-only develop
 ```
 
-## GitHub（如果想使用已连接的 GitHub 账号）
-1. 登录 https://github.com/new ，创建一个**空仓库** `skillswap-campus`。
-2. 不要初始化 README / .gitignore / License。
-3. 在本目录执行：
+以上是 feature 尚无独立业务提交时的快进步骤。若已有独立提交导致无法快进，保留成果并正常合并最新 develop、处理冲突；不要为追求相同 SHA 使用 reset、删除分支或强制推送。也不要新建第二个项目覆盖当前目录。
 
-```bash
-git remote add origin https://github.com/<你的账号>/skillswap-campus.git
-git push -u origin main
-git push -u origin develop
-```
+## 提交与集成
 
-## 注意
-以上二选一；若已有 origin 请不要重复执行 `git remote add`，先检查 `git remote -v`。三位成员加入仓库后各自使用 feature 分支并行开发。旧项目 `web-todo-v2` 不涉及本次项目。
+- 各人运行公共检查和本模块测试后，正常推送自己的 feature 分支；每完成一个可运行小功能就集成 develop。
+- 共享类型、API、状态与路由变更先说明受影响模块并同步契约；无需复杂审批表。不要将他人的模块重写为自己的实现。
+- 集成时检查两条主流程和异常路径；通过后再更新 main。测试输出、提交和本人判断保留为课程证据，不能代写个人贡献。
+
+## 认证与网络排查
+
+`gh auth status` 与 Git Credential Manager 保存的 Git 凭据是两套状态。gh 未单独登录不等于 Git 凭据失效；可用 `git credential-manager github list` 查看已保存账号，不输出令牌。账号归属应先通过认证验证，不猜测组织或换账号绕过权限。
+
+本机此前已启用 Windows 代理 `127.0.0.1:7890`，Git 直连曾超时/被重置。只有确认该代理仍可用时，才可对单次命令使用 `git -c http.proxy=http://127.0.0.1:7890 fetch origin`；这不是所有成员的统一配置，不写进全局或仓库配置。不关闭 TLS 校验，不提交环境密钥。
+
+旧 Todo/W13、web-todo-v2 等仓库不属于本项目范围。

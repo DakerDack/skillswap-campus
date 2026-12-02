@@ -1,39 +1,75 @@
-# SkillSwap Campus / 公共契约（待 Codex 最终审查）
+# SkillSwap Campus / 公共契约 v1
 
-**状态：DRAFT**。以下约定以课程 PPT 和 V1.1 为依据；Codex 审查后确认并冻结，再进入三人并行开发。
+**状态：公共开发基线已确定。** 类型、Mock 和模块接缝可并行使用，不表示三个业务模块已实现或课程项目已验收。产品范围以 V1.1 为准。变更签名时同步本文件、类型、Mock 和受影响测试，无需签字审批。
 
-## 1. 一条核心业务
-- 只有 `Listing` 技能供需帖子（offer/need）、`Booking` 预约和 `Review` 评价三条业务关联线。
-- 不做真实支付、即时聊天或强制双向交换。
-- 演示账号为甲/乙两个虚构身份，不等于真正的用户认证。
+## 范围与角色
 
-## 2. 数据类型
-`src/shared/contracts/index.ts` 中的 User、Listing、Booking、Review。由统一 API 返回 `ApiResult<T>`：
-- 成功：`{ ok: true, data: ... }`
-- 失败：`{ ok: false, error: { code, message } }`
-- 错误码：`INVALID_INPUT / NOT_FOUND / FORBIDDEN / CONFLICT / INVALID_STATE / NETWORK_ERROR`。
+- 仅 User、Listing（offer/need）、Booking、Review；无真实支付、聊天、仲裁、推荐算法或强制双向交换。
+- 两个虚构身份 demo-a、demo-b，通过 useSession() 共享，useApi() 获取当前身份的客户端。身份切换不是注册登录或安全认证。
+- API 使用 X-Demo-User，由 createApi(getActorId) 在请求时读取。Mock 仅接受已知身份，请求体不得冒认 owner/author。未来真实服务须由服务端会话决定身份，不能信任此头。
+- senderId 是申请者，receiverId 是帖子作者。offer：provider=receiver、consumer=sender；need：provider=sender、consumer=receiver。创建时保存 providerId、consumerId，避免各模块反向推断。
+- 帖子的 kind、ownerId 创建后不变。作者可编辑文字、分类或上下架；下架不改变已有预约。
 
-## 3. 订单状态
-- `PENDING` → `ACCEPTED` / `REJECTED` / `CANCELLED`
-- `ACCEPTED` → `COMPLETED` / `CANCELLED`
-- 不能从终态重新编辑、完成或评价。
-- 只有 Listing 作者能接受/拒绝申请；用户不能申请自己的帖子。
-- 实际需求者：offer → 预约发起人；need → 帖子作者；只有实际需求者能确认完成并评价。
-- 每个预约固定 60 分钟；接受预约时检查同一服务提供者的时段冲突。
-- 正式实现前 Codex 必须审查：时间模型、重复预约判定、权限身份传入方式、持久化范围和请求失败处理。
+## 数据与公共客户端
 
-## 4. 固定路由
-`/`、`/explore`、`/publish`、`/listings/:id`、`/bookings`、`/bookings/:id`、`/profile`、`*`。
+实体和 SkillSwapApi 完整签名在 src/shared/contracts/index.ts。所有方法异步返回 ApiResult<T>：成功 { ok: true, data }；失败 { ok: false, error: { code, message } }。列表返回数组，不增加分页。
 
-## 5. API 方法（待确定具体参数签名）
-- A：`listListings`、`getListing`、`createListing`、`updateListing`
-- B：`createBooking`、`respondBooking`、`cancelBooking`
-- C：`listMyBookings`、`getBooking`、`completeBooking`、`createReview`、`listReviews`
+| 方法                         | HTTP /api 路径              | 返回      |
+| ---------------------------- | --------------------------- | --------- |
+| listListings(filters?)       | GET /listings               | Listing[] |
+| getListing(id)               | GET /listings/:id           | Listing   |
+| createListing(input)         | POST /listings              | Listing   |
+| updateListing(id, input)     | PATCH /listings/:id         | Listing   |
+| createBooking(input)         | POST /bookings              | Booking   |
+| respondBooking(id, decision) | POST /bookings/:id/respond  | Booking   |
+| cancelBooking(id)            | POST /bookings/:id/cancel   | Booking   |
+| listMyBookings({ status }?)  | GET /bookings               | Booking[] |
+| getBooking(id)               | GET /bookings/:id           | Booking   |
+| completeBooking(id)          | POST /bookings/:id/complete | Booking   |
+| createReview(input)          | POST /reviews               | Review    |
+| listReviews(listingId)       | GET /reviews?listingId=...  | Review[]  |
 
-正式开发**必须先补齐完整参数和返回类型**。本初始仓库故意没有将不明确的参数签名伪装成已冻结契约。
+ListingFilters 支持 kind、category（精确）、query（标题/描述包含，忽略大小写）、ownerId。默认只返回上架帖子；ownerId 等于当前身份时包含自己的下架帖子。下架详情仅作者可访问。category 为非空文本，不增加分类字典。
 
-## 6. 变更规则
-- A/B/C 各自在自己的模块内独立开发，引用 `src/shared/contracts` 与 `src/shared/api`。
-- 公共契约变动必须通知受影响成员，并更新本文件；不要直接绕过公共 API 改别人的实现。
-- 开发早期可以使用 MSW 内存 Mock；上线时务必说明模拟数据的作用域及重置行为。
-- 真实业务 E2E 必须等功能实现后执行并记录结果；不能把占位路由通过当作业务通过。
+文字去掉首尾空白；title/category/description 和评价 comment 不得为空；rating 为 1–5 整数。预约 message 可为空。非法类型、未知/不可变字段和非法 JSON 返回 INVALID_INPUT。普通网络异常、非 JSON/不符合信封的响应由客户端转换为 NETWORK_ERROR，不直接抛给页面。
+
+| 错误码        | HTTP       | 场景                                   |
+| ------------- | ---------- | -------------------------------------- |
+| INVALID_INPUT | 400        | 类型、空白、评分、时区、日期或决策非法 |
+| FORBIDDEN     | 403        | 未知演示身份、越权、申请自己的帖子     |
+| NOT_FOUND     | 404        | 资源不存在                             |
+| CONFLICT      | 409        | 重复有效预约、时段冲突、重复评价       |
+| INVALID_STATE | 409        | 非法状态转换、下架帖子不能新约         |
+| NETWORK_ERROR | 客户端产生 | 网络、响应解析或信封错误               |
+
+## 时间与状态
+
+V1.1 硬约束是每次 60 分钟、接受时检查同一提供者冲突。以下是填补歧义的公共实现约定：
+
+- scheduledAt 为有效的带 Z 或 ±HH:mm 时区的日期时间，新申请必须在未来，存储为 UTC ISO；展示按浏览器本地时区。没有改期 API，需要取消后重约。
+- 服务区间 [start, start+60min)；端点相邻不冲突。接受时只与同一 provider 的其他 ACCEPTED 预约比较，不增加需求者冲突规则。
+- 同一 sender、listing、UTC 开始时刻有 PENDING/ACCEPTED 时，不得重复申请，返回 CONFLICT；终态后可重新申请。
+- PENDING → ACCEPTED / REJECTED / CANCELLED；仅 receiver 接受或拒绝；PENDING 仅 sender 能取消。
+- ACCEPTED → COMPLETED / CANCELLED；双方可取消；只有 consumer 可完成。不增加必须等到结束时刻的演示等待。
+- COMPLETED/REJECTED/CANCELLED 为终态，不可再次转换。仅 COMPLETED 的 consumer 可评价，每预约至多一条，authorId 从身份生成。
+- listMyBookings 和 getBooking 仅返回本人参与的预约。评价可按 listingId 公开浏览。
+
+## Mock 与独立数据
+
+浏览器和 Node 测试共用 MSW handlers；应用渲染前等待 worker 启动。开发、生产预览均默认启用 Mock。静态站须 HTTPS（localhost 可 HTTP），不能让 /api 请求泄漏到真实网络。
+
+数据仅存在**当前标签页的 JavaScript 内存**：同页切换身份共享；刷新恢复种子；不同标签页、浏览器、设备互不共享。没有数据库、localStorage、多设备同步。测试每例创建/重置独立 store，不依赖运行顺序。固定 ID 和成员用法见 src/shared/api/README.md。
+
+## 页面接缝与归属
+
+- A：src/features/listings/**，ExplorePage、PublishPage、ListingDetailPage、MyListingsPanel。
+- B：src/features/booking/**，BookingRequest（listingId prop）、BookingActions（bookingId、onChanged props）。接受/拒绝/取消成功后调用 onChanged()，通知父详情重新读取数据。
+- C：src/features/fulfillment/**，BookingsPage、BookingDetailPage、BookingHistoryPanel。
+- /listings/:id：公共路由把 B 的 BookingRequest 注入 A 的 ListingDetailPage.bookingRequest 插槽。
+- /bookings/:id：公共路由通过 bookingActions(onChanged) 渲染函数注入 B 的 BookingActions。C 将自身 reload 函数传入插槽；B mutation 成功调用后，C 重新读取预约，避免父详情停留在旧状态。当前占位入口不实现业务查询，C 正式开发时落实该回调。
+- /profile：公共壳组合 A 的 MyListingsPanel 与 C 的 BookingHistoryPanel。首页、导航、404、身份与公共外观由公共壳负责。
+- 各人直接编辑现成入口和测试，不需改 App.tsx 注册路由；组件不建立独立的业务“数据库”。
+
+## 分支
+
+main 保存验证过的公共基线，develop 日常集成。A=feature/skills，B=feature/matching，C=feature/fulfillment，均基于同一 develop 基线快进，不覆盖成员已有提交。
