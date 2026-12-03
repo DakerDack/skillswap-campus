@@ -64,6 +64,7 @@ test('生产预览：MSW可写、站内导航保留数据、刷新恢复种子',
 
 test('公共组合接缝：A详情挂载B申请、C详情挂载B响应', async ({ page }) => {
   await page.goto('/listings/listing-photo');
+  await page.getByRole('combobox', { name: '演示身份' }).selectOption('demo-b');
   await expect(page.getByRole('region', { name: '预约申请' })).toContainText('listing-photo');
   await page.goto('/bookings/accepted-offer');
   await expect(page.getByRole('region', { name: '预约响应' })).toContainText('accepted-offer');
