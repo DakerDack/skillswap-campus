@@ -1,4 +1,4 @@
-import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, matchPath, useLocation, useParams } from 'react-router-dom';
 import { ExplorePage, PublishPage, ListingDetailPage, MyListingsPanel } from '../features/listings';
 import { BookingRequest, BookingActions } from '../features/booking';
 import { BookingsPage, BookingDetailPage, BookingHistoryPanel } from '../features/fulfillment';
@@ -7,6 +7,7 @@ import { useSession } from '../shared/session';
 import { CreativeHome } from './creative/CreativeHome';
 import './creative/creative.css';
 import './creative/CreativeNavigation.css';
+import './creative/CreativeProfile.css';
 
 type PlaceholderProps = { title: string; description: string; owner?: string };
 
@@ -33,7 +34,9 @@ const nav = [
 export function App() {
   const { activeUserId, setActiveUserId } = useSession();
   const { pathname } = useLocation();
-  const creative = pathname === '/' || pathname === '/explore';
+  const creative = ['/', '/explore', '/publish', '/listings/:id', '/profile'].some((path) =>
+    matchPath(path, pathname),
+  );
   return (
     <div className={`site-shell${creative ? ' creative-preview' : ''}`}>
       <header className="site-header">
@@ -151,10 +154,19 @@ function BookingRoute() {
 
 function Profile() {
   return (
-    <>
-      <h1>个人中心</h1>
+    <div className="creative-profile">
+      <header className="creative-profile-heading">
+        <div>
+          <p className="creative-profile-kicker">PERSONAL SPACE / 我的校园互助</p>
+          <h1>个人中心</h1>
+          <p className="creative-profile-lead">管理你的技能与求助，留住每一次分享。</p>
+        </div>
+        <span className="creative-profile-mark" aria-hidden="true">
+          //
+        </span>
+      </header>
       <MyListingsPanel />
       <BookingHistoryPanel />
-    </>
+    </div>
   );
 }

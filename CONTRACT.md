@@ -83,3 +83,9 @@ feature/ui-redesign 仅预览首页与探索页：公共壳按这两个现有路
 用户授权修复连续整页刷新时的 Mock Worker 生命周期异常。浏览器启动使用 `/skillswapMockServiceWorker.js`，该文件以锁定的 MSW 2.15.0 官方 MIT 脚本为基础，仅保留空闲 registration，避免最后客户端离开时自注销与下一文档更新冲突；空闲请求仍 bypass，激活后仍使用相同 handlers。原生成的 `/mockServiceWorker.js` 保留。升级 MSW 时须对照上游同步稳定副本，不能只重新生成原文件。
 
 此调整影响 A/B/C 共用的浏览器 Mock 启动与刷新，未改变 API、实体、权限、业务状态或标签页内存数据规则。所有模块继续从原 useApi/useSession 获取数据；不会因保留 registration 而持久化帖子或预约。小屏公共导航只调整布局，全部现有路由及插槽不变。
+
+## 已验收 Creative 规范向 A 页面延伸
+
+PR #2 已按用户授权合并，C「圆环信号」是当前已验收的控件方向。本次用户授权延伸到发布、帖子详情和个人页的A发布管理。公共壳在原有 `/publish`、`/listings/:id`、`/profile` 路径启用同一品牌导航、页脚、容器与原生选项外观；首页与探索的已验收构图保持。公共URL、API、实体、权限、状态及插槽签名均不变。
+
+A 只调整发布/编辑表单、详情和自己的发布列表展示。B 的 `bookingRequest` 与 C 的 `BookingHistoryPanel` 原样组合，不修改其业务文件或内部行为，不将其占位界面宣称为业务已完成；共享身份、刷新重置和Mock规则保持。B/C仍可按原任务书独立开发，不依赖本轮视觉工作。
