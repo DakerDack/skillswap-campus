@@ -35,6 +35,8 @@ B/C 后续可在视觉方向确认后按需采用 tokens、直角/轻圆角、�
 
 FlipSkill双层浅纸背衬位于3D平面外，详情操作区独立层叠，防止翻转投影遮挡；箭头入口至少44px，真实主题和通用封面机制不改。新外观只应用于首页下半、探索和Creative页脚，不重做首页上半及其他业务页面。当前实拍和验证见 [PR #2 精修记录](creative-edition/pr2-refinement.md)，待用户视觉审查，不合并。
 
+Creative控件后续精修：主操作采用文字面与独立动作区，悬停反色、按下回落；次操作使用开放底边，详情使用统一橙色箭头区。原生select以 `@supports (appearance: base-select)` 增强菜单和选中态，保留旧浏览器原生回退；不重造键盘模型。筛选状态只反映草稿/已应用条件，不能伪装网络成功。翻面动作签不是嵌套按钮，整张卡保留原ARIA与热区。reduced-motion取消新增过渡及位移，实测见 [控件精修](creative-edition/controls-refinement.md)。
+
 ## 原业务页面基线
 
 ## 颜色与间距

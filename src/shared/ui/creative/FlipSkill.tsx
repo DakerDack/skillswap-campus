@@ -102,7 +102,9 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
                 )}
                 <span className="creative-flip-front-bottom">
                   {art === 'type' ? listing.category : `编辑配图 / ${listing.category}`}
-                  <span aria-hidden="true">↻</span>
+                  <span className="creative-flip-cue" aria-hidden="true">
+                    翻面了解 <span className="creative-flip-cue-icon">↻</span>
+                  </span>
                 </span>
               </span>
               <span className="creative-flip-back" aria-hidden={!flipped}>
@@ -115,7 +117,9 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
                   <span>分类 / {listing.category}</span>
                   <span>发布者 / {author}</span>
                 </span>
-                <span className="creative-flip-return">再翻一次，回到正面 ↻</span>
+                <span className="creative-flip-return creative-flip-cue" aria-hidden="true">
+                  返回正面 <span className="creative-flip-cue-icon">↻</span>
+                </span>
               </span>
             </span>
           </span>

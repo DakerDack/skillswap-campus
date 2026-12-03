@@ -132,7 +132,7 @@ function ListingsResults({
                         {listing.category} / {nickname(listing.ownerId)} · 已上架
                       </span>
                     </div>
-                    <Link to={`/listings/${listing.id}`}>
+                    <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
                       查看详情 <span aria-hidden="true">↗</span>
                     </Link>
                   </article>
@@ -156,6 +156,11 @@ export function ExplorePage() {
   const { activeUserId } = useSession();
   const [draft, setDraft] = useState({ kind: '', category: '', query: '' });
   const [filters, setFilters] = useState<ListingFilters>({});
+  const [hasApplied, setHasApplied] = useState(false);
+  const pending =
+    draft.kind !== (filters.kind ?? '') ||
+    draft.category.trim() !== (filters.category ?? '') ||
+    draft.query.trim() !== (filters.query ?? '');
   function apply(event: FormEvent) {
     event.preventDefault();
     setFilters({
@@ -163,6 +168,7 @@ export function ExplorePage() {
       category: draft.category.trim() || undefined,
       query: draft.query.trim() || undefined,
     });
+    setHasApplied(true);
   }
   return (
     <section className="listings creative-explore" aria-label="探索技能">
@@ -184,8 +190,11 @@ export function ExplorePage() {
             <br />
             HAS ANOTHER SIDE.
           </p>
-          <Link className="creative-action" to="/publish">
-            发布技能或需求 <span aria-hidden="true">↗</span>
+          <Link className="creative-action is-publish" to="/publish">
+            <span className="creative-action-label">发布技能或需求</span>
+            <span className="creative-action-icon" aria-hidden="true">
+              ＋
+            </span>
           </Link>
         </div>
       </header>
@@ -232,7 +241,10 @@ export function ExplorePage() {
           </label>
           <div className="listings-actions creative-filter-actions">
             <button className="listings-button creative-action is-primary" type="submit">
-              应用筛选
+              <span className="creative-action-label">应用筛选</span>
+              <span className="creative-action-icon" aria-hidden="true">
+                ↵
+              </span>
             </button>
             <button
               className="listings-button creative-action is-secondary"
@@ -240,11 +252,29 @@ export function ExplorePage() {
               onClick={() => {
                 setDraft({ kind: '', category: '', query: '' });
                 setFilters({});
+                setHasApplied(false);
               }}
             >
-              清空筛选
+              <span className="creative-reset-icon" aria-hidden="true">
+                ↺
+              </span>
+              <span className="creative-action-label">清空筛选</span>
             </button>
           </div>
+        </div>
+        <div className="creative-filter-receipt" data-pending={pending}>
+          <p role="status">
+            <span className="creative-filter-signal" aria-hidden="true">
+              {pending ? '○' : '✓'}
+            </span>
+            {pending ? '条件待应用' : hasApplied ? '筛选已应用' : '浏览全部供需'}
+          </p>
+          <div className="creative-filter-tags" role="group" aria-label="当前已应用条件">
+            <span>{filters.kind ? kindLabel(filters.kind) : '全部类型'}</span>
+            {filters.category && <span>分类 / {filters.category}</span>}
+            {filters.query && <span>关键词 / {filters.query}</span>}
+          </div>
+          {pending && <span className="creative-filter-pending-note">点击应用，更新下方结果</span>}
         </div>
       </form>
       <ListingsResults

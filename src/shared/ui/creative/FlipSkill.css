@@ -204,10 +204,59 @@
   opacity: 0.45;
   content: '';
 }
-.creative-flip-front-bottom > span {
+.creative-flip-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  font-size: 24px;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  background: var(--creative-paper, #f8f5ef);
+  color: var(--creative-ink, #151515);
+  box-shadow: 2px 2px 0 #15151533;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+.creative-flip-cue-icon {
+  display: inline-block;
+  font-size: 18px;
   font-weight: 400;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+.creative-flip-toggle:focus-visible .creative-flip-cue {
+  background: var(--creative-ink, #151515);
+  color: var(--creative-paper, #f8f5ef);
+}
+.creative-flip-toggle:focus-visible .creative-flip-cue-icon {
+  transform: rotate(-35deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .creative-flip-toggle:hover .creative-flip-cue {
+    background: var(--creative-ink, #151515);
+    color: var(--creative-paper, #f8f5ef);
+  }
+  .creative-flip-toggle:hover .creative-flip-cue-icon {
+    transform: rotate(-35deg);
+  }
+}
+.creative-flip-toggle:active .creative-flip-cue {
+  background: var(--creative-orange, #f5793b);
+  color: var(--creative-ink, #151515);
+  box-shadow: none;
+  transform: translateY(1px);
+}
+.creative-flip-toggle:active .creative-flip-cue-icon {
+  transform: rotate(-100deg);
 }
 .creative-flip-back {
   display: flex;
@@ -264,9 +313,8 @@
   min-width: 0;
 }
 .creative-flip-return {
-  padding-top: 5px;
-  font-size: 11px;
-  font-weight: 700;
+  align-self: end;
+  margin-top: 5px;
 }
 .creative-flip-footer {
   position: relative;
@@ -497,6 +545,14 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .creative-flip-cue,
+  .creative-flip-cue-icon {
+    transition: none;
+  }
+  .creative-flip-toggle:is(:hover, :focus-visible, :active) .creative-flip-cue,
+  .creative-flip-toggle:is(:hover, :focus-visible, :active) .creative-flip-cue-icon {
+    transform: none;
+  }
   .creative-flip-footer a,
   .creative-flip-footer a > span {
     transition: none;
