@@ -11,7 +11,9 @@ import { useApi, useSession } from '../../shared/session';
 import { Feedback } from '../../shared/ui/Feedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
+import { FlipSkill } from '../../shared/ui/creative/FlipSkill';
 import './listings.css';
+import './creative-explore.css';
 
 const nickname = (id: string) => DEMO_USERS.find((user) => user.id === id)?.nickname ?? id;
 const kindLabel = (kind: ListingKind) => (kind === 'offer' ? '提供技能' : '寻求帮助');
@@ -41,9 +43,11 @@ function ListingCard({ listing }: { listing: Listing }) {
 function ListingsResults({
   filters = {},
   own = false,
+  editorial = false,
 }: {
   filters?: ListingFilters;
   own?: boolean;
+  editorial?: boolean;
 }) {
   const api = useApi();
   const { kind, category, query, ownerId } = filters;
@@ -72,16 +76,73 @@ function ListingsResults({
         {own ? '你还没有发布帖子。' : '没有符合条件的帖子，试试调整筛选条件。'}
       </Feedback>
     );
+  // 沿用当前筛选结果的顺序，优先各呈现一条供给/求助；每条只属于一个区域。
+  const featured = result.data.slice(0, 2);
+  if (featured.length === 2 && featured[0].kind === featured[1].kind) {
+    const otherKind = result.data.find((listing) => listing.kind !== featured[0].kind);
+    if (otherKind) featured[1] = otherKind;
+  }
+  const remaining = result.data.filter(
+    (listing) => !featured.some((item) => item.id === listing.id),
+  );
   return (
     <>
-      <p className="listings-lead">
-        共 {result.data.length} 条{own ? '我的发布（包含下架）' : '上架帖子'}
-      </p>
-      <div className="listings-grid">
-        {result.data.map((listing) => (
-          <ListingCard key={listing.id} listing={listing} />
-        ))}
-      </div>
+      {!editorial && (
+        <p className="listings-lead">
+          共 {result.data.length} 条{own ? '我的发布（包含下架）' : '上架帖子'}
+        </p>
+      )}
+      {editorial ? (
+        <div className="creative-explore-content">
+          <div className="creative-results-caption">
+            <span>ON THE BOARD / 共 {result.data.length} 条上架帖子</span>
+            <span>翻到另一面，了解彼此的需要 ↻</span>
+          </div>
+          <div className="creative-feature-grid" data-count={featured.length}>
+            {featured.map((listing, index) => (
+              <FlipSkill key={listing.id} listing={listing} index={index + 1} />
+            ))}
+          </div>
+          {remaining.length > 0 && (
+            <section className="creative-remaining" aria-label="更多供需">
+              <header>
+                <h3>
+                  KEEP EXPLORING<span>继续浏览</span>
+                </h3>
+                <span>其余 {remaining.length} 条供需</span>
+              </header>
+              <div className="creative-results-list">
+                {remaining.map((listing, index) => (
+                  <article key={listing.id} aria-label={listing.title}>
+                    <span className="creative-index-number">
+                      {String(index + featured.length + 1).padStart(2, '0')}
+                    </span>
+                    <span className="creative-index-kind" data-kind={listing.kind}>
+                      {kindLabel(listing.kind)}
+                    </span>
+                    <div className="creative-index-copy">
+                      <h3>{listing.title}</h3>
+                      <p>{listing.description}</p>
+                      <span>
+                        {listing.category} / {nickname(listing.ownerId)} · 已上架
+                      </span>
+                    </div>
+                    <Link to={`/listings/${listing.id}`}>
+                      查看详情 <span aria-hidden="true">↗</span>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      ) : (
+        <div className="listings-grid">
+          {result.data.map((listing) => (
+            <ListingCard key={listing.id} listing={listing} />
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -99,15 +160,29 @@ export function ExplorePage() {
     });
   }
   return (
-    <section className="listings" aria-label="探索技能">
+    <section className="listings creative-explore" aria-label="探索技能">
       <header className="listings-heading">
         <div>
-          <h2>探索技能</h2>
-          <p className="listings-lead">发现校园里的技能，找到你需要的帮助。</p>
+          <span className="creative-explore-kicker">THE CAMPUS MARKET / 校园技能集市</span>
+          <h2 className="creative-explore-title" aria-label="探索技能">
+            <span>EXPLORE</span>
+            <em>SKILLS.</em>
+          </h2>
+          <p className="listings-lead">探索技能，寻找需求。你的下一次互助，从这里开始。</p>
         </div>
-        <Link className="listings-button" to="/publish">
-          发布技能或需求
-        </Link>
+        <div className="creative-explore-note">
+          <span className="creative-explore-star" aria-hidden="true">
+            ✳
+          </span>
+          <p>
+            EVERY SKILL
+            <br />
+            HAS ANOTHER SIDE.
+          </p>
+          <Link className="creative-action" to="/publish">
+            发布技能或需求 <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </header>
       <form className="listings-filters" aria-label="筛选帖子" onSubmit={apply}>
         <label className="listings-field">
@@ -155,7 +230,11 @@ export function ExplorePage() {
           </button>
         </div>
       </form>
-      <ListingsResults key={`${activeUserId}:${JSON.stringify(filters)}`} filters={filters} />
+      <ListingsResults
+        key={`${activeUserId}:${JSON.stringify(filters)}`}
+        filters={filters}
+        editorial
+      />
     </section>
   );
 }

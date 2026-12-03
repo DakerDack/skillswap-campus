@@ -1,6 +1,33 @@
 # SkillSwap Campus / UI 约定
 
-沿用现有蓝白界面和应用字体栈。这里约束 A 模块与可复用反馈组件，不要求 B/C 重写已有页面，也不新增字体、图片、图标库或动画依赖。
+原蓝白约定仍适用于未改版的业务页面。Creative Edition 第三轮保留第二轮首页与探索视觉方向，详情、发布、个人及 B/C 业务页面不重做；公共导航只在小屏改善可访问布局。
+
+## Creative Edition 第三轮定向精修
+
+第二轮方向已获用户基本认可。第三轮在本地 feature/ui-redesign 保留品牌字体、色彩、Hero 拼贴和翻转设计，仅精修导航、数据排布、配图适配与 Worker 稳定性，不合并 develop，不扩全站业务范围。
+
+### Tokens 与字体
+
+CSS 变量集中在 src/app/creative/creative.css：--creative-orange #F5793B、--creative-ink #151515、--creative-paper #F8F5EF、--creative-muted #DED8CF、--creative-sage #97B6AC。--font-display 使用本地 Anton（仅英文品牌/Display），中文继续高可读系统无衬线。字体 OFL 许可、原创生成照片来源及完整 prompt 见 public/creative/ASSET_SOURCES.md、SOURCE.md 和 round-2/SOURCE.md。图片仅作品牌拼贴或明确标注的编辑配图，不是帖子上传字段。
+
+### 版式与动作
+
+- 首页采用跨网格画布，让巨大 SKILL/SWAP、摄影人物、编程实拍、相机前景、纸纹与便签形成叠层。探索和发布 CTA 保持独立操作层，不能被图像遮挡。
+- 探索按当前筛选结果确定最多两条速览，优先包含 offer/need，再按返回顺序补足；其余帖子进入紧凑列表，同一 ID 只在一个区域出现。没有剩余时不渲染更多区；没有数据时保留原空状态，不造填充。
+- 首页与探索统一根据当前类别和题名选择主题：摄影/编程使用原相机与代码影像，未知、组合或不明确类别回退到纸纹、当前类别文字与既有品牌双斜线。不按帖子 ID 固定图片，也不允许页面强制把已知主题降为纯文字封面。编辑后重新计算；翻转和详情入口保留。
+- FlipSkill 接收原 Listing，使用 perspective/preserve-3d/backface-visibility，440ms 翻转；正面展示真实标题和类别，背面展示真实说明。原生 button 支持点击、Enter/Space 和触屏双向返回，作者、状态与独立详情链接始终可见。视觉卡标题最多两行，完整题名仍保留于语义名称及详情页。
+- fine-pointer hover 倾斜不超过4°；入场420ms，不锁滚动。prefers-reduced-motion取消3D过渡/入场/大位移，用正反面可见性切换保留功能。
+- 1440/1280为桌面布局，768收拢；375/320把文案与 CTA 放在浅拼贴前，搜索跨行、供需和分类并排，结果为单列实卡。≤760px 公共导航常显3+2两行，不使用挤成一排的小字或隐藏入口；控件至少44px，焦点可见，保留原生Tab/Enter操作。
+
+### 作用域与 B/C 采用方式
+
+公共 App 只对 / 和 /explore 加 creative-preview。其导航、页脚、容器覆盖均受该class限制；其他页面不继承 Creative 样板外观。探索在 ListingsResults 的 editorial 展示分支使用新条目，MyListingsPanel 仍使用原列表卡片。API/状态/身份/路由路径、A具名导出与B插槽不变。
+
+B/C 后续可在视觉方向确认后按需采用 tokens、直角/轻圆角、斜切主按钮、44px控件、明确状态反馈；本轮不要求它们改业务代码、API或正在进行的页面。现有 Feedback 仍可继续使用，品牌整合待下一阶段。
+
+第三轮方向通过后的主题卡收尾与真实验证见 docs/creative-edition/final-delivery.md，原始各轮记录与截图保留。用户已授权验证后提交 feature/ui-redesign 并创建面向 develop 的 PR；保留最终代码审查，不自动合并。
+
+## 原业务页面基线
 
 ## 颜色与间距
 

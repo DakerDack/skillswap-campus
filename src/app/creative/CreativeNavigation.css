@@ -1,0 +1,84 @@
+/* 小屏常显导航，保留原生链接与全部桌面布局。 */
+@media (max-width: 760px) {
+  .site-shell .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .site-shell .site-header nav.campus-navigation {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    border-top: 1px solid var(--creative-muted, #ded8cf);
+  }
+
+  .site-shell .site-header nav.campus-navigation .nav-link {
+    display: flex;
+    grid-column: span 2;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 8px;
+    border-radius: 0;
+    border-right: 1px solid var(--creative-muted, #ded8cf);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .site-shell .site-header nav.campus-navigation .nav-link:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--creative-muted, #ded8cf);
+  }
+
+  .site-shell .site-header nav.campus-navigation .nav-link:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .site-shell .site-header nav.campus-navigation .nav-link:nth-child(3),
+  .site-shell .site-header nav.campus-navigation .nav-link:last-child {
+    border-right: 0;
+  }
+
+  .site-shell .site-header nav.campus-navigation .nav-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .site-shell .site-header > .user-switch {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 0;
+  }
+
+  .site-shell .site-header > .user-switch > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .site-shell .site-header > .user-switch select {
+    min-width: 98px;
+    min-height: 44px;
+    max-width: 114px;
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .site-shell:not(.creative-preview) .site-header > .brand {
+    min-width: 0;
+    font-size: clamp(15px, 4.2vw, 20px);
+    letter-spacing: -0.05em;
+  }
+}

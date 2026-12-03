@@ -3,7 +3,10 @@ import { expect, test } from '@playwright/test';
 test('骨架：首页及主要路由可打开', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /让校园里的技能/ })).toBeVisible();
-  await page.getByRole('link', { name: '探索技能' }).click();
+  await page
+    .getByRole('navigation', { name: '主导航' })
+    .getByRole('link', { name: '探索技能' })
+    .click();
   await expect(page.getByRole('heading', { name: '探索技能' })).toBeVisible();
 });
 
@@ -48,7 +51,10 @@ test('生产预览：MSW可写、站内导航保留数据、刷新恢复种子',
   });
   expect(created.ok).toBe(true);
   await page.getByRole('combobox', { name: '演示身份' }).selectOption('demo-b');
-  await page.getByRole('link', { name: '探索技能' }).click();
+  await page
+    .getByRole('navigation', { name: '主导航' })
+    .getByRole('link', { name: '探索技能' })
+    .click();
   const readListing = async (id: string) =>
     page.evaluate(async (listingId) => {
       const response = await fetch(`/api/listings/${listingId}`, {

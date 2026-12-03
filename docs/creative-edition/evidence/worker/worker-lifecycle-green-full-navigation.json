@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "cacheDisabled": true,
+      "path": "/",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": true,
+      "path": "/explore",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": true,
+      "path": "/listings/listing-photo",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": true,
+      "path": "/bookings/accepted-offer",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": false,
+      "path": "/",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": false,
+      "path": "/explore",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": false,
+      "path": "/listings/listing-photo",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    },
+    {
+      "cacheDisabled": false,
+      "path": "/bookings/accepted-offer",
+      "scriptURL": "http://127.0.0.1:4197/skillswapMockServiceWorker.js",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,21 @@
+{
+  "scriptStatus": 200,
+  "scriptBytes": 9666,
+  "idleStatus": 200,
+  "idleContentType": "text/html",
+  "registrationExists": false,
+  "updates": [
+    {
+      "ok": false,
+      "message": "Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found"
+    },
+    {
+      "ok": false,
+      "message": "Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found"
+    },
+    {
+      "ok": false,
+      "message": "Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found"
+    }
+  ]
+}

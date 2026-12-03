@@ -1,0 +1,26 @@
+[
+  {
+    "file": "camera-cutout.png",
+    "expected": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+    "actual": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+    "unchanged": true
+  },
+  {
+    "file": "coding-desk.png",
+    "expected": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+    "actual": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+    "unchanged": true
+  },
+  {
+    "file": "paper-texture.png",
+    "expected": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+    "actual": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+    "unchanged": true
+  },
+  {
+    "file": "campus-student-cutout.png",
+    "expected": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+    "actual": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+    "unchanged": true
+  }
+]
