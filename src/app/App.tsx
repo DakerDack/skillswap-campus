@@ -1,9 +1,12 @@
-import { NavLink, Route, Routes, useParams } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { ExplorePage, PublishPage, ListingDetailPage, MyListingsPanel } from '../features/listings';
 import { BookingRequest, BookingActions } from '../features/booking';
 import { BookingsPage, BookingDetailPage, BookingHistoryPanel } from '../features/fulfillment';
 import { DEMO_USERS } from '../shared/mocks/seed';
 import { useSession } from '../shared/session';
+import { CreativeHome } from './creative/CreativeHome';
+import './creative/creative.css';
+import './creative/CreativeNavigation.css';
 
 type PlaceholderProps = { title: string; description: string; owner?: string };
 
@@ -19,37 +22,6 @@ function Placeholder({ title, description, owner }: PlaceholderProps) {
   );
 }
 
-function Home() {
-  return (
-    <section className="hero">
-      <div>
-        <span className="eyebrow">SKILLSWAP CAMPUS</span>
-        <h1>
-          让校园里的技能，
-          <br />
-          成为彼此的帮助。
-        </h1>
-        <p>发布你能提供的技能，或正在寻找的帮助；预约互助，完成后留下真实反馈。</p>
-        <div className="chips">
-          <span>技能供需</span>
-          <span>预约安排</span>
-          <span>履约评价</span>
-        </div>
-      </div>
-      <div className="hero-card" aria-label="项目进度">
-        <span className="eyebrow">ENGINEERING STATUS</span>
-        <strong>项目骨架已建立</strong>
-        <p>公共接口与开发入口已准备，业务页面由三人分工实现。</p>
-        <ul>
-          <li>React + TypeScript + Vite</li>
-          <li>路由与模块边界</li>
-          <li>共享数据类型和种子数据</li>
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 const nav = [
   { to: '/', label: '首页', end: true },
   { to: '/explore', label: '探索技能' },
@@ -60,16 +32,30 @@ const nav = [
 
 export function App() {
   const { activeUserId, setActiveUserId } = useSession();
+  const { pathname } = useLocation();
+  const creative = pathname === '/' || pathname === '/explore';
   return (
-    <div className="site-shell">
+    <div className={`site-shell${creative ? ' creative-preview' : ''}`}>
       <header className="site-header">
-        <div className="brand" aria-label="SkillSwap Campus">
-          ✳{' '}
-          <span>
-            SkillSwap <em>Campus</em>
-          </span>
-        </div>
-        <nav aria-label="主导航">
+        {creative ? (
+          <Link className="creative-wordmark" to="/" aria-label="SkillSwap Campus 首页">
+            SKILLSWAP
+            <span className="creative-connector" aria-hidden="true" />
+            <small>
+              CAMPUS
+              <br />
+              EDITION
+            </small>
+          </Link>
+        ) : (
+          <div className="brand" aria-label="SkillSwap Campus">
+            ✳{' '}
+            <span>
+              SkillSwap <em>Campus</em>
+            </span>
+          </div>
+        )}
+        <nav className="campus-navigation" aria-label="主导航">
           {nav.map((item) => (
             <NavLink
               key={item.to}
@@ -98,7 +84,7 @@ export function App() {
       </header>
       <main className="main">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<CreativeHome />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/publish" element={<PublishPage />} />
           <Route path="/listings/:id" element={<ListingRoute />} />
@@ -116,7 +102,35 @@ export function App() {
           />
         </Routes>
       </main>
-      <footer className="site-footer">SkillSwap Campus · 三人课程项目 · 当前仅为项目骨架</footer>
+      <footer className="site-footer">
+        {creative ? (
+          <>
+            <div className="creative-footer-brand">
+              <span>
+                SKILLSWAP <i aria-hidden="true">//</i>
+              </span>
+              <p>分享一点擅长，连接一次互助。</p>
+            </div>
+            <nav className="creative-footer-nav" aria-label="页脚导航">
+              <Link to="/explore">
+                继续探索 <span aria-hidden="true">↗</span>
+              </Link>
+              <Link to="/publish">
+                发布供需 <span aria-hidden="true">↗</span>
+              </Link>
+              <Link to="/bookings">
+                查看预约 <span aria-hidden="true">↗</span>
+              </Link>
+            </nav>
+            <div className="creative-footer-colophon">
+              <span>CAMPUS CREATIVE EDITION</span>
+              <span>同一标签页内演示 · 刷新后恢复初始数据</span>
+            </div>
+          </>
+        ) : (
+          'SkillSwap Campus · 三人课程项目 · 当前仅为项目骨架'
+        )}
+      </footer>
     </div>
   );
 }

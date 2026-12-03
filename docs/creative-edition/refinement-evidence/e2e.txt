@@ -1,0 +1,85 @@
+[WebServer] (node:49572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:56732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 66 tests using 2 workers
+
+(node:16584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [installed-chrome] › e2e\creative-content.spec.ts:28:1 › 真实新增多类别供需只出现一次，筛选后不补入无关记录 (1.2s)
+  ok  2 [installed-chrome] › e2e\creative-content.spec.ts:63:1 › 同一种类型也可自然排布两实卡与剩余列表，单条和空结果不造填充 (1.4s)
+  ok  3 [installed-chrome] › e2e\creative-content.spec.ts:88:1 › 编辑原摄影帖子为其他内容后，同ID卡片不保留旧配图和文案 (800ms)
+  ok  4 [installed-chrome] › e2e\creative-layout.spec.ts:3:1 › 首页流程区仅链接到现有页面，发布与探索真实可操作且不复制帖子 (1.2s)
+  ok  5 [installed-chrome] › e2e\creative-layout.spec.ts:30:1 › 真实3D翻转中途详情入口保持在纸面上方且可点击 (767ms)
+  ok  6 [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：375px首页与探索均加载两个真实种子的对应图像 (639ms)
+  ok  7 [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：320px首页与探索均加载两个真实种子的对应图像 (714ms)
+  ok  8 [installed-chrome] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片 (927ms)
+  ok  9 [installed-chrome] › e2e\creative-themes.spec.ts:84:1 › 主题配图：同一新ID从摄影编辑为语言再到编程，首页和探索都不残留旧主题 (1.1s)
+  ok 10 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 1440px 无横向溢出且真实入口可用 (545ms)
+  ok 12 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 1280px 无横向溢出且真实入口可用 (562ms)
+  ok 11 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 1440px 无横向溢出且真实入口可用 (685ms)
+  ok 13 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 1280px 无横向溢出且真实入口可用 (514ms)
+  ok 14 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 768px 无横向溢出且真实入口可用 (568ms)
+  ok 15 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 768px 无横向溢出且真实入口可用 (535ms)
+  ok 16 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 375px 无横向溢出且真实入口可用 (522ms)
+  ok 17 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 375px 无横向溢出且真实入口可用 (517ms)
+  ok 18 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 320px 无横向溢出且真实入口可用 (541ms)
+  ok 19 [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 320px 无横向溢出且真实入口可用 (558ms)
+  ok 20 [installed-chrome] › e2e\creative.spec.ts:29:1 › Creative翻转可由键盘双向触发，详情入口始终可见 (518ms)
+  ok 21 [installed-chrome] › e2e\creative.spec.ts:46:1 › Creative reduced-motion下取消3D过渡但翻转与筛选可用 (867ms)
+  ok 22 [installed-chrome] › e2e\creative.spec.ts:63:1 › Creative触屏翻转可返回，首页CTA真实导航 (943ms)
+  ok 23 [installed-chrome] › e2e\creative.spec.ts:83:1 › 两张实卡独立翻转且不重复索引，背面可直接进入真实详情 (569ms)
+  ok 24 [installed-chrome] › e2e\listings.spec.ts:94:3 › A：真实发布 offer 后可在探索、详情和我的发布找到 (680ms)
+  ok 25 [installed-chrome] › e2e\listings.spec.ts:94:3 › A：真实发布 need 后可在探索、详情和我的发布找到 (620ms)
+  ok 26 [installed-chrome] › e2e\listings.spec.ts:122:1 › A：关键词、供需类型和精确分类可组合筛选，支持空结果及清空 (808ms)
+  ok 27 [installed-chrome] › e2e\listings.spec.ts:147:1 › A：作者编辑、取消编辑、下架和重新上架均改变真实共享数据 (834ms)
+  ok 28 [installed-chrome] › e2e\listings.spec.ts:196:1 › A：切换身份更新作者权限与我的发布，他人不能查看下架详情 (595ms)
+  ok 29 [installed-chrome] › e2e\listings.spec.ts:233:1 › A：不存在的帖子可反馈与重试，未知页面保留公共404 (513ms)
+  ok 30 [installed-chrome] › e2e\listings.spec.ts:243:1 › A：空白字段阻止提交并聚焦错误摘要，输入不丢失 (469ms)
+  ok 31 [installed-chrome] › e2e\listings.spec.ts:264:1 › A：发布网络失败保留已填内容，可原表单重试成功 (495ms)
+  ok 32 [installed-chrome] › e2e\listings.spec.ts:278:1 › A：编辑PATCH失败保留内容与原数据，原表单重试后保存 (601ms)
+  ok 33 [installed-chrome] › e2e\listings.spec.ts:299:1 › A：下架PATCH失败保持已上架状态，重试后正确下架 (554ms)
+  ok 34 [installed-chrome] › e2e\listings.spec.ts:313:1 › A：探索GET失败可以重试恢复真实列表 (559ms)
+  ok 35 [installed-chrome] › e2e\listings.spec.ts:322:1 › A：评价GET失败不阻断帖子详情，可单独重试评价 (528ms)
+  ok 36 [installed-chrome] › e2e\listings.spec.ts:335:1 › A：旧身份迟到的列表响应不会覆盖当前身份结果 (606ms)
+  ok 37 [installed-chrome] › e2e\listings.spec.ts:348:1 › A：慢发布期间禁用表单并阻止重复提交，真实仓库仅新增一条 (546ms)
+  ok 38 [installed-chrome] › e2e\listings.spec.ts:371:1 › A：切换身份后旧发布响应不能导航或清除新身份草稿 (525ms)
+  ok 39 [installed-chrome] › e2e\listings.spec.ts:386:1 › A：切换身份后迟到的编辑响应不能恢复作者操作或成功提示 (551ms)
+  ok 40 [installed-chrome] › e2e\listings.spec.ts:401:1 › A：窄屏可用键盘完成发布且页面无横向溢出 (595ms)
+  ok 41 [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 / 在 375px 常显两行，入口与身份选择不重叠 (603ms)
+  ok 42 [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 /publish 在 375px 常显两行，入口与身份选择不重叠 (511ms)
+  ok 43 [installed-chrome] › e2e\navigation.spec.ts:44:3 › 移动主导航 375px 可用Tab和Enter跨主题往返，无隐藏入口 (656ms)
+  ok 44 [installed-chrome] › e2e\navigation.spec.ts:73:3 › 移动主导航 375px 触屏访问与详情回退后仍可操作 (755ms)
+  ok 45 [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 / 在 320px 常显两行，入口与身份选择不重叠 (601ms)
+  ok 46 [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 /publish 在 320px 常显两行，入口与身份选择不重叠 (540ms)
+  ok 47 [installed-chrome] › e2e\navigation.spec.ts:44:3 › 移动主导航 320px 可用Tab和Enter跨主题往返，无隐藏入口 (593ms)
+  ok 48 [installed-chrome] › e2e\navigation.spec.ts:73:3 › 移动主导航 320px 触屏访问与详情回退后仍可操作 (744ms)
+  ok 49 [installed-chrome] › e2e\navigation.spec.ts:104:3 › 桌面主导航 1440px 保持原横向排列 (530ms)
+  ok 50 [installed-chrome] › e2e\navigation.spec.ts:104:3 › 桌面主导航 1280px 保持原横向排列 (552ms)
+  ok 51 [installed-chrome] › e2e\smoke.spec.ts:3:1 › 骨架：首页及主要路由可打开 (595ms)
+  ok 52 [installed-chrome] › e2e\smoke.spec.ts:13:1 › 骨架：可切换演示身份 (539ms)
+  ok 53 [installed-chrome] › e2e\smoke.spec.ts:28:3 › 公共路由可直接访问与刷新：/publish (498ms)
+  ok 54 [installed-chrome] › e2e\smoke.spec.ts:28:3 › 公共路由可直接访问与刷新：/listings/listing-photo (513ms)
+  ok 55 [installed-chrome] › e2e\smoke.spec.ts:28:3 › 公共路由可直接访问与刷新：/bookings (555ms)
+  ok 56 [installed-chrome] › e2e\smoke.spec.ts:28:3 › 公共路由可直接访问与刷新：/bookings/accepted-offer (533ms)
+  ok 57 [installed-chrome] › e2e\smoke.spec.ts:28:3 › 公共路由可直接访问与刷新：/profile (545ms)
+  ok 58 [installed-chrome] › e2e\smoke.spec.ts:28:3 › 公共路由可直接访问与刷新：/missing-page (484ms)
+  ok 59 [installed-chrome] › e2e\smoke.spec.ts:36:1 › 生产预览：MSW可写、站内导航保留数据、刷新恢复种子 (804ms)
+  -  61 [installed-chrome] › e2e\smoke.spec.ts:79:6 › 业务流程 A：技能提供 → 预约 → 接受 → 完成 → 评价
+  -  62 [installed-chrome] › e2e\smoke.spec.ts:83:6 › 业务流程 B：发布求助 → 回应 → 预约 → 完成 → 评价
+  ok 60 [installed-chrome] › e2e\smoke.spec.ts:71:1 › 公共组合接缝：A详情挂载B申请、C详情挂载B响应 (539ms)
+  ok 63 [installed-chrome] › e2e\worker-lifecycle.spec.ts:18:1 › CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock (2.3s)
+  ok 65 [installed-chrome] › e2e\worker-lifecycle.spec.ts:102:1 › 稳定 Worker 不改变 SPA 数据保留与整页刷新恢复种子的契约 (825ms)
+  ok 64 [installed-chrome] › e2e\worker-lifecycle.spec.ts:68:1 › 冷暖缓存下整页 goto、reload 与深链均保留 Worker 并返回真实 Mock JSON (4.9s)
+  ok 66 [installed-chrome] › e2e\worker-lifecycle.spec.ts:143:1 › 已有官方旧 Worker 注册可迁移到稳定 Worker，深链与再次刷新正常 (1.9s)
+
+  2 skipped
+  64 passed (31.3s)

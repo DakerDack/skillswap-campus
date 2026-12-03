@@ -1,0 +1,8 @@
+{
+  "version": "2.15.0",
+  "generatedWorkerUnchanged": true,
+  "localWorkerDeltaLimitedToCleanup": true,
+  "generatedWorkerSha256": "26171599d94d5445297303f3a1f1cedec26835ea3d0057dcfa92ec520cb35cca",
+  "stableWorkerSha256": "33fb5595053e1f7f6c773feed1b4bafbd26d930c8c3fe50703f820049363053d",
+  "stableWorkerBytes": 11098
+}

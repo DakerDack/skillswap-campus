@@ -73,3 +73,13 @@ V1.1 硬约束是每次 60 分钟、接受时检查同一提供者冲突。以�
 ## 分支
 
 main 保存验证过的公共基线，develop 日常集成。A=feature/skills，B=feature/matching，C=feature/fulfillment，均基于同一 develop 基线快进，不覆盖成员已有提交。
+
+## Creative Edition 第一轮视觉样板
+
+feature/ui-redesign 仅预览首页与探索页：公共壳按这两个现有路径局部启用视觉主题，首页替换展示组件，探索继续调用原 Listing API。路由路径、共享类型、状态、权限、身份与 B/C 插槽不变，不修改 B/C 文件。详情、发布、个人页的整体视觉升级须等待用户审阅本轮真实截图后再开展。
+
+## Creative Edition 第三轮运行时修正
+
+用户授权修复连续整页刷新时的 Mock Worker 生命周期异常。浏览器启动使用 `/skillswapMockServiceWorker.js`，该文件以锁定的 MSW 2.15.0 官方 MIT 脚本为基础，仅保留空闲 registration，避免最后客户端离开时自注销与下一文档更新冲突；空闲请求仍 bypass，激活后仍使用相同 handlers。原生成的 `/mockServiceWorker.js` 保留。升级 MSW 时须对照上游同步稳定副本，不能只重新生成原文件。
+
+此调整影响 A/B/C 共用的浏览器 Mock 启动与刷新，未改变 API、实体、权限、业务状态或标签页内存数据规则。所有模块继续从原 useApi/useSession 获取数据；不会因保留 registration 而持久化帖子或预约。小屏公共导航只调整布局，全部现有路由及插槽不变。

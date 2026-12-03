@@ -1,0 +1,22 @@
+{
+  "browser": "158.0.8127.89",
+  "method": "Chrome mobile context with hasTouch/isMobile; not physical devices",
+  "cases": [
+    {
+      "width": 375,
+      "nativePickerTap": true,
+      "pendingPreservesTwoResults": true,
+      "applyNeedOneResult": true,
+      "clearRestoresTwoResults": true,
+      "flipBothDirections": true
+    },
+    {
+      "width": 320,
+      "nativePickerTap": true,
+      "pendingPreservesTwoResults": true,
+      "applyNeedOneResult": true,
+      "clearRestoresTwoResults": true,
+      "flipBothDirections": true
+    }
+  ]
+}
