@@ -37,6 +37,8 @@ FlipSkill双层浅纸背衬位于3D平面外，详情操作区独立层叠，防
 
 Creative控件后续精修：主操作采用文字面与独立动作区，悬停反色、按下回落；次操作使用开放底边，详情使用统一橙色箭头区。原生select以 `@supports (appearance: base-select)` 增强菜单和选中态，保留旧浏览器原生回退；不重造键盘模型。筛选状态只反映草稿/已应用条件，不能伪装网络成功。翻面动作签不是嵌套按钮，整张卡保留原ARIA与热区。reduced-motion取消新增过渡及位移，实测见 [控件精修](creative-edition/controls-refinement.md)。
 
+用户已选择方案C「圆环信号」作为Creative控件方向：橙色椭圆主按钮配独立黑色圆钮，次操作为空心圆形标记加文字，输入与原生下拉使用弧角，选中项以圆形勾标记。hover仅转向动作标记，按住仅缩圆钮，按钮与文字不位移；reduced-motion取消这些旋转/缩放。详情圆环与翻面圆标保留原ARIA、热区和3D逻辑，不改Hero或业务契约。最新截图和实测见 [方案C](creative-edition/scheme-c.md)。
+
 ## 原业务页面基线
 
 ## 颜色与间距

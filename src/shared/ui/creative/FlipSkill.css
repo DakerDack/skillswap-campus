@@ -187,7 +187,7 @@
   align-items: center;
   gap: 12px;
   height: 48px;
-  padding: 10px 24px;
+  padding: 4px 24px;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.4;
@@ -205,58 +205,58 @@
   content: '';
 }
 .creative-flip-cue {
+  --flip-dial-fill: var(--creative-ink, #151515);
+  --flip-dial-ink: var(--creative-paper, #f8f5ef);
   display: inline-flex;
+  flex-direction: row-reverse;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   gap: 8px;
-  min-height: 28px;
-  padding: 4px 8px;
-  border: 1px solid currentColor;
-  background: var(--creative-paper, #f8f5ef);
-  color: var(--creative-ink, #151515);
-  box-shadow: 2px 2px 0 #15151533;
+  min-height: 38px;
+  padding: 0;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
+}
+.creative-flip[data-art='code'] .creative-flip-front-bottom .creative-flip-cue,
+.creative-flip[data-art='type'][data-kind='need'] .creative-flip-front-bottom .creative-flip-cue {
+  --flip-dial-fill: var(--creative-paper, #f8f5ef);
+  --flip-dial-ink: var(--creative-ink, #151515);
 }
 .creative-flip-cue-icon {
-  display: inline-block;
-  font-size: 18px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--flip-dial-fill);
+  border-radius: 50%;
+  background: var(--flip-dial-fill);
+  color: var(--flip-dial-ink);
+  font-size: 23px;
   font-weight: 400;
   line-height: 1;
-  transition: transform 160ms ease;
-}
-.creative-flip-toggle:focus-visible .creative-flip-cue {
-  background: var(--creative-ink, #151515);
-  color: var(--creative-paper, #f8f5ef);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 .creative-flip-toggle:focus-visible .creative-flip-cue-icon {
+  background: var(--flip-dial-ink);
+  color: var(--flip-dial-fill);
   transform: rotate(-35deg);
 }
 @media (hover: hover) and (pointer: fine) {
-  .creative-flip-toggle:hover .creative-flip-cue {
-    background: var(--creative-ink, #151515);
-    color: var(--creative-paper, #f8f5ef);
-  }
   .creative-flip-toggle:hover .creative-flip-cue-icon {
+    background: var(--flip-dial-ink);
+    color: var(--flip-dial-fill);
     transform: rotate(-35deg);
   }
 }
-.creative-flip-toggle:active .creative-flip-cue {
-  background: var(--creative-orange, #f5793b);
-  color: var(--creative-ink, #151515);
-  box-shadow: none;
-  transform: translateY(1px);
-}
 .creative-flip-toggle:active .creative-flip-cue-icon {
-  transform: rotate(-100deg);
+  transform: scale(0.9);
 }
 .creative-flip-back {
   display: flex;
@@ -520,9 +520,10 @@
     right: 15px;
   }
   .creative-flip-back {
-    padding: 132px 20px 18px;
+    padding: 124px 20px 10px;
   }
   .creative-flip-description {
+    margin: 8px 0;
     font-size: 16px;
     line-height: 1.65;
   }
@@ -545,11 +546,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .creative-flip-cue,
   .creative-flip-cue-icon {
     transition: none;
   }
-  .creative-flip-toggle:is(:hover, :focus-visible, :active) .creative-flip-cue,
   .creative-flip-toggle:is(:hover, :focus-visible, :active) .creative-flip-cue-icon {
     transform: none;
   }

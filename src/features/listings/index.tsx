@@ -193,7 +193,7 @@ export function ExplorePage() {
           <Link className="creative-action is-publish" to="/publish">
             <span className="creative-action-label">发布技能或需求</span>
             <span className="creative-action-icon" aria-hidden="true">
-              ＋
+              ↗
             </span>
           </Link>
         </div>
@@ -243,7 +243,7 @@ export function ExplorePage() {
             <button className="listings-button creative-action is-primary" type="submit">
               <span className="creative-action-label">应用筛选</span>
               <span className="creative-action-icon" aria-hidden="true">
-                ↵
+                ↗
               </span>
             </button>
             <button

@@ -1,0 +1,50 @@
+{
+  "backs": [
+    {
+      "width": 375,
+      "page": "home",
+      "height": 53,
+      "full": 53
+    },
+    {
+      "width": 375,
+      "page": "explore",
+      "height": 53,
+      "full": 53
+    },
+    {
+      "width": 320,
+      "page": "home",
+      "height": 53,
+      "full": 53
+    },
+    {
+      "width": 320,
+      "page": "explore",
+      "height": 53,
+      "full": 53
+    }
+  ],
+  "longDescription": [
+    {
+      "page": "home",
+      "height": 71,
+      "full": 660,
+      "scrollTop": 589
+    },
+    {
+      "page": "explore",
+      "height": 106,
+      "full": 660,
+      "scrollTop": 554
+    }
+  ],
+  "details": [
+    {
+      "width": 375,
+      "circleCenterOnTopDuringFlip": true,
+      "realCircleClickNavigates": true
+    }
+  ],
+  "errors": []
+}
