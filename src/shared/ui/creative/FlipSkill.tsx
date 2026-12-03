@@ -126,7 +126,7 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
           <strong>{author}</strong>
           <small>点击 / 触屏 / Enter 翻面</small>
         </span>
-        <Link to={`/listings/${listing.id}`}>
+        <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
           查看详情 <span aria-hidden="true">↗</span>
         </Link>
       </div>

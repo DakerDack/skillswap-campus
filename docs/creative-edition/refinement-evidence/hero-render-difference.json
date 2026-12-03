@@ -1,0 +1,29 @@
+{
+  "method": "Read-only PNG pixel analysis; no image transformation or writing",
+  "results": [
+    {
+      "width": 1440,
+      "imageSize": [1320, 670],
+      "differentPixels": 947,
+      "maxChannelDifference": 47,
+      "pixelsOver10": 1,
+      "pixelIdentical": false
+    },
+    {
+      "width": 1280,
+      "imageSize": [1174, 640],
+      "differentPixels": 883,
+      "maxChannelDifference": 2,
+      "pixelsOver10": 0,
+      "pixelIdentical": false
+    },
+    {
+      "width": 375,
+      "imageSize": [339, 820],
+      "differentPixels": 37,
+      "maxChannelDifference": 1,
+      "pixelsOver10": 0,
+      "pixelIdentical": false
+    }
+  ]
+}

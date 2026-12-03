@@ -1,0 +1,283 @@
+{
+  "auditType": "Read-only source protection audit; no commit or source mutation",
+  "recordedAtUtc": "2026-12-03T09:47:16.538Z",
+  "baselineCommit": "f33d3e8e061b810613732977d0dfd70e0ba0d87c",
+  "workingHead": "f33d3e8e061b810613732977d0dfd70e0ba0d87c",
+  "branch": "feature/ui-redesign",
+  "heroJsxPrefix": {
+    "baselineSha256": "b19f8bf90b1138de40f7e520f0f31011ec3d6506eca531bf68ce486220a91397",
+    "currentSha256": "b19f8bf90b1138de40f7e520f0f31011ec3d6506eca531bf68ce486220a91397",
+    "equal": true,
+    "baselineBytes": 4177,
+    "currentBytes": 4177
+  },
+  "campusCollage": {
+    "baselineSha256": "90c84dfd51724a5750ecea3247c81ef9e951386bf11068888b4072971d49c5f5",
+    "currentSha256": "90c84dfd51724a5750ecea3247c81ef9e951386bf11068888b4072971d49c5f5",
+    "equal": true,
+    "baselineBytes": 1342,
+    "currentBytes": 1342
+  },
+  "heroCss": {
+    "baselineBlocks": 86,
+    "currentBlocks": 86,
+    "baselineSha256": "8b0e153fe0c6ec8790e46137e02dae8f264cab06369ccbdb1150c6eab640dbe1",
+    "currentSha256": "8b0e153fe0c6ec8790e46137e02dae8f264cab06369ccbdb1150c6eab640dbe1",
+    "equal": true,
+    "changedSelectors": []
+  },
+  "heroKeyframes": {
+    "baselineSha256": "cbce9af0f3ab667f760a5375c4494fdd80122622f3390eb5bdbe3b145f60e82a",
+    "currentSha256": "cbce9af0f3ab667f760a5375c4494fdd80122622f3390eb5bdbe3b145f60e82a",
+    "equal": true,
+    "baselineBytes": 363,
+    "currentBytes": 363
+  },
+  "globalHeroAncestorsAndFonts": {
+    "baselineSha256": "5256424c2cc5db1a9518337f882e0933ac41ba35c08f5c21f9f624d67bfedf35",
+    "currentSha256": "5256424c2cc5db1a9518337f882e0933ac41ba35c08f5c21f9f624d67bfedf35",
+    "equal": true,
+    "baselineBytes": 5426,
+    "currentBytes": 5426
+  },
+  "appRoutes": {
+    "baselineSha256": "b16bdb3fdc70cbcf8646bf3aa5beda48e21652cfa657cf7d6aa8d3dace2f0e8b",
+    "currentSha256": "b16bdb3fdc70cbcf8646bf3aa5beda48e21652cfa657cf7d6aa8d3dace2f0e8b",
+    "equal": true,
+    "baselineBytes": 750,
+    "currentBytes": 750
+  },
+  "appModuleSlotsAndProfile": {
+    "baselineSha256": "adb3d9214417abd30f40766a383a7e946844ebdd4dd87705b25828c3c9fa304f",
+    "currentSha256": "adb3d9214417abd30f40766a383a7e946844ebdd4dd87705b25828c3c9fa304f",
+    "equal": true,
+    "baselineBytes": 489,
+    "currentBytes": 489
+  },
+  "protectedScopes": [
+    {
+      "scope": "src/features/booking",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "src/features/fulfillment",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "CONTRACT.md",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "src/shared/contracts",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "src/shared/api",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "src/shared/mocks",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "src/shared/session.tsx",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "src/main.tsx",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    },
+    {
+      "scope": "public/mockServiceWorker.js",
+      "trackedChanges": [],
+      "untrackedChanges": []
+    }
+  ],
+  "assets": {
+    "root": "public/creative",
+    "baselineFileCount": 10,
+    "matchingFiles": 9,
+    "extraFiles": [],
+    "files": [
+      {
+        "path": "public/creative/ASSET_SOURCES.md",
+        "bytes": 2226,
+        "baselineSha256": "d0c67cbda2c22fd890eaad9631e6e25927e000f9cfa5563e41fcf780755f4553",
+        "currentSha256": "d0c67cbda2c22fd890eaad9631e6e25927e000f9cfa5563e41fcf780755f4553",
+        "equal": true
+      },
+      {
+        "path": "public/creative/OFL-Anton.txt",
+        "bytes": 4390,
+        "baselineSha256": "9267baca92b7a7ce9db6dd9e6cc32c9fe3ddf1ac96e421d5f87c5746b9089d6a",
+        "currentSha256": "b535a2ae592bcd2056c36a377973644ad05a0ef2b148af0b166dc3d1b5e9dca0",
+        "equal": false
+      },
+      {
+        "path": "public/creative/SOURCE.md",
+        "bytes": 2765,
+        "baselineSha256": "fb16716c9e614ad055aff0ae936b82b697a7a11b392d03a770df7235d10fc07e",
+        "currentSha256": "fb16716c9e614ad055aff0ae936b82b697a7a11b392d03a770df7235d10fc07e",
+        "equal": true
+      },
+      {
+        "path": "public/creative/anton.ttf",
+        "bytes": 170812,
+        "baselineSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+        "currentSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+        "equal": true
+      },
+      {
+        "path": "public/creative/campus-camera.png",
+        "bytes": 2447425,
+        "baselineSha256": "c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6",
+        "currentSha256": "c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/SOURCE.md",
+        "bytes": 10347,
+        "baselineSha256": "43ddf2c69a7de0f83889af48653cc813e358a3e2d3112ecce3dfe44b874d13e2",
+        "currentSha256": "43ddf2c69a7de0f83889af48653cc813e358a3e2d3112ecce3dfe44b874d13e2",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/camera-cutout.png",
+        "bytes": 2572100,
+        "baselineSha256": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+        "currentSha256": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/campus-student-cutout.png",
+        "bytes": 1704236,
+        "baselineSha256": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+        "currentSha256": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/coding-desk.png",
+        "bytes": 1966546,
+        "baselineSha256": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+        "currentSha256": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/paper-texture.png",
+        "bytes": 2199228,
+        "baselineSha256": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+        "currentSha256": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+        "equal": true
+      }
+    ],
+    "rawByteDifferences": [
+      {
+        "path": "public/creative/OFL-Anton.txt",
+        "bytes": 4390,
+        "baselineSha256": "9267baca92b7a7ce9db6dd9e6cc32c9fe3ddf1ac96e421d5f87c5746b9089d6a",
+        "currentSha256": "b535a2ae592bcd2056c36a377973644ad05a0ef2b148af0b166dc3d1b5e9dca0",
+        "equal": false
+      }
+    ],
+    "allRawBytesEqual": false,
+    "gitContentChecks": [
+      {
+        "path": "public/creative/ASSET_SOURCES.md",
+        "baselineBlob": "8c71fb0a0e9d1653241c53fc5cd188751ba39e62",
+        "currentCleanFilteredBlob": "8c71fb0a0e9d1653241c53fc5cd188751ba39e62",
+        "equal": true
+      },
+      {
+        "path": "public/creative/OFL-Anton.txt",
+        "baselineBlob": "9675f14ee0825749e970766a315941ce0c9c3ec2",
+        "currentCleanFilteredBlob": "9675f14ee0825749e970766a315941ce0c9c3ec2",
+        "equal": true
+      },
+      {
+        "path": "public/creative/SOURCE.md",
+        "baselineBlob": "eadeac808d7214a4cf8ae2d2d8a5316fec1e76fe",
+        "currentCleanFilteredBlob": "eadeac808d7214a4cf8ae2d2d8a5316fec1e76fe",
+        "equal": true
+      },
+      {
+        "path": "public/creative/anton.ttf",
+        "baselineBlob": "4d65707db9d8663ccfa99cd28cd3a4e0025be178",
+        "currentCleanFilteredBlob": "4d65707db9d8663ccfa99cd28cd3a4e0025be178",
+        "equal": true
+      },
+      {
+        "path": "public/creative/campus-camera.png",
+        "baselineBlob": "bcfacc77618d8abdf415826048ff0d5a9ae93228",
+        "currentCleanFilteredBlob": "bcfacc77618d8abdf415826048ff0d5a9ae93228",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/SOURCE.md",
+        "baselineBlob": "61a21b166283a8640186820cfa94b5c54a80187b",
+        "currentCleanFilteredBlob": "61a21b166283a8640186820cfa94b5c54a80187b",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/camera-cutout.png",
+        "baselineBlob": "b3b927a43bbe90a72f624d205103937fb0363dcb",
+        "currentCleanFilteredBlob": "b3b927a43bbe90a72f624d205103937fb0363dcb",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/campus-student-cutout.png",
+        "baselineBlob": "58af61af8bd34a6c069fda53c7a10c464322b0aa",
+        "currentCleanFilteredBlob": "58af61af8bd34a6c069fda53c7a10c464322b0aa",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/coding-desk.png",
+        "baselineBlob": "a8f0700a10380bab5c1f3fb4da7ed1b29eb7c80a",
+        "currentCleanFilteredBlob": "a8f0700a10380bab5c1f3fb4da7ed1b29eb7c80a",
+        "equal": true
+      },
+      {
+        "path": "public/creative/round-2/paper-texture.png",
+        "baselineBlob": "e7cbbc8efbc1d2f6765aaee187742b1d8e0e6235",
+        "currentCleanFilteredBlob": "e7cbbc8efbc1d2f6765aaee187742b1d8e0e6235",
+        "equal": true
+      }
+    ],
+    "gitContentChanges": [],
+    "lineEndingOnlyDifference": {
+      "path": "public/creative/OFL-Anton.txt",
+      "gitEol": "i/lf    w/crlf  attr/text=auto eol=lf \tpublic/creative/OFL-Anton.txt",
+      "currentCrlfCount": 93,
+      "currentLoneLfCount": 0,
+      "normalizedLfSha256": "9267baca92b7a7ce9db6dd9e6cc32c9fe3ddf1ac96e421d5f87c5746b9089d6a",
+      "normalizedLfEqualsBaseline": true,
+      "trackedDiff": null,
+      "explanation": "Only the worktree CRLF representation differs from the baseline LF blob. Text content and Git clean-filtered blob are identical; no asset content edit is present."
+    }
+  },
+  "trackedChangedFiles": [
+    "M\tsrc/app/App.tsx",
+    "M\tsrc/app/creative/CreativeHome.css",
+    "M\tsrc/app/creative/CreativeHome.tsx",
+    "M\tsrc/app/creative/creative.css",
+    "M\tsrc/features/listings/creative-explore.css",
+    "M\tsrc/features/listings/index.tsx",
+    "M\tsrc/shared/ui/creative/FlipSkill.css",
+    "M\tsrc/shared/ui/creative/FlipSkill.tsx"
+  ],
+  "untrackedFiles": ["e2e/creative-layout.spec.ts"],
+  "limitations": [
+    "Source fingerprints do not establish pixel-identical browser output. Rendered screenshots are separate evidence.",
+    "No check or Playwright command was rerun by this audit; test totals supplied by the root agent are not independently re-certified here."
+  ],
+  "allProtectedChecksPass": true,
+  "allProtectedRawBytesPass": false,
+  "protectionInterpretation": "Hero JSX/CSS/keyframes, global Hero ancestors/fonts, routes and module slots are byte-identical. Protected source scopes are unchanged. All image/font binary bytes are identical and all 10 asset files match their Git clean-filtered baseline content; one license text retains worktree CRLF instead of baseline LF."
+}

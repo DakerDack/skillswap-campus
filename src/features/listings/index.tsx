@@ -95,7 +95,12 @@ function ListingsResults({
       {editorial ? (
         <div className="creative-explore-content">
           <div className="creative-results-caption">
-            <span>ON THE BOARD / 共 {result.data.length} 条上架帖子</span>
+            <div className="creative-results-summary">
+              <span>ON THE BOARD</span>
+              <p>
+                共 <strong>{result.data.length}</strong> 条上架帖子
+              </p>
+            </div>
             <span>翻到另一面，了解彼此的需要 ↻</span>
           </div>
           <div className="creative-feature-grid" data-count={featured.length}>
@@ -185,49 +190,61 @@ export function ExplorePage() {
         </div>
       </header>
       <form className="listings-filters" aria-label="筛选帖子" onSubmit={apply}>
-        <label className="listings-field">
-          关键词
-          <input
-            type="search"
-            value={draft.query}
-            onChange={(event) => setDraft({ ...draft, query: event.target.value })}
-          />
-        </label>
-        <div className="listings-field">
-          <label htmlFor="listings-kind-filter">供需类型</label>
-          <select
-            id="listings-kind-filter"
-            value={draft.kind}
-            onChange={(event) => setDraft({ ...draft, kind: event.target.value })}
-          >
-            <option value="">全部</option>
-            <option value="offer">提供技能</option>
-            <option value="need">寻求帮助</option>
-          </select>
+        <div className="creative-filter-heading">
+          <div>
+            <span>FIND YOUR NEXT EXCHANGE</span>
+            <h3>筛选供需</h3>
+          </div>
+          <p>按关键词、供需类型或分类查找</p>
         </div>
-        <label className="listings-field">
-          分类
-          <input
-            type="text"
-            placeholder="例如：摄影（精确匹配）"
-            value={draft.category}
-            onChange={(event) => setDraft({ ...draft, category: event.target.value })}
-          />
-        </label>
-        <div className="listings-actions">
-          <button className="listings-button" type="submit">
-            应用筛选
-          </button>
-          <button
-            className="listings-button is-secondary"
-            type="button"
-            onClick={() => {
-              setDraft({ kind: '', category: '', query: '' });
-              setFilters({});
-            }}
-          >
-            清空筛选
-          </button>
+        <div className="creative-filter-controls">
+          <label className="listings-field creative-filter-search">
+            关键词
+            <span className="creative-filter-input">
+              <span className="creative-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={draft.query}
+                onChange={(event) => setDraft({ ...draft, query: event.target.value })}
+              />
+            </span>
+          </label>
+          <div className="listings-field creative-filter-kind">
+            <label htmlFor="listings-kind-filter">供需类型</label>
+            <select
+              id="listings-kind-filter"
+              value={draft.kind}
+              onChange={(event) => setDraft({ ...draft, kind: event.target.value })}
+            >
+              <option value="">全部</option>
+              <option value="offer">提供技能</option>
+              <option value="need">寻求帮助</option>
+            </select>
+          </div>
+          <label className="listings-field creative-filter-category">
+            分类
+            <input
+              type="text"
+              placeholder="例如：摄影（精确匹配）"
+              value={draft.category}
+              onChange={(event) => setDraft({ ...draft, category: event.target.value })}
+            />
+          </label>
+          <div className="listings-actions creative-filter-actions">
+            <button className="listings-button creative-action is-primary" type="submit">
+              应用筛选
+            </button>
+            <button
+              className="listings-button creative-action is-secondary"
+              type="button"
+              onClick={() => {
+                setDraft({ kind: '', category: '', query: '' });
+                setFilters({});
+              }}
+            >
+              清空筛选
+            </button>
+          </div>
         </div>
       </form>
       <ListingsResults

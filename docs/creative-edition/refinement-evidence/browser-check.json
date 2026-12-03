@@ -1,0 +1,434 @@
+{
+  "browser": "158.0.8127.89",
+  "viewports": [
+    {
+      "page": "home",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 2002,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1271,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "height": 1963,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "height": 1261,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 1928,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 1309,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 3100,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 2143,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 3222,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 2206,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    }
+  ],
+  "cards": [
+    {
+      "page": "home",
+      "width": 647.515625,
+      "title": "校园摄影入门指导",
+      "x": 60.484375,
+      "y": 979.546875,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "home",
+      "width": 647.515625,
+      "title": "希望学习 Python 入门",
+      "x": 732,
+      "y": 979.546875,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "explore",
+      "width": 645.515625,
+      "title": "校园摄影入门指导",
+      "x": 60.484375,
+      "y": 628.59375,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "explore",
+      "width": 645.515625,
+      "title": "希望学习 Python 入门",
+      "x": 734,
+      "y": 636.59375,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "home",
+      "width": 574.234375,
+      "title": "校园摄影入门指导",
+      "x": 53.765625,
+      "y": 943.34375,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "home",
+      "width": 574.234375,
+      "title": "希望学习 Python 入门",
+      "x": 652,
+      "y": 943.34375,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "explore",
+      "width": 572.234375,
+      "title": "校园摄影入门指导",
+      "x": 53.765625,
+      "y": 618.515625,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "explore",
+      "width": 572.234375,
+      "title": "希望学习 Python 入门",
+      "x": 654,
+      "y": 626.515625,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "home",
+      "width": 342.734375,
+      "title": "校园摄影入门指导",
+      "x": 32.25,
+      "y": 892,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "home",
+      "width": 342.75,
+      "title": "希望学习 Python 入门",
+      "x": 392.984375,
+      "y": 892,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "explore",
+      "width": 339.734375,
+      "title": "校园摄影入门指导",
+      "x": 32.25,
+      "y": 666.59375,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "explore",
+      "width": 339.75,
+      "title": "希望学习 Python 入门",
+      "x": 395.984375,
+      "y": 674.59375,
+      "height": 360,
+      "descriptionHeight": 25,
+      "descriptionFullHeight": 25
+    },
+    {
+      "page": "home",
+      "width": 337.5,
+      "title": "校园摄影入门指导",
+      "x": 18.75,
+      "y": 1276.171875,
+      "height": 330,
+      "descriptionHeight": 53,
+      "descriptionFullHeight": 53
+    },
+    {
+      "page": "home",
+      "width": 337.5,
+      "title": "希望学习 Python 入门",
+      "x": 18.75,
+      "y": 1788.171875,
+      "height": 330,
+      "descriptionHeight": 26,
+      "descriptionFullHeight": 26
+    },
+    {
+      "page": "explore",
+      "width": 337.5,
+      "title": "校园摄影入门指导",
+      "x": 18.75,
+      "y": 885.09375,
+      "height": 365,
+      "descriptionHeight": 53,
+      "descriptionFullHeight": 53
+    },
+    {
+      "page": "explore",
+      "width": 337.5,
+      "title": "希望学习 Python 入门",
+      "x": 18.75,
+      "y": 1398.09375,
+      "height": 365,
+      "descriptionHeight": 26,
+      "descriptionFullHeight": 26
+    },
+    {
+      "page": "home",
+      "width": 288,
+      "title": "校园摄影入门指导",
+      "x": 16,
+      "y": 1271.09375,
+      "height": 330,
+      "descriptionHeight": 53,
+      "descriptionFullHeight": 53
+    },
+    {
+      "page": "home",
+      "width": 288,
+      "title": "希望学习 Python 入门",
+      "x": 16,
+      "y": 1783.09375,
+      "height": 330,
+      "descriptionHeight": 53,
+      "descriptionFullHeight": 53
+    },
+    {
+      "page": "explore",
+      "width": 288,
+      "title": "校园摄影入门指导",
+      "x": 16,
+      "y": 903.890625,
+      "height": 365,
+      "descriptionHeight": 53,
+      "descriptionFullHeight": 53
+    },
+    {
+      "page": "explore",
+      "width": 288,
+      "title": "希望学习 Python 入门",
+      "x": 16,
+      "y": 1416.890625,
+      "height": 365,
+      "descriptionHeight": 53,
+      "descriptionFullHeight": 53
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "secondary-brand-color",
+      "actual": "rgb(21, 21, 21)"
+    },
+    {
+      "name": "real-detail-navigation",
+      "path": "/listings/listing-photo"
+    },
+    {
+      "name": "identity-switch",
+      "selected": "demo-b",
+      "apiOk": true
+    },
+    {
+      "name": "zero-1440",
+      "count": 0,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1000,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "name": "one-1440",
+      "count": 1,
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 1263,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "name": "zero-375",
+      "count": 0,
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1167,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "name": "one-375",
+      "count": 1,
+      "width": 375,
+      "scrollWidth": 375,
+      "height": 1630,
+      "imagesLoaded": true,
+      "fontLoaded": true
+    },
+    {
+      "name": "six-unique-records",
+      "ids": [
+        "/listings/listing-photo",
+        "/listings/listing-python",
+        "/listings/listing-1",
+        "/listings/listing-2",
+        "/listings/listing-3",
+        "/listings/listing-4"
+      ]
+    },
+    {
+      "name": "keyboard-and-reduced-motion",
+      "Enter": true,
+      "Space": true,
+      "noTransform": true,
+      "zeroDuration": true
+    },
+    {
+      "name": "touch-tap-both-directions",
+      "emulation": "Chrome mobile context, not physical device"
+    }
+  ],
+  "hero": [
+    {
+      "width": 1440,
+      "htmlUnchanged": true,
+      "boundsUnchanged": true,
+      "bounds": {
+        "x": 60.484375,
+        "y": 84,
+        "width": 1319.03125,
+        "height": 670
+      }
+    },
+    {
+      "width": 1280,
+      "htmlUnchanged": true,
+      "boundsUnchanged": true,
+      "bounds": {
+        "x": 53.765625,
+        "y": 84,
+        "width": 1172.46875,
+        "height": 640
+      }
+    },
+    {
+      "width": 375,
+      "htmlUnchanged": true,
+      "boundsUnchanged": true,
+      "bounds": {
+        "x": 18.75,
+        "y": 170,
+        "width": 337.5,
+        "height": 819.28125
+      }
+    }
+  ],
+  "errors": [],
+  "temporaryFixtures": [
+    {
+      "id": "listing-1",
+      "ownerId": "demo-a",
+      "kind": "offer",
+      "title": "吉他节奏互助",
+      "category": "音乐",
+      "description": "经现有 Mock API 创建的临时布局验收记录，不是正式业务内容。",
+      "active": true
+    },
+    {
+      "id": "listing-2",
+      "ownerId": "demo-a",
+      "kind": "need",
+      "title": "英语口语互助",
+      "category": "语言",
+      "description": "经现有 Mock API 创建的临时布局验收记录，不是正式业务内容。",
+      "active": true
+    },
+    {
+      "id": "listing-3",
+      "ownerId": "demo-a",
+      "kind": "offer",
+      "title": "文献阅读与课堂表达练习",
+      "category": "学术表达 / AcademicCommunicationWorkshop",
+      "description": "经现有 Mock API 创建的临时布局验收记录，不是正式业务内容。",
+      "active": true
+    },
+    {
+      "id": "listing-4",
+      "ownerId": "demo-a",
+      "kind": "need",
+      "title": "希望练习海报排版",
+      "category": "设计",
+      "description": "经现有 Mock API 创建的临时布局验收记录，不是正式业务内容。",
+      "active": true
+    }
+  ]
+}

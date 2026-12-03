@@ -105,8 +105,27 @@ export function App() {
       <footer className="site-footer">
         {creative ? (
           <>
-            <span>SKILLSWAP / CAMPUS CREATIVE EDITION</span>
-            <span>同一标签页内演示 · 刷新后恢复初始数据</span>
+            <div className="creative-footer-brand">
+              <span>
+                SKILLSWAP <i aria-hidden="true">//</i>
+              </span>
+              <p>分享一点擅长，连接一次互助。</p>
+            </div>
+            <nav className="creative-footer-nav" aria-label="页脚导航">
+              <Link to="/explore">
+                继续探索 <span aria-hidden="true">↗</span>
+              </Link>
+              <Link to="/publish">
+                发布供需 <span aria-hidden="true">↗</span>
+              </Link>
+              <Link to="/bookings">
+                查看预约 <span aria-hidden="true">↗</span>
+              </Link>
+            </nav>
+            <div className="creative-footer-colophon">
+              <span>CAMPUS CREATIVE EDITION</span>
+              <span>同一标签页内演示 · 刷新后恢复初始数据</span>
+            </div>
           </>
         ) : (
           'SkillSwap Campus · 三人课程项目 · 当前仅为项目骨架'
