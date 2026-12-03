@@ -1,0 +1,50 @@
+{
+  "baseline": "7ceaabeb82b0d4c063fdb2db54a06a472b71dd5e",
+  "branch": "feature/skills",
+  "ranges": [
+    {
+      "path": "src/features/listings/ListingForm.tsx",
+      "label": "form business state validation submit focus",
+      "equal": true,
+      "sha256": "defb3c333c4b5eda4edf88c9d429c57914057cb753caad80adbdc029c2196f70"
+    },
+    {
+      "path": "src/features/listings/index.tsx",
+      "label": "approved Explore UI and behavior",
+      "equal": true,
+      "sha256": "2eff40ec44f10feea65517dc851d480124f435b64cf0f223a8475054d95e69cc"
+    },
+    {
+      "path": "src/features/listings/index.tsx",
+      "label": "detail effects permissions and mutation",
+      "equal": true,
+      "sha256": "0f1d153ac6d3ef600b8def08f74aee0e7a37f44e52f79fd4c14aeba7c89531c0"
+    },
+    {
+      "path": "src/app/App.tsx",
+      "label": "public route definitions",
+      "equal": true,
+      "sha256": "5bfba0fd1060a7d134a3d04282b8b5ea4e3e77db5877a5c46cf73331660a01b2"
+    }
+  ],
+  "protectedScopes": [
+    "src/features/booking",
+    "src/features/fulfillment",
+    "src/shared/api",
+    "src/shared/contracts",
+    "src/shared/mocks",
+    "src/shared/session",
+    "src/app/creative/CreativeHome.tsx",
+    "src/app/creative/CreativeHome.css",
+    "src/app/creative/creative.css",
+    "src/features/listings/creative-explore.css",
+    "src/shared/ui/creative",
+    "public/creative",
+    "public/mockServiceWorker.js",
+    "public/skillswapMockServiceWorker.js",
+    "package.json",
+    "package-lock.json"
+  ],
+  "protectedFileChanges": [],
+  "note": "CONTRACT prose and App theme predicate/profile display intentionally extended; API and route signatures unchanged."
+}

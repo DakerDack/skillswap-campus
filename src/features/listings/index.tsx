@@ -11,30 +11,38 @@ import { useApi, useSession } from '../../shared/session';
 import { Feedback } from '../../shared/ui/Feedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
-import { FlipSkill } from '../../shared/ui/creative/FlipSkill';
+import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
 import './listings.css';
 import './creative-explore.css';
+import './creative-listing-pages.css';
 
 const nickname = (id: string) => DEMO_USERS.find((user) => user.id === id)?.nickname ?? id;
 const kindLabel = (kind: ListingKind) => (kind === 'offer' ? '提供技能' : '寻求帮助');
 
-function ListingCard({ listing }: { listing: Listing }) {
+function ListingCard({ listing, index }: { listing: Listing; index: number }) {
   return (
-    <article className="listing-card" aria-label={listing.title}>
-      <div className="listing-card-top">
-        <span className="listing-kind" data-kind={listing.kind}>
-          {kindLabel(listing.kind)}
-        </span>
-        <span className="listing-status">{listing.active ? '已上架' : '已下架'}</span>
+    <article className="listing-card creative-own-card" aria-label={listing.title}>
+      <span className="creative-own-index" aria-hidden="true">
+        {String(index).padStart(2, '0')}
+      </span>
+      <div className="creative-own-copy">
+        <div className="listing-card-top">
+          <span className="listing-kind" data-kind={listing.kind}>
+            {kindLabel(listing.kind)}
+          </span>
+          <span className="listing-status" data-active={listing.active}>
+            {listing.active ? '已上架' : '已下架'}
+          </span>
+        </div>
+        <h3>{listing.title}</h3>
+        <p className="listing-description">{listing.description}</p>
+        <div className="listing-card-meta">
+          <span>{listing.category}</span>
+          <span>{nickname(listing.ownerId)}</span>
+        </div>
       </div>
-      <h3>{listing.title}</h3>
-      <p className="listing-description">{listing.description}</p>
-      <div className="listing-card-meta">
-        <span>{listing.category}</span>
-        <span>{nickname(listing.ownerId)}</span>
-      </div>
-      <Link className="listings-button is-secondary" to={`/listings/${listing.id}`}>
-        查看详情
+      <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
+        查看详情 <span aria-hidden="true">↗</span>
       </Link>
     </article>
   );
@@ -143,8 +151,8 @@ function ListingsResults({
         </div>
       ) : (
         <div className="listings-grid">
-          {result.data.map((listing) => (
-            <ListingCard key={listing.id} listing={listing} />
+          {result.data.map((listing, index) => (
+            <ListingCard key={listing.id} listing={listing} index={index + 1} />
           ))}
         </div>
       )}
@@ -291,27 +299,55 @@ export function PublishPage() {
   const api = useApi();
   const navigate = useNavigate();
   return (
-    <section className="listings" aria-label="发布技能或需求">
+    <section
+      className="listings creative-listing-page creative-listing-publish"
+      aria-label="发布技能或需求"
+    >
       <header className="listings-heading">
         <div>
+          <p className="creative-listing-kicker" aria-hidden="true">
+            POST A <em>POSSIBILITY.</em>
+          </p>
           <h2>发布技能或需求</h2>
           <p className="listings-lead">
             写清你能提供什么，或需要怎样的帮助。当前身份：{nickname(activeUserId)}
           </p>
         </div>
-        <Link className="listings-button is-secondary" to="/explore">
-          返回探索
+        <Link className="creative-detail-link" to="/explore">
+          返回探索 <span aria-hidden="true">↗</span>
         </Link>
       </header>
-      <ListingForm
-        key={activeUserId}
-        onSubmit={(input) => api.createListing(input)}
-        onSaved={(listing) =>
-          navigate(`/listings/${listing.id}`, {
-            state: { listingMessage: '帖子发布成功。', actorId: activeUserId },
-          })
-        }
-      />
+      <div className="creative-publish-layout">
+        <div className="creative-publish-form">
+          <ListingForm
+            key={activeUserId}
+            onSubmit={(input) => api.createListing(input)}
+            onSaved={(listing) =>
+              navigate(`/listings/${listing.id}`, {
+                state: { listingMessage: '帖子发布成功。', actorId: activeUserId },
+              })
+            }
+          />
+        </div>
+        <aside className="creative-publish-guide" aria-label="填写提示">
+          <span className="creative-listing-eyebrow">A GOOD PLACE TO START</span>
+          <h3>把事情，说具体。</h3>
+          <ol>
+            <li>
+              <h4>先写清想做的事</h4>
+              <p>标题写明你能分享的技能，或想解决的问题，让同学一眼看懂。</p>
+            </li>
+            <li>
+              <h4>再给出一点线索</h4>
+              <p>分类简洁准确。详细说明适合谁、已有基础，以及希望获得怎样的帮助。</p>
+            </li>
+            <li>
+              <h4>发布之后，仍可调整</h4>
+              <p>你可以编辑内容、上架或下架。帖子类型发布后不可更改。</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
     </section>
   );
 }
@@ -389,12 +425,21 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
 
   const listing = result?.ok ? result.data : undefined;
   const own = listing?.ownerId === activeUserId;
+  const artwork = listing ? listingArtwork(listing) : 'type';
   return (
-    <section className="listings" aria-label="技能信息详情">
+    <section
+      className="listings creative-listing-page creative-listing-detail-page"
+      aria-label="技能信息详情"
+    >
       <header className="listings-heading">
-        <h2>技能信息详情</h2>
-        <Link className="listings-button is-secondary" to="/explore">
-          返回探索
+        <div>
+          <p className="creative-listing-kicker" aria-hidden="true">
+            THE <em>DETAILS.</em>
+          </p>
+          <h2>技能信息详情</h2>
+        </div>
+        <Link className="creative-detail-link" to="/explore">
+          返回探索 <span aria-hidden="true">↗</span>
         </Link>
       </header>
       {!result ? (
@@ -407,77 +452,144 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
         listing && (
           <>
             {notice && <Feedback kind="success">{notice}</Feedback>}
-            <article className="listing-detail">
-              <div className="listing-card-top">
-                <span className="listing-kind" data-kind={listing.kind}>
-                  {kindLabel(listing.kind)}
-                </span>
-                <span className="listing-status">{listing.active ? '已上架' : '已下架'}</span>
-              </div>
-              <h3>{listing.title}</h3>
-              <dl className="listing-facts">
-                <div>
-                  <dt>分类</dt>
-                  <dd>{listing.category}</dd>
+            <div className="creative-listing-overview">
+              <article className="listing-detail creative-listing-sheet">
+                <div className="listing-card-top">
+                  <span className="listing-kind" data-kind={listing.kind}>
+                    {kindLabel(listing.kind)}
+                  </span>
+                  <span className="listing-status" data-active={listing.active}>
+                    {listing.active ? '已上架' : '已下架'}
+                  </span>
                 </div>
-                <div>
-                  <dt>发布者</dt>
-                  <dd>{nickname(listing.ownerId)}</dd>
+                <h3>{listing.title}</h3>
+                <dl className="listing-facts">
+                  <div>
+                    <dt>分类</dt>
+                    <dd>{listing.category}</dd>
+                  </div>
+                  <div>
+                    <dt>发布者</dt>
+                    <dd>{nickname(listing.ownerId)}</dd>
+                  </div>
+                </dl>
+                <div className="creative-listing-description">
+                  <h4 className="creative-listing-section-label">
+                    <span aria-hidden="true">01 /</span> 互助说明
+                  </h4>
+                  <p className="listing-description">{listing.description}</p>
                 </div>
-              </dl>
-              <p className="listing-description">{listing.description}</p>
-              {own && !editing && (
-                <div className="listings-actions">
-                  <button
-                    ref={editButton}
-                    className="listings-button"
-                    type="button"
-                    disabled={changing}
-                    onClick={() => {
-                      setEditing(true);
-                      setNotice('');
-                      setError('');
-                    }}
-                  >
-                    编辑帖子
-                  </button>
-                  <button
-                    className="listings-button is-secondary"
-                    type="button"
-                    disabled={changing}
-                    onClick={() => void toggle(listing)}
-                  >
-                    {changing ? '正在更新…' : listing.active ? '下架帖子' : '上架帖子'}
-                  </button>
-                </div>
-              )}
-              {error && (
-                <Feedback kind="error" onRetry={() => void toggle(listing)}>
-                  {error}
-                </Feedback>
-              )}
-            </article>
+                {own && !editing && (
+                  <div className="listings-actions">
+                    <button
+                      ref={editButton}
+                      className="creative-action is-primary"
+                      type="button"
+                      disabled={changing}
+                      onClick={() => {
+                        setEditing(true);
+                        setNotice('');
+                        setError('');
+                      }}
+                    >
+                      <span className="creative-action-label">编辑帖子</span>
+                      <span className="creative-action-icon" aria-hidden="true">
+                        ↗
+                      </span>
+                    </button>
+                    <button
+                      className="creative-action is-secondary"
+                      type="button"
+                      disabled={changing}
+                      onClick={() => void toggle(listing)}
+                    >
+                      <span className="creative-reset-icon" aria-hidden="true">
+                        ↻
+                      </span>
+                      <span className="creative-action-label">
+                        {changing ? '正在更新…' : listing.active ? '下架帖子' : '上架帖子'}
+                      </span>
+                    </button>
+                  </div>
+                )}
+                {error && (
+                  <Feedback kind="error" onRetry={() => void toggle(listing)}>
+                    {error}
+                  </Feedback>
+                )}
+              </article>
+              <figure className="creative-listing-art" data-art={artwork}>
+                {artwork === 'photo' ? (
+                  <>
+                    <span className="creative-listing-art-title" aria-hidden="true">
+                      A NEW
+                      <br />
+                      FOCUS.
+                    </span>
+                    <img
+                      src="/creative/round-2/camera-cutout.png"
+                      width="1536"
+                      height="1024"
+                      alt=""
+                    />
+                  </>
+                ) : artwork === 'code' ? (
+                  <>
+                    <span className="creative-listing-art-title" aria-hidden="true">
+                      HELLO,
+                      <br />
+                      WORLD.
+                    </span>
+                    <img
+                      src="/creative/round-2/coding-desk.png"
+                      width="1448"
+                      height="1086"
+                      alt=""
+                    />
+                  </>
+                ) : (
+                  <div className="creative-listing-type-art" aria-hidden="true">
+                    <span>↗</span>
+                    <strong>{listing.category}</strong>
+                  </div>
+                )}
+                <figcaption>
+                  {artwork === 'type' ? '分类' : '编辑配图'} / {listing.category}
+                </figcaption>
+              </figure>
+            </div>
             {own && editing && (
-              <ListingForm
-                initial={listing}
-                onSubmit={({ title, category, description }) =>
-                  api.updateListing(id, { title, category, description })
-                }
-                onSaved={(saved) => {
-                  setResult({ ok: true, data: saved });
-                  setEditing(false);
-                  setNotice('修改已保存。');
-                }}
-                onCancel={() => setEditing(false)}
-              />
+              <div className="creative-listing-edit">
+                <ListingForm
+                  initial={listing}
+                  onSubmit={({ title, category, description }) =>
+                    api.updateListing(id, { title, category, description })
+                  }
+                  onSaved={(saved) => {
+                    setResult({ ok: true, data: saved });
+                    setEditing(false);
+                    setNotice('修改已保存。');
+                  }}
+                  onCancel={() => setEditing(false)}
+                />
+              </div>
             )}
             {!listing.active && (
               <Feedback kind="empty">帖子已下架，其他同学无法新建预约；已有预约不受影响。</Feedback>
             )}
             {!own && listing.active && bookingRequest}
-            {own && <p className="listings-lead">这是你的帖子，不能预约自己的帖子。</p>}
-            <section className="listing-reviews" aria-label="帖子评价">
-              <h3>同学评价</h3>
+            {own && (
+              <p className="listings-lead creative-listing-owner-note">
+                这是你的帖子，不能预约自己的帖子。
+              </p>
+            )}
+            <section className="listing-reviews creative-listing-reviews" aria-label="帖子评价">
+              <header className="creative-listing-reviews-heading">
+                <span className="creative-listing-section-label" aria-hidden="true">
+                  02 / FROM THE CAMPUS
+                </span>
+                <h3>同学评价</h3>
+              </header>
               {!reviews ? (
                 <Feedback kind="loading">正在加载评价…</Feedback>
               ) : !reviews.ok ? (
@@ -509,14 +621,20 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
 export function MyListingsPanel() {
   const { activeUserId } = useSession();
   return (
-    <section className="listings" aria-label="我的发布">
+    <section className="listings creative-listing-page creative-own-listings" aria-label="我的发布">
       <header className="listings-heading">
         <div>
+          <p className="creative-listing-kicker" aria-hidden="true">
+            YOUR <em>BOARD.</em>
+          </p>
           <h2>我的发布</h2>
           <p className="listings-lead">{nickname(activeUserId)}的技能与求助，包含已下架帖子。</p>
         </div>
-        <Link className="listings-button" to="/publish">
-          发布技能或需求
+        <Link className="creative-action is-primary" to="/publish">
+          <span className="creative-action-label">发布技能或需求</span>
+          <span className="creative-action-icon" aria-hidden="true">
+            ↗
+          </span>
         </Link>
       </header>
       <ListingsResults key={activeUserId} filters={{ ownerId: activeUserId }} own />
