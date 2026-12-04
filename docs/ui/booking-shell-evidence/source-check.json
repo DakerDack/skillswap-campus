@@ -1,0 +1,36 @@
+{
+  "baseline": "9409d85674cadcf303b0cc1bb7b7b72d6a10b376",
+  "branch": "feature/skills",
+  "protectedPaths": [
+    "src/features",
+    "src/shared",
+    "public",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "vite.config.ts",
+    "eslint.config.mjs",
+    ".github"
+  ],
+  "protectedApp": [
+    "src/app/creative/CreativeHome.css",
+    "src/app/creative/CreativeHome.tsx",
+    "src/app/creative/CreativeNavigation.css",
+    "src/app/creative/CreativeProfile.css",
+    "src/app/creative/creative.css",
+    "src/app/styles.css"
+  ],
+  "protectedDiff": [],
+  "routesUnchanged": true,
+  "routeCompositionUnchanged": true,
+  "originalTestsUnchanged": 12,
+  "newPermanentTests": 2,
+  "integration": {
+    "B": "8ec84df4f0e3679a151160ee38e81213c5eaba52",
+    "C": "c4c2a0071b92c045557d802764a9be628da0739d",
+    "sourceFilesUnchanged": 17,
+    "testsCopiedWithoutEdits": true,
+    "notAGitMerge": true
+  },
+  "changedSource": ["src/app/App.tsx", "src/app/creative/CreativeWorkflow.css"]
+}
