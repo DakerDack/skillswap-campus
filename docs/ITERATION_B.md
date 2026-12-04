@@ -13,15 +13,15 @@
 
 ## 当前状态
 
-| 项       | 值                                                                   |
-| -------- | -------------------------------------------------------------------- |
-| 阶段     | **M4 单测与 e2e 已完成，待验收；M5（合并 develop / 与 C 联调）待 C** |
-| 最后更新 | 2026-12-04                                                           |
-| 本地环境 | Node v24.19.0 / npm 11.17.0                                          |
-| 基线检查 | `npm run check` 全绿；单测 60 passed；e2e 18 passed / 2 skipped      |
-| 开发服务 | `npm run dev` → http://localhost:5173/                               |
-| 当前分支 | `feature/matching`；M1–M4 已提交，远端同步状态见 `git ls-remote`     |
-| 已知阻塞 | 无                                                                   |
+| 项       | 值                                                               |
+| -------- | ---------------------------------------------------------------- |
+| 阶段     | **M1–M4 已完成并推送；M5（合并 develop / 与 C 联调）待 C**       |
+| 最后更新 | 2026-12-04                                                       |
+| 本地环境 | Node v24.19.0 / npm 11.17.0                                      |
+| 基线检查 | `npm run check` 全绿；单测 60 passed；e2e 18 passed / 2 skipped  |
+| 开发服务 | `npm run dev` → http://localhost:5173/                           |
+| 当前分支 | `feature/matching`；M1–M4 已提交，远端同步状态见 `git ls-remote` |
+| 已知阻塞 | 无                                                               |
 
 ## 已完成（准备阶段）
 
@@ -144,3 +144,5 @@
 | 工程 | 安装 Playwright Chromium（123.8 MiB）                                                                                                            | 本机 `ms-playwright`                                              | 安装成功                                 |
 | 验证 | `npm run check` 全绿；修正 e2e 格式后复跑 e2e，结果仍为 18 passed / 2 skipped                                                                    | —                                                                 | 命令输出                                 |
 | 说明 | 六类错误中的 `NETWORK_ERROR` 由共享 `tests/api.test.ts` 覆盖，UI 统一展示 `result.error.message`                                                 | `src/shared/api`                                                  | 现有测试通过                             |
+| 复核 | M4 推送前复核：工作区干净；`npm run check` 全绿；`npm run test:e2e` 18 passed / 2 skipped                                                        | `logic.test.ts`、`booking.spec.ts`                                | 命令输出                                 |
+| 推送 | `git push origin feature/matching`，远端从 `50a6e4b` 更新到 `45f7944`                                                                            | `origin/feature/matching`                                         | `git ls-remote` 与本地 HEAD 一致         |
