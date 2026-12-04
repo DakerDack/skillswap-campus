@@ -1,0 +1,48 @@
+{
+  "browser": "158.0.8127.89",
+  "touch": [
+    {
+      "width": 375,
+      "retryRestoresRealData": true,
+      "target": {
+        "x": 77.75,
+        "y": 891.28125,
+        "width": 84,
+        "height": 44
+      },
+      "emulatedNotPhysicalDevice": true
+    },
+    {
+      "width": 320,
+      "retryRestoresRealData": true,
+      "target": {
+        "x": 75,
+        "y": 910.078125,
+        "width": 84,
+        "height": 44
+      },
+      "emulatedNotPhysicalDevice": true
+    }
+  ],
+  "motion": [
+    {
+      "reducedMotion": "no-preference",
+      "buttonStable": true,
+      "pseudo": {
+        "transform": "matrix(0.85, 0, 0, 0.85, 0, 0)",
+        "transition": "0.16s"
+      },
+      "keyboardRetryRestoresRealData": true
+    },
+    {
+      "reducedMotion": "reduce",
+      "buttonStable": true,
+      "pseudo": {
+        "transform": "none",
+        "transition": "0s"
+      },
+      "keyboardRetryRestoresRealData": true
+    }
+  ],
+  "pageErrors": []
+}

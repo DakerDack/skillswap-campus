@@ -4,14 +4,6 @@
   color: var(--creative-ink);
 }
 
-.creative-listing-page :is(.feedback-message--loading, .feedback-message--empty) {
-  border: 0;
-  border-left: 3px solid #b9a78b;
-  border-radius: 2px 14px 14px 2px;
-  background: #eee4d4;
-  color: #62594e;
-}
-
 .creative-listing-page > .listings-heading {
   align-items: end;
   gap: 24px;

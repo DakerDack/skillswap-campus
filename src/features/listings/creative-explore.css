@@ -142,36 +142,6 @@
 .creative-filter-input:focus-within .creative-search-icon {
   color: #b24b20;
 }
-.creative-explore .feedback-message {
-  min-height: 112px;
-  border: 0;
-  border-radius: 0;
-  border-left: 3px solid var(--creative-orange);
-  background: #eee4d4;
-  color: var(--creative-ink);
-  padding: 24px;
-}
-.creative-explore .feedback-message--error {
-  border-left-color: #a44232;
-  color: #802b20;
-}
-.creative-explore .feedback-message-retry {
-  min-height: 44px;
-  padding: 9px 20px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--creative-ink);
-  color: var(--creative-paper);
-  transition:
-    transform 160ms ease,
-    background-color 160ms ease;
-}
-.creative-explore .feedback-message-retry:hover {
-  background: #4a3624;
-}
-.creative-explore .feedback-message-retry:active {
-  transform: scale(0.96);
-}
 .creative-filter-input {
   position: relative;
   display: block;
