@@ -1,28 +1,33 @@
-.booking-request {
+.booking-request,
+.booking-actions {
   margin-top: 28px;
   padding-top: 24px;
   border-top: 1px solid #e8edf3;
 }
 
-.booking-request h3 {
+.booking-request h3,
+.booking-actions h3 {
   margin: 8px 0 4px;
   font-size: 20px;
   color: #142134;
 }
 
-.booking-request .booking-ref {
+.booking-request .booking-ref,
+.booking-actions .booking-ref {
   margin: 0;
   font-size: 12px;
   color: #7b8a9d;
 }
 
-.booking-request .booking-status {
+.booking-request .booking-status,
+.booking-actions .booking-status {
   margin: 18px 0 0;
   font-size: 14px;
   color: #6b7c90;
 }
 
-.booking-request .booking-error {
+.booking-request .booking-error,
+.booking-actions .booking-error {
   margin: 18px 0 0;
   padding: 12px 14px;
   border: 1px solid #f3c9c6;
@@ -32,7 +37,8 @@
   font-size: 14px;
 }
 
-.booking-request .booking-notice {
+.booking-request .booking-notice,
+.booking-actions .booking-notice {
   margin: 18px 0 0;
   padding: 12px 14px;
   border: 1px solid #f1dfb8;
@@ -150,4 +156,60 @@
   font-size: 14px;
   font-weight: 600;
   color: #356fd1;
+}
+
+.booking-actions .booking-notice--ok {
+  border-color: #cfe6cf;
+  background: #eef6ee;
+  color: #1f6b33;
+}
+
+.booking-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.booking-button {
+  padding: 10px 18px;
+  border: 1px solid #d8e2ed;
+  border-radius: 10px;
+  background: #fff;
+  color: #29405b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booking-button:hover:not(:disabled) {
+  border-color: #adc4e3;
+  background: #f5f9ff;
+}
+
+.booking-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.booking-button--primary {
+  border-color: #356fd1;
+  background: #356fd1;
+  color: #fff;
+}
+
+.booking-button--primary:hover:not(:disabled) {
+  border-color: #2c5fb4;
+  background: #2c5fb4;
+}
+
+.booking-button--danger {
+  border-color: #e0b4b0;
+  background: #fff;
+  color: #b3261e;
+}
+
+.booking-button--danger:hover:not(:disabled) {
+  background: #fdf3f2;
 }

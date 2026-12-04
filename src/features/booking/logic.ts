@@ -1,4 +1,4 @@
-import { BOOKING_DURATION_MINUTES, type BookingStatus } from '../../shared/contracts';
+import { BOOKING_DURATION_MINUTES, type Booking, type BookingStatus } from '../../shared/contracts';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -45,6 +45,39 @@ const dateTimeFormatter = new Intl.DateTimeFormat('zh-CN', {
 export function formatLocalDateTime(iso: string): string {
   const date = new Date(iso);
   return Number.isNaN(date.getTime()) ? iso : dateTimeFormatter.format(date);
+}
+
+export interface BookingPermissions {
+  canAccept: boolean;
+  canReject: boolean;
+  canCancel: boolean;
+}
+
+/**
+ * 当前身份对该预约可执行的操作，规则见 CONTRACT.md「时间与状态」：
+ * - PENDING：仅 receiver 接受/拒绝；仅 sender 取消。
+ * - ACCEPTED：双方可取消。
+ * - 终态不可再操作。
+ */
+export function getBookingPermissions(
+  booking: Pick<Booking, 'status' | 'senderId' | 'receiverId'>,
+  activeUserId: string,
+): BookingPermissions {
+  const isSender = booking.senderId === activeUserId;
+  const isReceiver = booking.receiverId === activeUserId;
+
+  if (booking.status === 'PENDING') {
+    return { canAccept: isReceiver, canReject: isReceiver, canCancel: isSender };
+  }
+  if (booking.status === 'ACCEPTED') {
+    return { canAccept: false, canReject: false, canCancel: isSender || isReceiver };
+  }
+  return { canAccept: false, canReject: false, canCancel: false };
+}
+
+/** COMPLETED / REJECTED / CANCELLED 为终态。 */
+export function isTerminalStatus(status: BookingStatus): boolean {
+  return status === 'COMPLETED' || status === 'REJECTED' || status === 'CANCELLED';
 }
 
 export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {

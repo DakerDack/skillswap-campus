@@ -15,12 +15,12 @@
 
 | 项       | 值                                                                                |
 | -------- | --------------------------------------------------------------------------------- |
-| 阶段     | **M1（BookingRequest）已实现，待 B 验收；BookingActions 仍为占位**                |
-| 最后更新 | 2026-12-03                                                                        |
+| 阶段     | **M1、M2 均已通过验收；下一步 M3（边界与错误场景）**                              |
+| 最后更新 | 2026-12-04                                                                        |
 | 本地环境 | Node v24.19.0 / npm 11.17.0                                                       |
 | 基线检查 | `npm run check` 全绿（typecheck / lint / format / coverage 98.33% / build 1.10s） |
 | 开发服务 | `npm run dev` → http://localhost:5173/                                            |
-| 当前分支 | `feature/matching`（跟踪 `origin/feature/matching`），改动尚未提交                |
+| 当前分支 | `feature/matching`（跟踪 `origin/feature/matching`）；M2 已通过验收，尚未 push    |
 | 已知阻塞 | 无                                                                                |
 
 ## 已完成（准备阶段）
@@ -49,11 +49,11 @@
 
 | 编号 | 优先级 | 事项                             | 验收要点                                                                                              | 状态 |
 | ---- | ------ | -------------------------------- | ----------------------------------------------------------------------------------------------------- | ---- |
-| B-20 | P1     | 读取预约 `getBooking(bookingId)` | loading、NOT_FOUND、FORBIDDEN、终态分别有正确 UI                                                      | ⬜   |
-| B-21 | P1     | 按钮矩阵                         | PENDING：receiver 见接受/拒绝，sender 见取消；ACCEPTED：双方见取消；终态无操作                        | ⬜   |
-| B-22 | P1     | 状态变更调用                     | `respondBooking(id,'accept'/'reject')`、`cancelBooking(id)`；**成功才调用 `onChanged()`**，失败不调用 | ⬜   |
-| B-23 | P1     | 提交态与错误                     | 提交中禁用对应按钮；失败显示错误且不出现成功状态；身份切换后重读                                      | ⬜   |
-| B-24 | P2     | 时间与角色展示                   | 本地时区显示时间；展示 60 分钟区间；按 `providerId/consumerId` 展示角色，不硬编码 sender              | ⬜   |
+| B-20 | P1     | 读取预约 `getBooking(bookingId)` | loading、NOT_FOUND、FORBIDDEN、终态分别有正确 UI                                                      | ✅   |
+| B-21 | P1     | 按钮矩阵                         | PENDING：receiver 见接受/拒绝，sender 见取消；ACCEPTED：双方见取消；终态无操作                        | ✅   |
+| B-22 | P1     | 状态变更调用                     | `respondBooking(id,'accept'/'reject')`、`cancelBooking(id)`；**成功才调用 `onChanged()`**，失败不调用 | ✅   |
+| B-23 | P1     | 提交态与错误                     | 提交中禁用对应按钮；失败显示错误且不出现成功状态；身份切换后重读                                      | ✅   |
+| B-24 | P2     | 时间与角色展示                   | 本地时区显示时间；展示 60 分钟区间；按 `providerId/consumerId` 展示角色，不硬编码 sender              | ✅   |
 
 ### 三、公共反馈与跨模块
 
@@ -86,8 +86,8 @@
 
 | 里程碑 | 内容                               | 产出                                                      | 状态 |
 | ------ | ---------------------------------- | --------------------------------------------------------- | ---- |
-| M1     | BookingRequest 只读 + 表单骨架     | 能从 `/listings/listing-photo` 成功创建一条 PENDING 预约  | 🟡   |
-| M2     | BookingActions 按钮矩阵 + 状态流转 | `pending-offer` 可接受/拒绝/取消；`accepted-offer` 可取消 | ⬜   |
+| M1     | BookingRequest 只读 + 表单骨架     | 能从 `/listings/listing-photo` 成功创建一条 PENDING 预约  | ✅   |
+| M2     | BookingActions 按钮矩阵 + 状态流转 | `pending-offer` 可接受/拒绝/取消；`accepted-offer` 可取消 | ✅   |
 | M3     | 错误、边界、身份切换补齐           | 六类错误与 B-42 场景全部有真实反馈                        | ⬜   |
 | M4     | 测试补齐                           | 单测 + `e2e/booking.spec.ts` 通过                         | ⬜   |
 | M5     | 合并与联调                         | 合入 `develop`，与 C 验证 `onChanged`                     | ⬜   |
@@ -102,6 +102,7 @@
 | D4   | 错误提示使用内联文本 + `role="alert"`，不引入 toast 依赖                     |
 | D5   | 复用 `styles.css` 现有视觉语言，模块内新增 `booking.css` 局部样式            |
 | D6   | 本迭代记录提交到 `feature/matching`，作为个人贡献证据                        |
+| D7   | UI 审美由成员 A 统一负责；B 专注业务逻辑与状态正确性，样式从简、语义优先     |
 
 ## 迭代记录
 
@@ -118,3 +119,16 @@
 | 代码 | 实现 `BookingRequest`：读取帖子、禁止申请自己/下架帖子、表单提交、成功卡片、失败保留输入、身份切换重读、丢弃过期响应                                                                                                           | `BookingRequest.tsx`、`index.tsx`、`booking.css` | typecheck / lint / format 通过；`npm test` 46 passed；`npm run check` 全绿；build 1.10s |
 | 验证 | 浏览器实跑 `/listings/listing-photo`：demo-a 显示「这是你发布的帖子」；切到 demo-b 出现表单；提交后显示「预约申请已提交 / booking-1 / 待处理 / 2026/12/04 10:00（60 分钟）」及详情链接；无效时间显示「请选择有效的预约时间。」 | 运行中应用                                       | DOM 文本与快照核对（截图接口在本机超时，未取得图片）                                    |
 | 说明 | `BookingActions` 保持占位，留待 M2                                                                                                                                                                                             | `BookingActions.tsx`                             | e2e 插槽文字仍包含 `accepted-offer`                                                     |
+| 提交 | M1 验收通过后提交到本地 `feature/matching`                                                                                                                                                                                     | 6 个文件                                         | `566229b feat(booking): implement booking request flow (M1)`                            |
+| 决策 | 队友 A 明确：UI 审美由 A 负责，B 重点搭建业务；记为 D7                                                                                                                                                                         | 协作约定                                         | —                                                                                       |
+| 代码 | `logic.ts` 增加 `getBookingPermissions`（PENDING/ACCEPTED/终态权限矩阵）与 `isTerminalStatus`                                                                                                                                  | `logic.ts`                                       | typecheck / lint 通过                                                                   |
+| 代码 | 实现 `BookingActions`：读取预约、按身份和状态渲染按钮、接受/拒绝/取消、提交中禁用、成功才调 `onChanged()`、失败保留状态、身份切换重读并丢弃过期响应                                                                            | `BookingActions.tsx`、`booking.css`              | typecheck / lint / format / `npm test` 46 passed / `npm run check` 全绿 / build 1.16s   |
+| 验证 | 浏览器实跑：`pending-offer` demo-a 见接受+拒绝、demo-b 见取消；接受后变「已接受」且双方可取消；`accepted-offer` demo-b 取消后变「已取消」；`completed-offer` 显示终态提示、无按钮                                              | 运行中应用                                       | DOM 文本核对                                                                            |
+| 修正 | 终态提示「该预约已已完成」修正为「该预约状态为「已完成」」                                                                                                                                                                     | `BookingActions.tsx`                             | 浏览器复验通过                                                                          |
+
+### 2026-12-04
+
+| 类型 | 内容                                      | 影响范围                                                          | 验证                         |
+| ---- | ----------------------------------------- | ----------------------------------------------------------------- | ---------------------------- |
+| 验收 | B 本人按验收清单核对 M2，确认通过         | `BookingActions`                                                  | 用户确认「没问题，验收通过」 |
+| 提交 | M2 提交到本地 `feature/matching`，未 push | `BookingActions.tsx`、`booking.css`、`logic.ts`、`ITERATION_B.md` | 见 `git log`                 |
