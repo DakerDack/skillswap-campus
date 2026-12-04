@@ -146,3 +146,5 @@
 | 说明 | 六类错误中的 `NETWORK_ERROR` 由共享 `tests/api.test.ts` 覆盖，UI 统一展示 `result.error.message`                                                 | `src/shared/api`                                                  | 现有测试通过                             |
 | 复核 | M4 推送前复核：工作区干净；`npm run check` 全绿；`npm run test:e2e` 18 passed / 2 skipped                                                        | `logic.test.ts`、`booking.spec.ts`                                | 命令输出                                 |
 | 推送 | `git push origin feature/matching`，远端从 `50a6e4b` 更新到 `45f7944`                                                                            | `origin/feature/matching`                                         | `git ls-remote` 与本地 HEAD 一致         |
+
+| 协作 | 开 issue #5 并 @RyeYen，请 C 提供真实的 `onChanged` 刷新函数并同步 fulfillment 进度 | GitHub issue #5 | 已创建并通知 C |
