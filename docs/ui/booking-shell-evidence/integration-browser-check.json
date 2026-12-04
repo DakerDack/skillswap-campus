@@ -1,0 +1,1755 @@
+{
+  "browser": "158.0.8127.108",
+  "views": [
+    {
+      "name": "request-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1623,
+      "controls": [
+        {
+          "name": "datetime-local",
+          "selector": "INPUT",
+          "x": 60.484375,
+          "y": 933.6875,
+          "width": 520,
+          "height": 45,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 60.484375,
+          "y": 1041.6875,
+          "width": 520,
+          "height": 76,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "提交预约申请",
+          "selector": "booking-submit",
+          "x": 60.484375,
+          "y": 1135.6875,
+          "width": 124,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "hint": {
+        "color": "rgb(132, 147, 166)",
+        "fontSize": "12px",
+        "text": "每次固定 60 分钟，按浏览器本地时区显示，提交后存为 UTC。"
+      }
+    },
+    {
+      "name": "overview-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1541,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 968,
+          "y": 143,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 325,
+          "y": 348.46875,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 325,
+          "y": 574.9375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 325,
+          "y": 801.40625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 325,
+          "y": 1027.875,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 325,
+          "y": 1254.34375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "pending-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1093,
+      "controls": [
+        {
+          "name": "接受预约",
+          "selector": "booking-button booking-button--primary",
+          "x": 296,
+          "y": 838.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "name": "拒绝预约",
+          "selector": "booking-button",
+          "x": 400,
+          "y": 838.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(41, 64, 91)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "accepted-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1304,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 296,
+          "y": 838.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        },
+        {
+          "name": "确认完成",
+          "selector": "fulfillment-button",
+          "x": 325,
+          "y": 1016.84375,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1492,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 325,
+          "y": 1006.640625,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 325,
+          "y": 1094.03125,
+          "width": 790,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 325,
+          "y": 1204.8125,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "profile-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1719,
+      "controls": [
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 89.484375,
+          "y": 1139.78125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 89.484375,
+          "y": 1452.4375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "request-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1616,
+      "controls": [
+        {
+          "name": "datetime-local",
+          "selector": "INPUT",
+          "x": 53.765625,
+          "y": 927.0625,
+          "width": 520,
+          "height": 45,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 53.765625,
+          "y": 1035.0625,
+          "width": 520,
+          "height": 76,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "提交预约申请",
+          "selector": "booking-submit",
+          "x": 53.765625,
+          "y": 1129.0625,
+          "width": 124,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "hint": {
+        "color": "rgb(132, 147, 166)",
+        "fontSize": "12px",
+        "text": "每次固定 60 分钟，按浏览器本地时区显示，提交后存为 UTC。"
+      }
+    },
+    {
+      "name": "overview-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1541,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 888,
+          "y": 143,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 245,
+          "y": 348.46875,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 245,
+          "y": 574.9375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 245,
+          "y": 801.40625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 245,
+          "y": 1027.875,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 245,
+          "y": 1254.34375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "pending-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1093,
+      "controls": [
+        {
+          "name": "接受预约",
+          "selector": "booking-button booking-button--primary",
+          "x": 216,
+          "y": 838.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "name": "拒绝预约",
+          "selector": "booking-button",
+          "x": 320,
+          "y": 838.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(41, 64, 91)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "accepted-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1304,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 216,
+          "y": 838.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        },
+        {
+          "name": "确认完成",
+          "selector": "fulfillment-button",
+          "x": 245,
+          "y": 1016.84375,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1492,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 245,
+          "y": 1006.640625,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 245,
+          "y": 1094.03125,
+          "width": 790,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 245,
+          "y": 1204.8125,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "profile-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1710,
+      "controls": [
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 82.765625,
+          "y": 1130.234375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 82.765625,
+          "y": 1442.890625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "request-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1575,
+      "controls": [
+        {
+          "name": "datetime-local",
+          "selector": "INPUT",
+          "x": 32.25,
+          "y": 885.375,
+          "width": 520,
+          "height": 45,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 32.25,
+          "y": 993.375,
+          "width": 520,
+          "height": 76,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "提交预约申请",
+          "selector": "booking-submit",
+          "x": 32.25,
+          "y": 1087.375,
+          "width": 124,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "hint": {
+        "color": "rgb(132, 147, 166)",
+        "fontSize": "12px",
+        "text": "每次固定 60 分钟，按浏览器本地时区显示，提交后存为 UTC。"
+      }
+    },
+    {
+      "name": "overview-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1467,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 559.734375,
+          "y": 143,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 338.5,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 550.03125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 761.5625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 973.09375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 1184.625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "pending-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1062,
+      "controls": [
+        {
+          "name": "接受预约",
+          "selector": "booking-button booking-button--primary",
+          "x": 32.25,
+          "y": 807.203125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "name": "拒绝预约",
+          "selector": "booking-button",
+          "x": 136.25,
+          "y": 807.203125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(41, 64, 91)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "accepted-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1263,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 32.25,
+          "y": 807.203125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        },
+        {
+          "name": "确认完成",
+          "selector": "fulfillment-button",
+          "x": 56.28125,
+          "y": 980.828125,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1451,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 56.28125,
+          "y": 970.625,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 56.28125,
+          "y": 1058.015625,
+          "width": 655.421875,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 56.28125,
+          "y": 1168.796875,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "profile-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1590,
+      "controls": [
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 1030.09375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 56.28125,
+          "y": 1327.8125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "request-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 2026,
+      "controls": [
+        {
+          "name": "datetime-local",
+          "selector": "INPUT",
+          "x": 18.75,
+          "y": 1245.328125,
+          "width": 337.5,
+          "height": 45,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 18.75,
+          "y": 1353.328125,
+          "width": 337.5,
+          "height": 76,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "提交预约申请",
+          "selector": "booking-submit",
+          "x": 18.75,
+          "y": 1447.328125,
+          "width": 124,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "hint": {
+        "color": "rgb(132, 147, 166)",
+        "fontSize": "12px",
+        "text": "每次固定 60 分钟，按浏览器本地时区显示，提交后存为 UTC。"
+      }
+    },
+    {
+      "name": "overview-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1897,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 18.75,
+          "y": 281.578125,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 524.515625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 776.453125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1028.390625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1280.328125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1532.265625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "pending-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1278,
+      "controls": [
+        {
+          "name": "接受预约",
+          "selector": "booking-button booking-button--primary",
+          "x": 18.75,
+          "y": 933.3125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "name": "拒绝预约",
+          "selector": "booking-button",
+          "x": 122.75,
+          "y": 933.3125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(41, 64, 91)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "accepted-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1490,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 18.75,
+          "y": 933.3125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        },
+        {
+          "name": "确认完成",
+          "selector": "fulfillment-button",
+          "x": 35.75,
+          "y": 1125.5,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1693,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 35.75,
+          "y": 1129.640625,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 35.75,
+          "y": 1217.03125,
+          "width": 303.5,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 35.75,
+          "y": 1327.8125,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "profile-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1930,
+      "controls": [
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1238.9375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1577.0625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "request-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 2179,
+      "controls": [
+        {
+          "name": "datetime-local",
+          "selector": "INPUT",
+          "x": 16,
+          "y": 1337.71875,
+          "width": 288,
+          "height": 45,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 16,
+          "y": 1461.71875,
+          "width": 288,
+          "height": 76,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(20, 33, 52)"
+        },
+        {
+          "name": "提交预约申请",
+          "selector": "booking-submit",
+          "x": 16,
+          "y": 1555.71875,
+          "width": 124,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "hint": {
+        "color": "rgb(132, 147, 166)",
+        "fontSize": "12px",
+        "text": "每次固定 60 分钟，按浏览器本地时区显示，提交后存为 UTC。"
+      }
+    },
+    {
+      "name": "overview-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 2005,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 16,
+          "y": 281.578125,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 524.515625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 776.453125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 1060.390625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 1312.328125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 1596.265625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "pending-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1362,
+      "controls": [
+        {
+          "name": "接受预约",
+          "selector": "booking-button booking-button--primary",
+          "x": 16,
+          "y": 973.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(53, 111, 209)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "name": "拒绝预约",
+          "selector": "booking-button",
+          "x": 120,
+          "y": 973.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(41, 64, 91)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "accepted-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1574,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 16,
+          "y": 973.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        },
+        {
+          "name": "确认完成",
+          "selector": "fulfillment-button",
+          "x": 33,
+          "y": 1165.4375,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1737,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 33,
+          "y": 1129.640625,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 33,
+          "y": 1217.03125,
+          "width": 254,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 33,
+          "y": 1327.8125,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "profile-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 2056,
+      "controls": [
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 1321.3125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 33,
+          "y": 1659.4375,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "empty-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1000,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 968,
+          "y": 143,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-error-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1561,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 325,
+          "y": 584.234375,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 325,
+          "y": 671.625,
+          "width": 790,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 325,
+          "y": 782.40625,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "validation": {
+        "fields": [
+          {
+            "name": "SELECT",
+            "invalid": null,
+            "describedby": null
+          },
+          {
+            "name": "TEXTAREA",
+            "invalid": null,
+            "describedby": null
+          }
+        ],
+        "focusedTag": "BUTTON",
+        "focusedText": "提交评价"
+      }
+    },
+    {
+      "name": "empty-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1000,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 18.75,
+          "y": 281.578125,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-error-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1762,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 35.75,
+          "y": 506.234375,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 35.75,
+          "y": 593.625,
+          "width": 303.5,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 35.75,
+          "y": 704.40625,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "validation": {
+        "fields": [
+          {
+            "name": "SELECT",
+            "invalid": null,
+            "describedby": null
+          },
+          {
+            "name": "TEXTAREA",
+            "invalid": null,
+            "describedby": null
+          }
+        ],
+        "focusedTag": "BUTTON",
+        "focusedText": "提交评价"
+      }
+    },
+    {
+      "name": "empty-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1000,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 16,
+          "y": 281.578125,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-error-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1806,
+      "controls": [
+        {
+          "name": "请选择评分1 分2 分3 分4 分5 分",
+          "selector": "SELECT",
+          "x": 33,
+          "y": 462.234375,
+          "width": 208,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "TEXTAREA",
+          "selector": "TEXTAREA",
+          "x": 33,
+          "y": 549.625,
+          "width": 254,
+          "height": 94.78125,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "提交评价",
+          "selector": "fulfillment-button",
+          "x": 33,
+          "y": 660.40625,
+          "width": 100.78125,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgb(36, 87, 166)",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "validation": {
+        "fields": [
+          {
+            "name": "SELECT",
+            "invalid": null,
+            "describedby": null
+          },
+          {
+            "name": "TEXTAREA",
+            "invalid": null,
+            "describedby": null
+          }
+        ],
+        "focusedTag": "BUTTON",
+        "focusedText": "提交评价"
+      }
+    },
+    {
+      "name": "accepted-after-action-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1468,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 18.75,
+          "y": 996.3125,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "review-success-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1650,
+      "controls": [],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    },
+    {
+      "name": "long-title-overview-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 2803,
+      "controls": [
+        {
+          "name": "全部状态待处理已接受已完成已拒绝已取消",
+          "selector": "SELECT",
+          "x": 18.75,
+          "y": 281.578125,
+          "width": 176,
+          "height": 48,
+          "fontSize": "16px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 826.515625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1380.453125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 1632.390625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 2186.328125,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        },
+        {
+          "name": "查看详情 ↗",
+          "selector": "fulfillment-overview-link",
+          "x": 35.75,
+          "y": 2438.265625,
+          "width": 98,
+          "height": 44,
+          "fontSize": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(21, 21, 21)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "inputMethod": "real A edit API, current tab only"
+    },
+    {
+      "name": "long-title-detail-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 1917,
+      "controls": [
+        {
+          "name": "取消预约",
+          "selector": "booking-button booking-button--danger",
+          "x": 18.75,
+          "y": 1445.25,
+          "width": 94,
+          "height": 41,
+          "fontSize": "14px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(179, 38, 30)"
+        }
+      ],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据",
+      "inputMethod": "real A edit API, current tab only"
+    },
+    {
+      "name": "request-success-touch-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "theme": "site-shell creative-preview",
+      "bodyHeight": 2058,
+      "controls": [],
+      "overflowElements": [],
+      "footer": "SKILLSWAP //分享一点擅长，连接一次互助。继续探索 ↗发布供需 ↗查看预约 ↗CAMPUS CREATIVE EDITION同一标签页内演示 · 刷新后恢复初始数据"
+    }
+  ],
+  "interactions": [
+    {
+      "action": "B accept triggers C reload",
+      "result": "both show ACCEPTED without reload"
+    },
+    {
+      "action": "consumer keyboard completes then reviews",
+      "result": "COMPLETED and actual review visible"
+    },
+    {
+      "action": "320px reduced-motion touch request and detail navigation",
+      "result": "PENDING via real API",
+      "emulatedNotPhysicalDevice": true
+    }
+  ],
+  "errors": []
+}

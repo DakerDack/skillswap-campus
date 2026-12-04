@@ -1,0 +1,46 @@
+[WebServer] (node:52804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:44784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:52328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [installed-chrome] › e2e\creative-booking-shell.spec.ts:3:1 › 预约两条现有路由在五种宽度共享品牌壳，入口可见且没有横向溢出 (5.4s)
+
+
+  1) [installed-chrome] › e2e\creative-booking-shell.spec.ts:3:1 › 预约两条现有路由在五种宽度共享品牌壳，入口可见且没有横向溢出 ──
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.site-shell')
+    Expected pattern: /creative-preview/
+    Received string:  "site-shell"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" locator('.site-shell') with timeout 5000ms
+      - waiting for locator('.site-shell')
+        14 × locator resolved to <div class="site-shell">…</div>
+           - unexpected value "site-shell"
+
+
+      10 |       await page.goto(path);
+      11 |       await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+    > 12 |       await expect(page.locator('.site-shell')).toHaveClass(/creative-preview/);
+         |                                                 ^
+      13 |       const header = page.getByRole('banner');
+      14 |       await expect(header.getByRole('link', { name: 'SkillSwap Campus 首页' })).toBeVisible();
+      15 |       const navigation = page.getByRole('navigation', { name: '主导航' });
+        at D:\SkillSwap Campus\e2e\creative-booking-shell.spec.ts:12:49
+
+    Error Context: test-results\creative-booking-shell-预约两条现有路由在五种宽度共享品牌壳，入口可见且没有横向溢出-installed-chrome\error-context.md
+
+  1 failed
+    [installed-chrome] › e2e\creative-booking-shell.spec.ts:3:1 › 预约两条现有路由在五种宽度共享品牌壳，入口可见且没有横向溢出 ───
