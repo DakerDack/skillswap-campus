@@ -2,6 +2,8 @@
 
 **分支：** `feature/fulfillment`。**路径归属：** `src/features/fulfillment/**`。
 
-按 [C 的任务说明](../../../docs/tasks/C-fulfillment.md) 完成预约列表/详情、完成确认、评价和历史。保留入口 `BookingsPage`、`BookingDetailPage({ bookingActions })`、`BookingHistoryPanel`；详情通过 `useParams()` 读取 `id`。接受/拒绝/取消采用函数插槽 `bookingActions(onChanged)`，C 传入自己的重新读取函数，B 操作成功后通过回调刷新详情。
+在「我的预约」筛选状态并进入预约详情。用演示用户乙打开 `accepted-offer` 或 `accepted-need`，可确认履约并评价。双方均可在「个人中心」的互助历史查看终态预约与已有评价。
 
-使用预置 ACCEPTED/COMPLETED 数据独立开发，不必等待 B。C 后续维护测试、CI 与部署；首次公共测试设施由开工基线直接提供，A/B 仍各自负责本模块测试。Mock/占位检查不等于两条产品流程验收。
+保留 [C 的任务说明](../../../docs/tasks/C-fulfillment.md) 中的三个入口。详情将重新读取预约的回调传给 `bookingActions(onChanged)`，接到 B 的操作成功通知后刷新状态。C 确认完成后同时刷新 B 的操作，避免继续显示取消入口。
+
+`npm run test:e2e -- e2e/fulfillment.spec.ts` 使用预置预约检查独立履约流程。A、B、C 均接入后，`e2e/smoke.spec.ts` 执行从发布到评价的两条流程及预约冲突、拒绝、取消用例。
