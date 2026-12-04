@@ -1,134 +1,278 @@
+@font-face {
+  font-family: Anton;
+  src: url('/creative/anton.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .creative-feedback {
+  container-type: inline-size;
+  width: 100%;
   min-width: 0;
+  padding: 0 4px 5px 0;
+  box-sizing: border-box;
 }
 
 .creative-feedback > .feedback-message {
+  --feedback-signal: var(--creative-orange, #f5793b);
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 42px minmax(0, 1fr);
   align-items: start;
-  gap: 12px 16px;
+  gap: 18px;
   max-width: 100%;
-  padding: 20px 22px;
-  border: 1px solid #cfc2ad;
-  border-left: 3px solid var(--creative-orange, #f5793b);
-  border-radius: 3px 18px 18px 3px;
-  background: #f0e8dc;
+  padding: 24px 20px;
+  border: 0;
+  border-top: 2px solid var(--creative-ink, #151515);
+  border-bottom: 1px solid #c7bba7;
+  border-radius: 0 0 18px 0;
+  background: var(--creative-paper, #f8f5ef);
   color: var(--creative-ink, #151515);
-  font-size: 14px;
-  line-height: 1.7;
+  box-shadow: 4px 4px 0 #e0d6c6;
+  font-family: Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .creative-feedback > .feedback-message::before {
   content: '';
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
-  border: 2px solid #ad8865;
+  width: 42px;
+  height: 42px;
+  margin-top: 2px;
+  border: 7px solid var(--creative-ink, #151515);
+  border-right-color: var(--feedback-signal);
+  border-bottom-color: var(--feedback-signal);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 5px #f0e8dc;
-  background: var(--creative-orange, #f5793b);
+  transform: rotate(-35deg);
+}
+
+.creative-feedback > .feedback-message::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('/creative/round-2/paper-texture.png') center / 460px;
+  opacity: 0.16;
+  pointer-events: none;
 }
 
 .creative-feedback > .feedback-message--loading::before {
+  border-width: 3px;
   border-style: dashed;
-  background: transparent;
 }
 
 .creative-feedback > .feedback-message--empty::before {
-  border-width: 1px;
-  background: transparent;
+  border-width: 2px;
+  box-shadow:
+    8px 5px 0 -2px var(--creative-paper, #f8f5ef),
+    8px 5px 0 0 var(--feedback-signal);
 }
 
 .creative-feedback > .feedback-message--error {
-  border-color: #caa38f;
-  border-left-color: #a03627;
-  background: #f8e8db;
+  border-top-color: #9e3425;
+}
+
+.creative-feedback > .feedback-message--error .creative-feedback-description {
   color: #80291c;
 }
 
-.creative-feedback > .feedback-message--error::before {
-  border-color: #a03627;
-  box-shadow: inset 0 0 0 5px #f8e8db;
-  background: #a03627;
-}
-
 .creative-feedback > .feedback-message--success {
-  border-color: #b1b9a7;
-  border-left-color: #42604c;
-  background: #edf0e6;
-  color: #294734;
+  --feedback-signal: var(--creative-sage, #97b6ac);
 }
 
-.creative-feedback > .feedback-message--success::before {
-  border-color: #42604c;
-  box-shadow: inset 0 0 0 5px #edf0e6;
-  background: #42604c;
+.creative-feedback > .feedback-message .feedback-message-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.creative-feedback-copy {
+  min-width: 0;
+}
+
+.creative-feedback-heading {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--creative-ink, #151515);
+  font-family: Anton, Impact, 'Arial Narrow', sans-serif;
+  font-size: clamp(27px, 4vw, 36px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  overflow-wrap: normal;
+}
+
+.creative-feedback-heading::after {
+  content: ' //';
+  color: var(--feedback-signal);
+}
+
+.creative-feedback-description {
+  overflow-wrap: anywhere;
+}
+
+.creative-feedback-description > :first-child {
+  margin-top: 0;
+}
+
+.creative-feedback-description > :last-child {
+  margin-bottom: 0;
 }
 
 .creative-feedback > .feedback-message .feedback-message-retry {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--creative-ink, #151515);
+  justify-content: space-between;
+  justify-self: start;
+  gap: 22px;
+  min-width: 124px;
+  min-height: 52px;
+  padding: 5px 5px 5px 20px;
+  border: 0;
   border-radius: 999px;
-  background: var(--creative-ink, #151515);
-  color: var(--creative-paper, #f8f5ef);
+  background: var(--creative-orange, #f5793b);
+  color: var(--creative-ink, #151515);
   font: inherit;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.5;
+  white-space: nowrap;
   text-decoration: none;
+  cursor: pointer;
   transform: none;
   transition: background-color 160ms ease;
 }
 
-.creative-feedback > .feedback-message .feedback-message-retry::after {
-  content: '';
-  box-sizing: border-box;
-  width: 16px;
-  height: 16px;
-  border: 1px solid currentColor;
+.creative-feedback-retry-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
+  background: var(--creative-ink, #151515);
+  color: var(--creative-paper, #f8f5ef);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
   transition: transform 160ms ease;
 }
 
 .creative-feedback > .feedback-message .feedback-message-retry:hover {
-  background: #46392c;
+  background: #f68a52;
 }
 
-.creative-feedback > .feedback-message .feedback-message-retry:active::after {
-  transform: scale(0.85);
+.creative-feedback > .feedback-message .feedback-message-retry:hover .creative-feedback-retry-icon {
+  transform: rotate(-45deg);
+}
+
+.creative-feedback
+  > .feedback-message
+  .feedback-message-retry:active
+  .creative-feedback-retry-icon {
+  transform: scale(0.88);
 }
 
 .creative-feedback > .feedback-message .feedback-message-retry:focus-visible {
   outline: 2px solid var(--creative-ink, #151515);
-  outline-offset: 4px;
+  outline-offset: 5px;
 }
 
-@media (max-width: 480px) {
+@container (min-width: 600px) {
   .creative-feedback > .feedback-message {
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 12px;
-    padding: 18px 16px;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 30px;
   }
 
-  .creative-feedback > .feedback-message .feedback-message-retry {
-    grid-column: 2;
-    justify-self: start;
+  .creative-feedback > .feedback-message::before {
+    width: 56px;
+    height: 56px;
+  }
+
+  .creative-feedback > .feedback-message .feedback-message-content {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+  }
+}
+
+.creative-feedback > .feedback-message--success {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 16px;
+  padding: 17px 20px;
+  border-top: 1px solid #42604c;
+  border-radius: 0 0 12px 0;
+}
+
+.creative-feedback > .feedback-message--success::before {
+  width: 28px;
+  height: 28px;
+  margin-top: 0;
+  border-width: 4px;
+}
+
+.creative-feedback > .feedback-message--success .creative-feedback-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.creative-feedback > .feedback-message--success .creative-feedback-heading {
+  margin-bottom: 0;
+  font-size: 23px;
+}
+
+.creative-feedback > .feedback-message--success .creative-feedback-description {
+  font-size: 15px;
+}
+
+@media (max-width: 374px) {
+  .creative-feedback > .feedback-message {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px;
+    padding: 22px 16px;
+  }
+
+  .creative-feedback > .feedback-message::before {
+    width: 32px;
+    height: 32px;
+    border-width: 5px;
+  }
+
+  .creative-feedback > .feedback-message--loading::before,
+  .creative-feedback > .feedback-message--empty::before {
+    border-width: 2px;
+  }
+
+  .creative-feedback > .feedback-message--success::before {
+    width: 28px;
+    height: 28px;
+    border-width: 4px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .creative-feedback > .feedback-message .feedback-message-retry,
-  .creative-feedback > .feedback-message .feedback-message-retry::after {
+  .creative-feedback-retry-icon {
     transition: none;
   }
 
-  .creative-feedback > .feedback-message .feedback-message-retry:active::after {
+  .creative-feedback
+    > .feedback-message
+    .feedback-message-retry:hover
+    .creative-feedback-retry-icon,
+  .creative-feedback
+    > .feedback-message
+    .feedback-message-retry:active
+    .creative-feedback-retry-icon {
     transform: none;
   }
 }

@@ -1,0 +1,26 @@
+{
+  "baseline": "2eb800ef6537f8efaeb72b0499a8052d87919ef0",
+  "protectedPaths": [
+    "src/shared/ui/Feedback.tsx",
+    "src/shared/ui/Feedback.css",
+    "src/features",
+    "src/app",
+    "src/shared/contracts",
+    "src/shared/api",
+    "src/shared/mocks",
+    "src/shared/session",
+    "src/shared/ui/creative/FlipSkill.tsx",
+    "src/shared/ui/creative/FlipSkill.css",
+    "public",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "vite.config.ts",
+    ".github"
+  ],
+  "protectedDiff": [],
+  "originalFeedbackTestsPreserved": 3,
+  "onlyAppendedFeedbackTests": 1,
+  "otherOriginalE2EUnchanged": 11,
+  "scope": "CreativeFeedback presentation only; no A business or default Feedback changes"
+}

@@ -152,3 +152,61 @@ test('Creative反馈在公共主题外仍可采用，默认Feedback外观不会�
   expect(bounds!.width).toBeGreaterThanOrEqual(44);
   expect(bounds!.height).toBeGreaterThanOrEqual(44);
 });
+
+test('圆环重试按压只缩动作标记，减少动态与键盘重试保留真实行为', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await controlFirstRequest(page, 'GET');
+
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/explore');
+    const error = page.locator('.creative-feedback > .feedback-message--error');
+    await expect(error).toContainText('请求失败');
+    await expect(error.locator('.creative-feedback-heading')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    const retry = error.getByRole('button', { name: '重试', exact: true });
+    const label = retry.locator(':scope > span').first();
+    const icon = retry.locator('.creative-feedback-retry-icon');
+    await expect(icon).toHaveAttribute('aria-hidden', 'true');
+    await retry.scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
+    const beforeButton = await retry.boundingBox();
+    const beforeLabel = await label.boundingBox();
+    expect(beforeButton).not.toBeNull();
+    expect(beforeLabel).not.toBeNull();
+    expect(beforeButton!.width).toBeGreaterThanOrEqual(44);
+    expect(beforeButton!.height).toBeGreaterThanOrEqual(44);
+
+    await page.mouse.move(
+      beforeButton!.x + beforeButton!.width / 2,
+      beforeButton!.y + beforeButton!.height / 2,
+    );
+    await page.mouse.down();
+    await expect(icon).toHaveCSS(
+      'transform',
+      reducedMotion === 'reduce' ? 'none' : 'matrix(0.88, 0, 0, 0.88, 0, 0)',
+    );
+    if (reducedMotion === 'reduce') await expect(icon).toHaveCSS('transition-duration', '0s');
+    await expect(retry).toHaveCSS('transform', 'none');
+    expect(await retry.boundingBox()).toEqual(beforeButton);
+    expect(await label.boundingBox()).toEqual(beforeLabel);
+
+    await page.mouse.move(1, 1);
+    await page.mouse.up();
+    await expect(error).toBeVisible();
+    expect(await page.evaluate(() => (window as FeedbackControlWindow).__feedbackRequests)).toBe(1);
+    await retry.focus();
+    await page.keyboard.press('Shift+Tab');
+    await expect(retry).not.toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(retry).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByRole('heading', { name: '校园摄影入门指导', exact: true }),
+    ).toBeVisible();
+    await expect(error).toHaveCount(0);
+    expect(await page.evaluate(() => (window as FeedbackControlWindow).__feedbackRequests)).toBe(2);
+  }
+});

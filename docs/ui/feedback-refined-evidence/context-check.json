@@ -1,0 +1,71 @@
+{
+  "browser": "158.0.8127.89",
+  "views": [
+    {
+      "name": "loading-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fontLoaded": true
+    },
+    {
+      "name": "form-error-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "fontLoaded": true,
+      "retrySavedRealListing": true
+    },
+    {
+      "name": "loading-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "fontLoaded": true
+    },
+    {
+      "name": "form-error-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "fontLoaded": true,
+      "retrySavedRealListing": true
+    },
+    {
+      "name": "loading-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "fontLoaded": true
+    },
+    {
+      "name": "form-error-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "fontLoaded": true,
+      "retrySavedRealListing": true
+    },
+    {
+      "name": "loading-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "fontLoaded": true
+    },
+    {
+      "name": "form-error-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "fontLoaded": true,
+      "retrySavedRealListing": true
+    },
+    {
+      "name": "loading-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "fontLoaded": true
+    },
+    {
+      "name": "form-error-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "fontLoaded": true,
+      "retrySavedRealListing": true
+    }
+  ],
+  "pageErrors": []
+}
