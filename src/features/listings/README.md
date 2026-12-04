@@ -4,7 +4,7 @@
 
 - index.tsx：保持ExplorePage/PublishPage/ListingDetailPage/MyListingsPanel四个具名入口；非作者且上架时显示公共壳传入的bookingRequest。
 - ListingForm.tsx + form.ts：发布/编辑共用表单，必填空白校验、字段反馈、失败保留与重试、重复提交防护。
-- listings.css：沿既有蓝白样式的局部响应式规则；公共可复用Feedback和规范见 src/shared/ui 与 docs/UI_GUIDELINES.md。
+- listings.css 保留基础规则；creative-explore.css、creative-listing-form.css、creative-listing-pages.css 提供当前 Creative 外观。A 明确采用公共 CreativeFeedback，默认 Feedback 保持原样；接入方法见 [控件采用说明](../../../docs/ui/CREATIVE_COMPONENTS.md)。
 - form.test.ts：5项校验单测。e2e/listings.spec.ts：17项真实浏览器验收，包括正常CRUD、错误重试、越权、迟到响应和窄屏键盘。
 
 实际命令、失败修复、范围与AI协作证据见 [A开发记录](../../../docs/development/A-skills-2026-12-03.md)。功能范围与验收依据见 [A任务书](../../../docs/tasks/A-listings.md)。演示数据仅当前标签页内存，刷新恢复；没有真实认证、数据库、多设备同步或新增非MVP功能。

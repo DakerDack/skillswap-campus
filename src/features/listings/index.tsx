@@ -8,7 +8,7 @@ import type {
   Review,
 } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
-import { Feedback } from '../../shared/ui/Feedback';
+import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
 import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
@@ -71,18 +71,18 @@ function ListingsResults({
       current = false;
     };
   }, [api, kind, category, query, ownerId, attempt]);
-  if (!result) return <Feedback kind="loading">正在加载…</Feedback>;
+  if (!result) return <CreativeFeedback kind="loading">正在加载…</CreativeFeedback>;
   if (!result.ok)
     return (
-      <Feedback kind="error" onRetry={() => setAttempt((value) => value + 1)}>
+      <CreativeFeedback kind="error" onRetry={() => setAttempt((value) => value + 1)}>
         {result.error.message}
-      </Feedback>
+      </CreativeFeedback>
     );
   if (!result.data.length)
     return (
-      <Feedback kind="empty">
+      <CreativeFeedback kind="empty">
         {own ? '你还没有发布帖子。' : '没有符合条件的帖子，试试调整筛选条件。'}
-      </Feedback>
+      </CreativeFeedback>
     );
   // 沿用当前筛选结果的顺序，优先各呈现一条供给/求助；每条只属于一个区域。
   const featured = result.data.slice(0, 2);
@@ -443,15 +443,15 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
         </Link>
       </header>
       {!result ? (
-        <Feedback kind="loading">正在加载…</Feedback>
+        <CreativeFeedback kind="loading">正在加载…</CreativeFeedback>
       ) : !result.ok ? (
-        <Feedback kind="error" onRetry={() => setAttempt((value) => value + 1)}>
+        <CreativeFeedback kind="error" onRetry={() => setAttempt((value) => value + 1)}>
           {result.error.message}
-        </Feedback>
+        </CreativeFeedback>
       ) : (
         listing && (
           <>
-            {notice && <Feedback kind="success">{notice}</Feedback>}
+            {notice && <CreativeFeedback kind="success">{notice}</CreativeFeedback>}
             <div className="creative-listing-overview">
               <article className="listing-detail creative-listing-sheet">
                 <div className="listing-card-top">
@@ -513,9 +513,9 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                   </div>
                 )}
                 {error && (
-                  <Feedback kind="error" onRetry={() => void toggle(listing)}>
+                  <CreativeFeedback kind="error" onRetry={() => void toggle(listing)}>
                     {error}
-                  </Feedback>
+                  </CreativeFeedback>
                 )}
               </article>
               <figure className="creative-listing-art" data-art={artwork}>
@@ -575,7 +575,9 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
               </div>
             )}
             {!listing.active && (
-              <Feedback kind="empty">帖子已下架，其他同学无法新建预约；已有预约不受影响。</Feedback>
+              <CreativeFeedback kind="empty">
+                帖子已下架，其他同学无法新建预约；已有预约不受影响。
+              </CreativeFeedback>
             )}
             {!own && listing.active && bookingRequest}
             {own && (
@@ -591,13 +593,16 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                 <h3>同学评价</h3>
               </header>
               {!reviews ? (
-                <Feedback kind="loading">正在加载评价…</Feedback>
+                <CreativeFeedback kind="loading">正在加载评价…</CreativeFeedback>
               ) : !reviews.ok ? (
-                <Feedback kind="error" onRetry={() => setReviewAttempt((value) => value + 1)}>
+                <CreativeFeedback
+                  kind="error"
+                  onRetry={() => setReviewAttempt((value) => value + 1)}
+                >
                   {reviews.error.message}
-                </Feedback>
+                </CreativeFeedback>
               ) : !reviews.data.length ? (
-                <Feedback kind="empty">暂时没有评价。</Feedback>
+                <CreativeFeedback kind="empty">暂时没有评价。</CreativeFeedback>
               ) : (
                 <ul className="listing-review-list">
                   {reviews.data.map((review) => (

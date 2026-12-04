@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import type { ApiResult, CreateListingInput, Listing, ListingKind } from '../../shared/contracts';
-import { Feedback } from '../../shared/ui/Feedback';
+import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { validateListing, type ListingErrors } from './form';
 import './creative-listing-form.css';
 
@@ -105,9 +105,9 @@ export function ListingForm({
         </div>
       )}
       {error && (
-        <Feedback kind="error" onRetry={() => form.current?.requestSubmit()}>
+        <CreativeFeedback kind="error" onRetry={() => form.current?.requestSubmit()}>
           {error}
-        </Feedback>
+        </CreativeFeedback>
       )}
       <fieldset disabled={saving} className="listing-form-fields creative-form-fields">
         <legend className="creative-form-legend">

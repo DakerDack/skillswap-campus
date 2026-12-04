@@ -157,32 +157,6 @@
   text-underline-offset: 4px;
   vertical-align: top;
 }
-.creative-listing-form .feedback-message--error {
-  padding: 18px 20px;
-  border: 1px solid #caa38f;
-  border-left: 3px solid #a03627;
-  border-radius: 3px 16px 16px 3px;
-  background: #fff0e5;
-  color: #80291c;
-  font-size: 14px;
-  line-height: 1.7;
-}
-.creative-listing-form .feedback-message-retry {
-  min-height: 44px;
-  padding: 10px 20px;
-  border: 1px solid var(--creative-ink);
-  border-radius: 24px;
-  background: var(--creative-ink);
-  color: var(--creative-paper);
-  font-size: 13px;
-}
-.creative-listing-form .feedback-message-retry:hover {
-  background: #46392c;
-}
-.creative-listing-form .feedback-message-retry:focus-visible {
-  outline: 2px solid var(--creative-ink);
-  outline-offset: 4px;
-}
 .creative-listing-form .creative-form-actions {
   grid-column: 1 / -1;
   gap: 14px 24px;

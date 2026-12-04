@@ -1,0 +1,73 @@
+{
+  "phase": "after",
+  "browser": "158.0.8127.89",
+  "views": [
+    {
+      "name": "error-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "empty-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "success-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "error-375",
+      "width": 375,
+      "scrollWidth": 375
+    },
+    {
+      "name": "empty-375",
+      "width": 375,
+      "scrollWidth": 375
+    },
+    {
+      "name": "success-375",
+      "width": 375,
+      "scrollWidth": 375
+    },
+    {
+      "name": "error-320",
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "name": "empty-320",
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "name": "success-320",
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "name": "component-samples-1440",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "name": "component-samples-375",
+      "width": 375,
+      "scrollWidth": 375
+    },
+    {
+      "name": "component-samples-320",
+      "width": 320,
+      "scrollWidth": 320
+    }
+  ],
+  "errors": [],
+  "standalone": {
+    "defaultUnchanged": true,
+    "creativeWithoutTheme": true,
+    "fixtureUsesRealComponents": true,
+    "fixtureIsNotBusinessPage": true
+  }
+}
