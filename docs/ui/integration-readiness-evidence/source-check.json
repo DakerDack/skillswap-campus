@@ -1,0 +1,114 @@
+{
+  "refs": {
+    "develop": "e86b2d5200337d2f1fd964856ebbedaac1ec6b03",
+    "B": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+    "C": "c4c2a0071b92c045557d802764a9be628da0739d"
+  },
+  "mode": "isolated QA; no Git merge",
+  "feature_files": [
+    {
+      "file": "src/features/booking/BookingActions.tsx",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "1c311d5da70228e04dbd377efac8d4cdec1612d7ab2e74b4fc387a38c96391f5"
+    },
+    {
+      "file": "src/features/booking/BookingRequest.tsx",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "359e6141a934cd159f62c580e0879639a23d4342e34e0b6f626ce88db73b2c40"
+    },
+    {
+      "file": "src/features/booking/README.md",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "842af8f94e96a779389057283d5d7d3bbb17b262fb38dbb67053174475737fe8"
+    },
+    {
+      "file": "src/features/booking/booking.css",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "90af339f12464fde59986c311d0c96f3a25c20641e3b47de5e699bd4ac30ab9a"
+    },
+    {
+      "file": "src/features/booking/index.tsx",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "c8d67a6ba9be9e0df310a9200a9d79fca1dc6be48d3f7d0b8b7193557048a512"
+    },
+    {
+      "file": "src/features/booking/logic.test.ts",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "a89a3489368571c8f9bc18941ef8e16a38ddfb232d28c43bae71072a3f122af3"
+    },
+    {
+      "file": "src/features/booking/logic.ts",
+      "ref": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+      "sha256": "b28b407ce18fb7deefc30e00bc7972075bb7132767baba476dfacfb5b31fed8a"
+    },
+    {
+      "file": "src/features/fulfillment/BookingDetail.tsx",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "e342da8ee304fcef477ec4c14fd07ce3cf263ddafe98eb556b6d4fdb4085c031"
+    },
+    {
+      "file": "src/features/fulfillment/BookingOverview.tsx",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "f37a236d5458a10b6024fb7c97c14431819f0f6b5a1087f4524d0ef1c4595d47"
+    },
+    {
+      "file": "src/features/fulfillment/README.md",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "25fdcbaaf2a34b3d40c038368dc0cb48b5c67707a103f0f549a767d64779fb16"
+    },
+    {
+      "file": "src/features/fulfillment/bookingOverviewData.test.ts",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "8f8f4eaf4b066843a080f58e93e73b128ddcf2f34460da3f0176c3f07d2ab5b2"
+    },
+    {
+      "file": "src/features/fulfillment/bookingOverviewData.ts",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "23b011804c89058de2d4503472501863d060127921deeeb40aaa2e8cc9421110"
+    },
+    {
+      "file": "src/features/fulfillment/fulfillment.css",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "0ce6055beaf8e0626f608503e167b6e4f92a8adb421151ebb0bf577d4d430599"
+    },
+    {
+      "file": "src/features/fulfillment/fulfillment.test.ts",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "b780ff9cf54bd715158e995996609b576e470da2e8da93b81256517ac51d1c60"
+    },
+    {
+      "file": "src/features/fulfillment/fulfillment.ts",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "c2c143b6d0dcf06a4eb305e75ad418b33b1eed4400fb8541b46656d3c7844b69"
+    },
+    {
+      "file": "src/features/fulfillment/index.tsx",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "7972dc0ca81b06baa242fad92b597b96ae0b21f7f893389e7c44f85a16a24916"
+    },
+    {
+      "file": "src/features/fulfillment/overview.css",
+      "ref": "c4c2a0071b92c045557d802764a9be628da0739d",
+      "sha256": "a68a7bd63bdfd3063d6b1704ad97bcd389a6b9fdf013560e45492ee57837ceaa"
+    }
+  ],
+  "runtime_overlay_sha256": {
+    "src/app/styles.css": "5a830a76fc6ba4f113948f6614d62c11b5c40d9f753fedad0b0620691e843348",
+    "e2e/local-fonts.spec.ts": "ebc1b26385ed3c18bc067313dd6f3f8f2c5c0fdc90b52cf101f758f91dd88f93"
+  },
+  "existing_features_shared_app_creative_assets_dependencies_original_e2e_unchanged": true,
+  "B_C_source_byte_identical": true,
+  "combined_tests_byte_identical": true,
+  "A_check_exit": 0,
+  "A_unit_passed": 60,
+  "A_e2e_passed": 78,
+  "A_e2e_skipped_original": 2,
+  "combined_check_exit": 0,
+  "combined_unit_passed": 89,
+  "combined_e2e_exit": 0,
+  "combined_e2e_passed": 97,
+  "combined_e2e_failed": 0,
+  "combined_e2e_skipped": 0,
+  "font_red_observed_external_request": true,
+  "font_green_included_in_full_suites": true
+}
