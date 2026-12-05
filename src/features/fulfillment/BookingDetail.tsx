@@ -171,6 +171,10 @@ function BookingDetail({ id, bookingActions }: DetailProps & { id: string }) {
 function BookingSummary({ booking }: { booking: Booking }) {
   const api = useApi();
   const [listingResult, setListingResult] = useState<ApiResult<Listing>>();
+  const participants = [
+    { role: '提供者', id: booking.providerId },
+    { role: '需求者', id: booking.consumerId },
+  ];
 
   useEffect(() => {
     let cancelled = false;
@@ -213,13 +217,29 @@ function BookingSummary({ booking }: { booking: Booking }) {
             {BOOKING_DURATION_MINUTES} 分钟
           </dd>
         </div>
-        <div>
-          <dt>提供者</dt>
-          <dd>{displayUser(booking.providerId)}</dd>
-        </div>
-        <div>
-          <dt>需求者</dt>
-          <dd>{displayUser(booking.consumerId)}</dd>
+        {participants.map(({ role, id }) => (
+          <div key={role}>
+            <dt>{role}</dt>
+            <dd className="fulfillment-fact-person">
+              <span>{displayUser(id)}</span>
+              {id === booking.senderId && (
+                <>
+                  {' '}
+                  <span className="fulfillment-participant-label">申请者</span>
+                </>
+              )}
+              {id === booking.receiverId && (
+                <>
+                  {' '}
+                  <span className="fulfillment-participant-label">帖子作者</span>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+        <div className="fulfillment-booking-number">
+          <dt>预约编号</dt>
+          <dd>{booking.id}</dd>
         </div>
       </dl>
       <div className="fulfillment-message">

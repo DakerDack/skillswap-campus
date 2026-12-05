@@ -6,14 +6,13 @@
 }
 
 .booking-request h3,
-.booking-actions h3 {
+.booking-actions h2 {
   margin: 8px 0 4px;
   font-size: 20px;
   color: #142134;
 }
 
-.booking-request .booking-ref,
-.booking-actions .booking-ref {
+.booking-request .booking-ref {
   margin: 0;
   font-size: 12px;
   color: #7b8a9d;

@@ -154,16 +154,18 @@ for (const { name, kind, title, publisher, requester, comment } of [
 
     await switchIdentity(page, publisher);
     await actions.getByRole('button', { name: '接受预约' }).click();
-    await expect(actions.getByText('已接受', { exact: true })).toBeVisible();
+    await expect(actions.getByRole('status')).toContainText('已接受预约。');
     await expect(info.getByText('已接受', { exact: true })).toBeVisible();
+    await expect(actions.getByRole('button', { name: '取消预约' })).toBeVisible();
     const complete = page.getByRole('button', { name: '确认完成', exact: true });
     if (publisher !== 'demo-b') {
       await expect(complete).toHaveCount(0);
       await switchIdentity(page, 'demo-b');
     }
     await complete.click();
-    await expect(actions.getByText('已完成', { exact: true })).toBeVisible();
     await expect(info.getByText('已完成', { exact: true })).toBeVisible();
+    await expect(actions.getByText('此预约已结束，无法继续操作。', { exact: true })).toBeVisible();
+    await expect(actions.getByRole('button', { name: '取消预约' })).toHaveCount(0);
 
     await page.getByRole('combobox', { name: '评分', exact: true }).selectOption('5');
     await page.getByRole('textbox', { name: '评价内容', exact: true }).fill(comment);
