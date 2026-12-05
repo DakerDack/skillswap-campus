@@ -8,6 +8,7 @@ import { CreativeHome } from './creative/CreativeHome';
 import './creative/creative.css';
 import './creative/CreativeNavigation.css';
 import './creative/CreativeProfile.css';
+import './creative/CreativeWorkflow.css';
 
 type PlaceholderProps = { title: string; description: string; owner?: string };
 
@@ -34,9 +35,12 @@ const nav = [
 export function App() {
   const { activeUserId, setActiveUserId } = useSession();
   const { pathname } = useLocation();
-  const creative = ['/', '/explore', '/publish', '/listings/:id', '/profile'].some((path) =>
-    matchPath(path, pathname),
-  );
+  const bookingPage = ['/bookings', '/bookings/:id'].some((path) => matchPath(path, pathname));
+  const creative =
+    bookingPage ||
+    ['/', '/explore', '/publish', '/listings/:id', '/profile'].some((path) =>
+      matchPath(path, pathname),
+    );
   return (
     <div className={`site-shell${creative ? ' creative-preview' : ''}`}>
       <header className="site-header">
@@ -85,7 +89,7 @@ export function App() {
           </select>
         </label>
       </header>
-      <main className="main">
+      <main className={bookingPage ? 'main creative-workflow-main' : 'main'}>
         <Routes>
           <Route path="/" element={<CreativeHome />} />
           <Route path="/explore" element={<ExplorePage />} />
