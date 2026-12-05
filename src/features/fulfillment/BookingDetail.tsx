@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   BOOKING_DURATION_MINUTES,
@@ -8,8 +16,14 @@ import {
   type Review,
 } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
-import { Feedback } from '../../shared/ui/Feedback';
-import { bookingStatusLabels, displayUser, formatBookingTime, validateReview } from './fulfillment';
+import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
+import {
+  bookingStatusLabels,
+  displayUser,
+  formatBookingTime,
+  validateReview,
+  type ReviewFieldError,
+} from './fulfillment';
 
 type DetailProps = { bookingActions: (onChanged: () => void) => ReactNode };
 type BookingReadError = Extract<ApiResult<Booking>, { ok: false }>['error'];
@@ -20,9 +34,9 @@ export function BookingDetailPage({ bookingActions }: DetailProps) {
 
   return (
     <section className="fulfillment-page" aria-label="预约详情">
-      <header className="fulfillment-heading">
-        <Link className="fulfillment-link" to="/bookings">
-          返回预约列表
+      <header className="fulfillment-heading fulfillment-detail-heading">
+        <Link className="creative-detail-link" to="/bookings">
+          返回预约列表 <span aria-hidden="true">←</span>
         </Link>
         <h1>预约详情</h1>
       </header>
@@ -105,31 +119,37 @@ function BookingDetail({ id, bookingActions }: DetailProps & { id: string }) {
   return (
     <>
       {readError && (
-        <Feedback
+        <CreativeFeedback
           kind="error"
           onRetry={readError.code === 'NETWORK_ERROR' ? reloadBooking : undefined}
         >
           {readError.message}
-        </Feedback>
+        </CreativeFeedback>
       )}
-      {!booking && !readError && <Feedback kind="loading">正在读取预约…</Feedback>}
+      {!booking && !readError && <CreativeFeedback kind="loading">正在读取预约…</CreativeFeedback>}
       {booking && (
         <>
           <BookingSummary booking={booking} />
           <div key={actionsVersion}>{bookingActions(reloadBooking)}</div>
           {booking.status === 'ACCEPTED' && (
-            <section className="fulfillment-panel" aria-label="确认履约">
+            <section className="fulfillment-panel fulfillment-confirmation" aria-label="确认履约">
               <h2>确认履约</h2>
               {canComplete ? (
                 <>
                   <p>技能互助完成后，请确认履约，再提交评价。</p>
                   <button
-                    className="fulfillment-button"
+                    className="creative-action is-primary"
                     type="button"
                     disabled={completing}
+                    aria-busy={completing}
                     onClick={() => void complete()}
                   >
-                    {completing ? '正在确认…' : '确认完成'}
+                    <span className="creative-action-label">
+                      {completing ? '正在确认…' : '确认完成'}
+                    </span>
+                    <span className="creative-action-icon" aria-hidden="true">
+                      {completing ? '…' : '↗'}
+                    </span>
                   </button>
                 </>
               ) : (
@@ -137,8 +157,8 @@ function BookingDetail({ id, bookingActions }: DetailProps & { id: string }) {
               )}
             </section>
           )}
-          {completedHere && <Feedback kind="success">预约已完成。</Feedback>}
-          {completeError && <Feedback kind="error">{completeError}</Feedback>}
+          {completedHere && <CreativeFeedback kind="success">预约已完成。</CreativeFeedback>}
+          {completeError && <CreativeFeedback kind="error">{completeError}</CreativeFeedback>}
           {booking.status === 'COMPLETED' && (
             <ReviewPanel booking={booking} isConsumer={isConsumer} reloadBooking={reloadBooking} />
           )}
@@ -220,11 +240,13 @@ function ReviewPanel({
   reloadBooking: () => void;
 }) {
   const api = useApi();
+  const fieldId = useId();
   const [read, setRead] = useState<ApiResult<Review[]>>();
   const [submitted, setSubmitted] = useState<Review>();
   const [version, setVersion] = useState(0);
   const [rating, setRating] = useState('');
   const [comment, setComment] = useState('');
+  const [fieldError, setFieldError] = useState<ReviewFieldError>();
   const [saveError, setSaveError] = useState('');
   const [saving, setSaving] = useState(false);
   const active = useRef(false);
@@ -255,15 +277,16 @@ function ReviewPanel({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isConsumer || !read?.ok || review || request.current) return;
+    setSaveError('');
     const validation = validateReview(rating, comment);
     if ('error' in validation) {
-      setSaveError(validation.error);
+      setFieldError(validation);
       return;
     }
 
     request.current = true;
     setSaving(true);
-    setSaveError('');
+    setFieldError(undefined);
     try {
       const result = await api.createReview({ bookingId: booking.id, ...validation.review });
       if (!active.current) return;
@@ -284,13 +307,13 @@ function ReviewPanel({
   return (
     <section className="fulfillment-panel" aria-label="预约评价">
       <h2>预约评价</h2>
-      {submitted && <Feedback kind="success">评价已提交。</Feedback>}
-      {saveError && <Feedback kind="error">{saveError}</Feedback>}
-      {!read && !review && <Feedback kind="loading">正在读取评价…</Feedback>}
+      {submitted && <CreativeFeedback kind="success">评价已提交。</CreativeFeedback>}
+      {saveError && <CreativeFeedback kind="error">{saveError}</CreativeFeedback>}
+      {!read && !review && <CreativeFeedback kind="loading">正在读取评价…</CreativeFeedback>}
       {read?.ok === false && (
-        <Feedback kind="error" onRetry={retry}>
+        <CreativeFeedback kind="error" onRetry={retry}>
           {read.error.message}
-        </Feedback>
+        </CreativeFeedback>
       )}
       {review && (
         <div className="fulfillment-review">
@@ -304,15 +327,22 @@ function ReviewPanel({
         <form
           className="fulfillment-form"
           aria-label="提交评价"
+          noValidate
           onSubmit={(event) => void submit(event)}
         >
-          <label>
-            评分
+          <div className="fulfillment-field">
+            <label htmlFor={`${fieldId}-rating`}>评分</label>
             <select
-              aria-required="true"
+              id={`${fieldId}-rating`}
+              required
+              aria-invalid={fieldError?.field === 'rating'}
+              aria-describedby={fieldError?.field === 'rating' ? `${fieldId}-error` : undefined}
               value={rating}
               disabled={saving}
-              onChange={(event) => setRating(event.target.value)}
+              onChange={(event) => {
+                setRating(event.target.value);
+                if (fieldError?.field === 'rating') setFieldError(undefined);
+              }}
             >
               <option value="">请选择评分</option>
               {[1, 2, 3, 4, 5].map((value) => (
@@ -321,19 +351,43 @@ function ReviewPanel({
                 </option>
               ))}
             </select>
-          </label>
-          <label>
-            评价内容
+            {fieldError?.field === 'rating' && (
+              <p className="fulfillment-field-error" id={`${fieldId}-error`} role="alert">
+                {fieldError.error}
+              </p>
+            )}
+          </div>
+          <div className="fulfillment-field">
+            <label htmlFor={`${fieldId}-comment`}>评价内容</label>
             <textarea
-              aria-required="true"
+              id={`${fieldId}-comment`}
+              required
+              aria-invalid={fieldError?.field === 'comment'}
+              aria-describedby={fieldError?.field === 'comment' ? `${fieldId}-error` : undefined}
               value={comment}
               rows={4}
               disabled={saving}
-              onChange={(event) => setComment(event.target.value)}
+              onChange={(event) => {
+                setComment(event.target.value);
+                if (fieldError?.field === 'comment') setFieldError(undefined);
+              }}
             />
-          </label>
-          <button className="fulfillment-button" type="submit" disabled={saving}>
-            {saving ? '正在提交…' : '提交评价'}
+            {fieldError?.field === 'comment' && (
+              <p className="fulfillment-field-error" id={`${fieldId}-error`} role="alert">
+                {fieldError.error}
+              </p>
+            )}
+          </div>
+          <button
+            className="creative-action is-primary"
+            type="submit"
+            disabled={saving}
+            aria-busy={saving}
+          >
+            <span className="creative-action-label">{saving ? '正在提交…' : '提交评价'}</span>
+            <span className="creative-action-icon" aria-hidden="true">
+              {saving ? '…' : '↗'}
+            </span>
           </button>
         </form>
       )}

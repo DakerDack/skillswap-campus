@@ -102,5 +102,5 @@ test('接受时段冲突时显示失败反馈且保持待处理', async ({ page 
 
 test('不存在的预约显示错误', async ({ page }) => {
   await page.goto('/bookings/does-not-exist');
-  await expect(page.getByRole('alert')).toHaveText('预约不存在。');
+  await expect(page.getByRole('alert').getByText('预约不存在。', { exact: true })).toBeVisible();
 });

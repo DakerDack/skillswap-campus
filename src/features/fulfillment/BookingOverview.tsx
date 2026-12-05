@@ -63,10 +63,7 @@ function BookingEntry({
             评价读取失败。{review.error.message}
           </CreativeFeedback>
         ))}
-      <Link
-        className="fulfillment-overview-link"
-        to={`/bookings/${encodeURIComponent(booking.id)}`}
-      >
+      <Link className="creative-detail-link" to={`/bookings/${encodeURIComponent(booking.id)}`}>
         查看详情 <span aria-hidden="true">↗</span>
       </Link>
     </li>

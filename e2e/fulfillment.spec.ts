@@ -136,10 +136,15 @@ test('评价校验拦截空值，网络错误保留草稿并允许重试一次',
   const error = page.getByRole('alert');
   await submit.click();
   await expect(error).toContainText('请选择 1 到 5 分。');
+  await expect(rating).toHaveAttribute('aria-invalid', 'true');
+  await expect(rating).toHaveAccessibleDescription('请选择 1 到 5 分。');
   await rating.selectOption('5');
+  await expect(rating).toHaveAttribute('aria-invalid', 'false');
   await comment.fill('   ');
   await submit.click();
   await expect(error).toContainText('请输入评价内容。');
+  await expect(comment).toHaveAttribute('aria-invalid', 'true');
+  await expect(comment).toHaveAccessibleDescription('请输入评价内容。');
   expect(await page.evaluate(() => (window as FulfillmentTestWindow).__reviewRequests)).toBe(0);
 
   const draft = '失败后保留下来的评价。';

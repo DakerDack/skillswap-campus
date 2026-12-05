@@ -92,10 +92,6 @@ async function requireBookingUi(page: Page) {
   await switchIdentity(page, 'demo-b');
   const request = page.getByRole('region', { name: '预约申请' });
   await expect(request).toBeVisible();
-  test.skip(
-    await request.getByText(/交互待实现/).isVisible(),
-    '当前分支仍使用成员 B 的预约申请占位入口。',
-  );
   await expect(request.getByRole('button', { name: '提交预约申请' })).toBeVisible();
 }
 

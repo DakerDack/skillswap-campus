@@ -22,12 +22,14 @@ export function formatBookingTime(value: string) {
   return bookingTime.format(new Date(value));
 }
 
+export type ReviewFieldError = { field: 'rating' | 'comment'; error: string };
+
 export function validateReview(
   rating: string,
   comment: string,
-): { error: string } | { review: Pick<CreateReviewInput, 'rating' | 'comment'> } {
-  if (!/^[1-5]$/.test(rating)) return { error: '请选择 1 到 5 分。' };
+): ReviewFieldError | { review: Pick<CreateReviewInput, 'rating' | 'comment'> } {
+  if (!/^[1-5]$/.test(rating)) return { field: 'rating', error: '请选择 1 到 5 分。' };
   const trimmed = comment.trim();
-  if (!trimmed) return { error: '请输入评价内容。' };
+  if (!trimmed) return { field: 'comment', error: '请输入评价内容。' };
   return { review: { rating: Number(rating), comment: trimmed } };
 }
