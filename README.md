@@ -2,7 +2,7 @@
 
 校园技能互助与预约履约平台 · Web 编程课程期末大作业 · 题目Ⅰ · 三人小组。
 
-当前处于**正式业务开发前的公共工程基线**：共享类型、统一 API、MSW、演示身份、路由接缝和测试设施已准备。三个业务模块仍为占位入口，不代表最终产品或两条 UI 业务流程已完成。实际检查记录见 [docs/VALIDATION.md](docs/VALIDATION.md)。
+当前处于**业务模块集成与交付收尾阶段**。A 的供需发布、探索、详情、管理及 Creative 公共视觉已合入 develop；B 的预约模块在 [PR #8](https://github.com/DakerDack/skillswap-campus/pull/8) 待审查，C 的履约评价模块在 [草稿 PR #6](https://github.com/DakerDack/skillswap-campus/pull/6)。正式 develop 中的 B/C 仍是占位，不能把独立分支或隔离组合的运行结果当成已合入的完整产品。当前审查与下一步见 [集成准备](docs/INTEGRATION_READINESS.md)；[公共基线验证](docs/VALIDATION.md) 保留为历史记录。
 
 ## 产品范围
 
@@ -35,7 +35,9 @@ npm run build
 npm run preview -- --host 127.0.0.1
 ```
 
-开发和生产预览**均默认启用 MSW**。数据只存在当前标签页内存，同页切换身份共享，刷新恢复种子，不同标签页/设备不共享。不是真实登录或数据库。静态部署需要 HTTPS，并为 BrowserRouter 设置所有非静态页面回退 index.html；public/mockServiceWorker.js 须原样提供。最终在线部署与真实 UI 流程验收由业务集成后完成，不能用本地 preview 代替。
+开发和生产预览**均默认启用 MSW**。数据只存在当前标签页内存，同页切换身份共享，刷新恢复种子，不同标签页/设备不共享。不是真实登录或数据库。静态部署需要 HTTPS，并为 BrowserRouter 设置非静态页面回退 index.html；实际注册的 `/skillswapMockServiceWorker.js` 必须直接返回仓库中的 JavaScript 文件，不能被回退为 HTML。原始 `/mockServiceWorker.js` 保留作上游对照，更新 MSW 时按 CONTRACT 维护稳定副本并运行 Worker 回归。最终在线部署与真实 UI 流程验收由业务集成后完成，不能用本地 preview 代替。
+
+Creative 展示字体 Anton 随项目本地提供，正文使用系统字体；公共样式不再请求 Google Fonts。字体及素材来源见 [素材说明](public/creative/ASSET_SOURCES.md)。
 
 ## 三人并行开发
 
@@ -65,7 +67,7 @@ const { activeUserId } = useSession();
 // result.ok 为 false 时显示 result.error.message，禁止假装成功。
 ```
 
-当前已有占位入口，不要提前取消 e2e/smoke.spec.ts 中两条完整 UI 业务流程的 skip。完成实际页面后再补真实点击、表单、状态和历史断言。
+当前 develop 的 B/C 仍有占位入口，两条完整 UI 流程尚不能在该正式基线上验收。C 分支已补真实发布到评价及历史的脚本；正式合入 B/C 后必须实际执行，确认不再因占位跳过，不通过删除或放宽断言取得通过。
 
 ## 审查与证据
 
@@ -74,6 +76,7 @@ const { activeUserId } = useSession();
 - [实际验证记录](docs/VALIDATION.md)
 - [Skills 检查与来源](docs/SKILLS.md)
 - [后续执行顺序](docs/CODEX_START.md)
+- [当前集成审查、成员收尾任务与交付条件](docs/INTEGRATION_READINESS.md)
 - [GitHub 仓库与协作](docs/REMOTE_REPO.md)
 
 课程最终还需在线 URL、八章小组文档、个人报告、真实 ACU/关键 ADR 与答辩；这些不能由公共基线测试通过替代，也不虚构成员贡献。
