@@ -29,4 +29,16 @@
 
 [范围核对](../ui/integration-readiness-evidence/source-check.json) 记录 B/C 17 个源文件逐字核对、测试原样复制，以及正式 features、shared、App、Creative、素材、依赖、配置和原有 E2E 不变。实际运行时代码只改公共 CSS，新增一项字体回归；B/C 源码和共享业务契约没有修改。
 
-B PR #8 的功能审查结论和后续展示事项已可供正常合并审查；C PR #6 仍为草稿。公共收尾通过不代表 B/C 内部视觉已验收，不自行把其草稿标为 ready，也不提前发布 main。部署、线上验收、成员视觉收尾及课程最终材料仍按集成准备任务推进。
+B/C 内部视觉、部署、线上验收及课程最终材料仍按集成准备任务推进。公共收尾通过不代表其内部视觉已验收，不自行把 C 草稿标为 ready，也不提前发布 main。
+
+## 用户批准后的正式 A/B 基线
+
+用户通过本轮确认明确授权：“合并 B #8 和 A #9（各自 CI 通过后，保留提交历史）”。B PR #8 在精确 head 和成功 CI 核对后，以普通 merge 合入 `ba4b2d9ce98d3c5ecce48d556820e2cee70c6780`；[合并后的 develop CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47522070512) 也成功。A 分支用合并提交 `927a8b5` 同步 develop，没有改写 B 原提交或业务源码。
+
+在这份真实 A/B 基线上再次运行：
+
+- `npm run check`：退出 0，74 项单元、类型、Lint、格式、原覆盖率门槛和生产构建通过。见 [最新 A/B 日志](../ui/integration-readiness-evidence/ab-check.txt)。
+- 全量 Playwright：退出 0，86 passed、2 原有 C 占位流程 skipped，35.5s。见 [最新 A/B 浏览器日志](../ui/integration-readiness-evidence/ab-e2e.txt)。不把两个 skip 计为通过。
+- B 源码逐字核对，正式 features、shared、App、Creative、素材、依赖与原配置相对 `ba4b2d9` 不变，见 [合入后范围证明](../ui/integration-readiness-evidence/ab-source-check.json)。本轮字体修正及新增回归与此前 97 项通过的隔离组合一致。
+
+README 和启动说明同步为 A/B 已集成、C 仍为草稿及正式占位。A/B 主 JS 约 543.62 kB，保留原有体积提示。A PR #9 最终合并提交与远程 CI 见该 PR；本记录中的初始 A 独立验证、A/B 正式基线和 A/B/C 隔离组合分别对应其真实范围。

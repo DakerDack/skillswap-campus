@@ -2,7 +2,7 @@
 
 校园技能互助与预约履约平台 · Web 编程课程期末大作业 · 题目Ⅰ · 三人小组。
 
-当前处于**业务模块集成与交付收尾阶段**。A 的供需发布、探索、详情、管理及 Creative 公共视觉已合入 develop；B 的预约模块在 [PR #8](https://github.com/DakerDack/skillswap-campus/pull/8) 待审查，C 的履约评价模块在 [草稿 PR #6](https://github.com/DakerDack/skillswap-campus/pull/6)。正式 develop 中的 B/C 仍是占位，不能把独立分支或隔离组合的运行结果当成已合入的完整产品。当前审查与下一步见 [集成准备](docs/INTEGRATION_READINESS.md)；[公共基线验证](docs/VALIDATION.md) 保留为历史记录。
+当前处于**业务模块集成与交付收尾阶段**。A 的供需发布、探索、详情、管理及 Creative 公共视觉已合入 develop；B 的预约模块已通过 [PR #8](https://github.com/DakerDack/skillswap-campus/pull/8) 合入（`ba4b2d9`），C 的履约评价模块仍在 [草稿 PR #6](https://github.com/DakerDack/skillswap-campus/pull/6)。正式 develop 已可申请及响应预约，完成确认、评价和历史仍为 C 占位；不能把隔离组合结果当成完整产品已合入。当前审查与下一步见 [集成准备](docs/INTEGRATION_READINESS.md)；[公共基线验证](docs/VALIDATION.md) 保留为历史记录。
 
 ## 产品范围
 
@@ -67,7 +67,7 @@ const { activeUserId } = useSession();
 // result.ok 为 false 时显示 result.error.message，禁止假装成功。
 ```
 
-当前 develop 的 B/C 仍有占位入口，两条完整 UI 流程尚不能在该正式基线上验收。C 分支已补真实发布到评价及历史的脚本；正式合入 B/C 后必须实际执行，确认不再因占位跳过，不通过删除或放宽断言取得通过。
+当前 develop 的 C 仍有占位入口，两条完整 UI 流程尚不能在该正式基线上验收。C 分支已补真实发布到评价及历史的脚本；正式合入 C 后必须实际执行，确认不再因占位跳过，不通过删除或放宽断言取得通过。
 
 ## 审查与证据
 
