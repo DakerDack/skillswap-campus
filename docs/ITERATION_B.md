@@ -13,15 +13,15 @@
 
 ## 当前状态
 
-| 项       | 值                                                               |
-| -------- | ---------------------------------------------------------------- |
-| 阶段     | **M1–M4 已完成并推送；M5（合并 develop / 与 C 联调）待 C**       |
-| 最后更新 | 2026-12-04                                                       |
-| 本地环境 | Node v24.19.0 / npm 11.17.0                                      |
-| 基线检查 | `npm run check` 全绿；单测 60 passed；e2e 18 passed / 2 skipped  |
-| 开发服务 | `npm run dev` → http://localhost:5173/                           |
-| 当前分支 | `feature/matching`；M1–M4 已提交，远端同步状态见 `git ls-remote` |
-| 已知阻塞 | 无                                                               |
+| 项       | 值                                                                 |
+| -------- | ------------------------------------------------------------------ |
+| 阶段     | **M1–M4 已推送；M5 集成验证通过（develop `e86b2d5` + B），待合并** |
+| 最后更新 | 2026-12-05                                                         |
+| 本地环境 | Node v24.19.0 / npm 11.17.0                                        |
+| 基线检查 | 集成树 `npm run check` 全绿；booking + smoke 18 passed / 2 skipped |
+| 开发服务 | `npm run dev` → http://localhost:5173/                             |
+| 当前分支 | `feature/matching`；本地 `2123230`（e2e 调整）待推送               |
+| 已知阻塞 | git 拉取 develop 大包在本机网络被截断，改走 API 快照验证与 PR 合并 |
 
 ## 已完成（准备阶段）
 
@@ -147,3 +147,14 @@
 | 复核 | M4 推送前复核：工作区干净；`npm run check` 全绿；`npm run test:e2e` 18 passed / 2 skipped                                                        | `logic.test.ts`、`booking.spec.ts`                                | 命令输出                                 |
 | 推送 | `git push origin feature/matching`，远端从 `50a6e4b` 更新到 `45f7944`                                                                            | `origin/feature/matching`                                         | `git ls-remote` 与本地 HEAD 一致         |
 | 协作 | 开 issue #5 并 @RyeYen，请 C 提供真实的 `onChanged` 刷新函数并同步 fulfillment 进度                                                              | GitHub issue #5                                                   | 已创建并通知 C                           |
+
+### 2026-12-05
+
+| 类型 | 内容                                                                                                                                       | 影响范围           | 验证                                             |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------------ |
+| 网络 | `develop` 更新到 `e86b2d5`；`git fetch` 连续 3 次在传输末尾被截断（分别差 14587 / 5785 / 1139 / 1359 字节），本地无法获得 develop 提交对象 | 本机网络           | `early EOF` / `invalid index-pack`               |
+| 环境 | 改用 GitHub API 逐文件重建 develop 工作树，放入临时目录 `D:\web大作业\_m5check`（未入库）                                                  | 临时目录           | 83 个 blob 大小全部校验一致                      |
+| 验证 | 集成树（develop `e86b2d5` + B 的 booking 实现）执行 `npm run check`                                                                        | `_m5check`         | 全绿（typecheck / lint / format / 单测 / build） |
+| 验证 | 集成树上跑 `e2e/booking.spec.ts` + `e2e/smoke.spec.ts`                                                                                     | `_m5check`         | 18 passed / 2 skipped                            |
+| 验证 | 集成树全量 e2e：80 passed，5 个超时；同一批用例以 `--timeout=120000` 复跑通过，确认是本机访问 `fonts.googleapis.com` 挂起而非集成缺陷      | `_m5check`         | 命令输出                                         |
+| 说明 | 真正的 git 合并尚未完成；本地 `2123230` 待推送，建议通过 PR 由 GitHub 服务端合并 develop                                                   | `feature/matching` | 待确认                                           |

@@ -17,9 +17,10 @@ async function switchIdentity(page: Page, userId: 'demo-a' | 'demo-b') {
 
 const statusText = (page: Page) => page.locator('.booking-actions .booking-details dd').first();
 
-test('作者不能申请自己的帖子', async ({ page }) => {
+test('作者看到自己的帖子时没有预约申请区域', async ({ page }) => {
   await page.goto('/listings/listing-photo');
-  await expect(page.getByText('这是你发布的帖子，不能申请自己的预约。')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '技能信息详情' })).toBeVisible();
+  await expect(page.getByRole('region', { name: '预约申请' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: '提交预约申请' })).toHaveCount(0);
 });
 
