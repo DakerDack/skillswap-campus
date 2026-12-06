@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './online-fixtures';
 
 test('骨架：首页及主要路由可打开', async ({ page }) => {
   await page.goto('/');

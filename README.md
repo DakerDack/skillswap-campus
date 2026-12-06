@@ -37,6 +37,18 @@ npm run preview -- --host 127.0.0.1
 
 开发和生产预览**均默认启用 MSW**。数据只存在当前标签页内存，同页切换身份共享，刷新恢复种子，不同标签页/设备不共享。不是真实登录或数据库。静态部署需要 HTTPS，并为 BrowserRouter 设置非静态页面回退 index.html；实际注册的 `/skillswapMockServiceWorker.js` 必须直接返回仓库中的 JavaScript 文件，不能被回退为 HTML。原始 `/mockServiceWorker.js` 保留作上游对照，更新 MSW 时按 CONTRACT 维护稳定副本并运行 Worker 回归。最终在线部署与真实 UI 流程验收由业务集成后完成，不能用本地 preview 代替。
 
+### 上线验收
+
+检出用于部署的提交，将站点根地址写入 `SKILLSWAP_RELEASE_URL`。以下以 PowerShell 为例。
+
+```powershell
+$env:SKILLSWAP_RELEASE_URL = 'https://your-release.example'
+npm run test:e2e -- --config playwright.online.config.ts --project deployment
+npm run test:e2e -- --config playwright.online.config.ts --project journeys
+```
+
+`deployment` 只读检查直接进入和刷新预约深链、稳定 Worker 的响应类型与内容，以及浏览器是否由该 Worker 返回种子数据。`journeys` 通过这些检查后，用同一站点实际跑完两条业务流程、身份切换和刷新重置。验收时浏览器会阻断并报告绕过 Mock 的同源 `/api` 请求。在部署记录中保存提交 SHA、地址和结果。
+
 Creative 展示字体 Anton 随项目本地提供，正文使用系统字体；公共样式不再请求 Google Fonts。字体及素材来源见 [素材说明](public/creative/ASSET_SOURCES.md)。
 
 ## 三人并行开发
