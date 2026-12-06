@@ -4,6 +4,8 @@
 
 目标是完成预约列表与详情、需求者确认完成、评价及历史回看。可以独立开工；用预置 ACCEPTED/COMPLETED 预约开发，不需要等待 B 实现申请/接受界面。
 
+当前实现、联调验证及课程材料可引用的证据见 [成员 C 履约评价交付证据](../development/C-fulfillment-delivery-2026-12-06.md)。
+
 ## 输入与现成公共基础
 
 - 先读 [公共契约](../../CONTRACT.md)、`src/shared/contracts/index.ts`、`src/shared/api/README.md`。
