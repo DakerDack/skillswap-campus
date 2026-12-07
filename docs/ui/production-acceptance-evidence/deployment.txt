@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+
+(node:43708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] [deployment] › e2e\deployment.online.ts:12:1 › 部署根路径直接提供 Worker，预约深链和刷新继续使用同源 Mock
+  1 passed (7.5s)
