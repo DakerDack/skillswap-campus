@@ -1,6 +1,6 @@
 # SkillSwap Campus / 公共契约 v1
 
-**状态：公共开发基线已确定。** 类型、Mock 和模块接缝可并行使用，不表示三个业务模块已实现或课程项目已验收。产品范围以 V1.1 为准。变更签名时同步本文件、类型、Mock 和受影响测试，无需签字审批。
+**状态：公共契约已确定，A/B/C 已集成。** 截至 2026-12-07，develop `3b5ef6c` 与 main `271cb0c` 均包含三个业务模块；公开部署与课程最终交付仍需分别验收。当前证据见 [交付准备](docs/INTEGRATION_READINESS.md)。产品范围以 V1.1 为准。变更签名时同步本文件、类型、Mock 和受影响测试，无需签字审批。
 
 ## 范围与角色
 
@@ -66,13 +66,15 @@ V1.1 硬约束是每次 60 分钟、接受时检查同一提供者冲突。以�
 - B：src/features/booking/**，BookingRequest（listingId prop）、BookingActions（bookingId、onChanged props）。接受/拒绝/取消成功后调用 onChanged()，通知父详情重新读取数据。
 - C：src/features/fulfillment/**，BookingsPage、BookingDetailPage、BookingHistoryPanel。
 - /listings/:id：公共路由把 B 的 BookingRequest 注入 A 的 ListingDetailPage.bookingRequest 插槽。
-- /bookings/:id：公共路由通过 bookingActions(onChanged) 渲染函数注入 B 的 BookingActions。C 将自身 reload 函数传入插槽；B mutation 成功调用后，C 重新读取预约，避免父详情停留在旧状态。当前占位入口不实现业务查询，C 正式开发时落实该回调。
+- /bookings/:id：公共路由通过 bookingActions(onChanged) 渲染函数注入 B 的 BookingActions。C 已将自身 reload 函数传入插槽；B mutation 成功调用后，C 重新读取预约，避免父详情停留在旧状态；失败不调用成功回调。正式集成测试覆盖接受、拒绝、取消后的状态同步及冲突失败后保留原状态。
 - /profile：公共壳组合 A 的 MyListingsPanel 与 C 的 BookingHistoryPanel。首页、导航、404、身份与公共外观由公共壳负责。
 - 各人直接编辑现成入口和测试，不需改 App.tsx 注册路由；组件不建立独立的业务“数据库”。
 
 ## 分支
 
-main 保存验证过的公共基线，develop 日常集成。A=feature/skills，B=feature/matching，C=feature/fulfillment，均基于同一 develop 基线快进，不覆盖成员已有提交。
+main 保存验证过的稳定可演示版本，develop 日常集成。A=feature/skills，B=feature/matching，C=feature/fulfillment。继续开发前同步 develop；可快进时快进，已有独立提交时正常合并并保留历史，不覆盖成员成果。
+
+以下 Creative 各节保留当时的授权范围与维护决策，其中的“占位”“等待审阅”和局部主题范围属于历史阶段。当前页面采用范围以 [UI 约定](docs/UI_GUIDELINES.md) 为准，不据此重做已验收设计或更改业务契约。
 
 ## Creative Edition 第一轮视觉样板
 

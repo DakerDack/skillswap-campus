@@ -1,0 +1,40 @@
+
+> skillswap-campus@0.1.0 check
+> npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run build
+
+
+> skillswap-campus@0.1.0 typecheck
+> tsc -b --pretty false
+
+
+> skillswap-campus@0.1.0 lint
+> eslint .
+
+
+> skillswap-campus@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> skillswap-campus@0.1.0 test:coverage
+> vitest run --coverage
+
+failed to load config from D:\SkillSwap Campus\vite.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:421:11)
+    at Object.spawn (node:child_process:796:9)
+    at ensureServiceIsRunning (D:\SkillSwap Campus\node_modules\esbuild\lib\main.js:1978:29)
+    at build (D:\SkillSwap Campus\node_modules\esbuild\lib\main.js:1876:26)
+    at bundleConfigFile (file:///D:/SkillSwap%20Campus/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:49642:24)
+    at async bundleAndLoadConfigFile (file:///D:/SkillSwap%20Campus/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:49626:19)
+    at async loadConfigFromFile (file:///D:/SkillSwap%20Campus/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:49590:44)
+    at async resolveConfig (file:///D:/SkillSwap%20Campus/node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:49085:24)
+    at async resolveConfig (file:///D:/SkillSwap%20Campus/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:9429:25)
+    at async createVitest (file:///D:/SkillSwap%20Campus/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14221:17) {
+  errno: -4048,
+  code: 'EPERM',
+  syscall: 'spawn'
+}

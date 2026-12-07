@@ -2,7 +2,9 @@
 
 校园技能互助与预约履约平台 · Web 编程课程期末大作业 · 题目Ⅰ · 三人小组。
 
-当前处于**业务模块集成与交付收尾阶段**。A 的供需发布、探索、详情、管理及 Creative 公共视觉已合入 develop；B 的预约模块已通过 [PR #8](https://github.com/DakerDack/skillswap-campus/pull/8) 合入（`ba4b2d9`），C 的履约评价模块仍在 [草稿 PR #6](https://github.com/DakerDack/skillswap-campus/pull/6)。正式 develop 已可申请及响应预约，完成确认、评价和历史仍为 C 占位；不能把隔离组合结果当成完整产品已合入。当前审查与下一步见 [集成准备](docs/INTEGRATION_READINESS.md)；[公共基线验证](docs/VALIDATION.md) 保留为历史记录。
+当前处于**交付收尾阶段**。截至 2026-12-07，A 的技能供需与 Creative 公共视觉、B 的预约、C 的履约评价与历史均已合入 develop（`3b5ef6c`）。[发布 PR #11](https://github.com/DakerDack/skillswap-campus/pull/11) 已将该版本保留历史合入 main（`271cb0c`），两分支代码内容一致；[main CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47747931437) 的类型、Lint、格式、构建、89 项单元测试和 97 项浏览器测试通过。
+
+公开部署与线上验收仍待提供可核验 URL；[PR #10](https://github.com/DakerDack/skillswap-campus/pull/10) 的预约详情事实去重仍为独立草稿。当前任务见 [交付准备](docs/INTEGRATION_READINESS.md)，A 的贡献与协作证据见 [证据索引](docs/development/A-contribution-evidence.md)；[公共基线验证](docs/VALIDATION.md) 保留为早期历史记录。
 
 ## 产品范围
 
@@ -79,7 +81,7 @@ const { activeUserId } = useSession();
 // result.ok 为 false 时显示 result.error.message，禁止假装成功。
 ```
 
-当前 develop 的 C 仍有占位入口，两条完整 UI 流程尚不能在该正式基线上验收。C 分支已补真实发布到评价及历史的脚本；正式合入 C 后必须实际执行，确认不再因占位跳过，不通过删除或放宽断言取得通过。
+正式集成版本的 [完整流程脚本](e2e/smoke.spec.ts) 已通过真实页面分别执行 offer、need 的发布、申请、接受、需求者确认完成、评价与历史回看，并验证时段冲突后保持原状态。97 项浏览器测试包含这两条流程，不再因 C 占位跳过；这仍不能代替公开站点的线上验收。
 
 ## 审查与证据
 
@@ -89,6 +91,7 @@ const { activeUserId } = useSession();
 - [Skills 检查与来源](docs/SKILLS.md)
 - [后续执行顺序](docs/CODEX_START.md)
 - [当前集成审查、成员收尾任务与交付条件](docs/INTEGRATION_READINESS.md)
+- [A 的实际贡献、协作案例与本轮验证](docs/development/A-contribution-evidence.md)
 - [GitHub 仓库与协作](docs/REMOTE_REPO.md)
 
 课程最终还需在线 URL、八章小组文档、个人报告、真实 ACU/关键 ADR 与答辩；这些不能由公共基线测试通过替代，也不虚构成员贡献。

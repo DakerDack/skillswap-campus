@@ -2,6 +2,8 @@
 
 **分支：** `feature/skills`。**业务归属：** `src/features/listings/**`。
 
+模块与公共视觉已集成，继续开发先同步 develop。当前收尾见 [交付准备](../INTEGRATION_READINESS.md)，实际提交、验证、协作案例及个人报告可引用的材料见 [A 证据索引](../development/A-contribution-evidence.md)。以下功能与接口仍是本模块的维护和回归要求。
+
 目标是完成 offer/need 帖子的发布、编辑、上下架、浏览、筛选和详情。两条流程共用同一 Listing 模型，不增加推荐算法、支付或聊天。可以独立开工；不需要等待 B 的预约界面或 C 的履约界面。
 
 ## 输入与现成公共基础
