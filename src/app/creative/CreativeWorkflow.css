@@ -1,0 +1,9 @@
+.creative-preview .creative-workflow-main {
+  padding-block: 32px;
+}
+
+@media (max-width: 760px) {
+  .creative-preview .creative-workflow-main {
+    padding-block: 24px;
+  }
+}

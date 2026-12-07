@@ -1,0 +1,42 @@
+[WebServer] (node:95724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:74892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:86524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [installed-chrome] › e2e\local-fonts.spec.ts:3:1 › 字体服务不可用时页面与深层刷新正常，Creative保留本地品牌字体且不请求外部字体 (523ms)
+
+
+  1) [installed-chrome] › e2e\local-fonts.spec.ts:3:1 › 字体服务不可用时页面与深层刷新正常，Creative保留本地品牌字体且不请求外部字体 ─
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap",
+    + ]
+
+      14 |     await expect(page.getByRole('navigation', { name: '主导航' })).toBeVisible();
+      15 |     await page.evaluate(() => document.fonts.ready);
+    > 16 |     expect(externalFonts).toEqual([]);
+         |                           ^
+      17 |     if (path !== '/missing-page') {
+      18 |       await expect(page.locator('.creative-preview')).toHaveCSS(
+      19 |         'font-family',
+        at D:\SkillSwap Campus\e2e\local-fonts.spec.ts:16:27
+
+    Error Context: test-results\local-fonts-字体服务不可用时页面与深层刷新正常，Creative保留本地品牌字体且不请求外部字体-installed-chrome\error-context.md
+
+  1 failed
+    [installed-chrome] › e2e\local-fonts.spec.ts:3:1 › 字体服务不可用时页面与深层刷新正常，Creative保留本地品牌字体且不请求外部字体 ──

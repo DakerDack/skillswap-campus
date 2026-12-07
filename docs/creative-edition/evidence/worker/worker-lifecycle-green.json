@@ -1,0 +1,261 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\SkillSwap Campus\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=node_modules/.cache/worker-lifecycle.playwright.config.mjs"
+    ],
+    "configFile": "D:\\SkillSwap Campus\\node_modules\\.cache\\worker-lifecycle.playwright.config.mjs",
+    "rootDir": "D:/SkillSwap Campus/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/SkillSwap Campus/node_modules/.cache/worker-lifecycle-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/SkillSwap Campus/e2e",
+        "testIgnore": [],
+        "testMatch": ["worker-lifecycle.spec.ts"],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\SkillSwap Campus\\node_modules\\.cache\\worker-lifecycle-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\SkillSwap Campus\\e2e",
+        "snapshotDir": "D:\\SkillSwap Campus\\e2e",
+        "testIgnore": [],
+        "testMatch": "worker-lifecycle.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4197",
+          "channel": "chrome",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["line", null],
+      [
+        "json",
+        {
+          "outputFile": "D:/SkillSwap Campus/artifacts/creative-edition/round-3/diagnostics/worker-lifecycle-green.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4197 --strictPort",
+      "cwd": "D:/SkillSwap Campus",
+      "url": "http://127.0.0.1:4197",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "worker-lifecycle.spec.ts",
+      "file": "worker-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3526,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:08:47.544Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "last-client-cleanup.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzY3JpcHRTdGF0dXMiOiAyMDAsCiAgInNjcmlwdEJ5dGVzIjogMTEwOTgsCiAgImlkbGVTdGF0dXMiOiAyMDAsCiAgImlkbGVDb250ZW50VHlwZSI6ICJ0ZXh0L2h0bWwiLAogICJyZWdpc3RyYXRpb25FeGlzdHMiOiB0cnVlLAogICJ1cGRhdGVzIjogWwogICAgewogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAib2siOiB0cnVlCiAgICB9LAogICAgewogICAgICAib2siOiB0cnVlCiAgICB9CiAgXQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4649b8eed12230ee7376-5b86d89bb39ca663b071",
+          "file": "worker-lifecycle.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "冷暖缓存下整页 goto、reload 与深链均保留 Worker 并返回真实 Mock JSON",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5448,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:08:51.581Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "full-navigation.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJjaGVja3MiOiBbCiAgICB7CiAgICAgICJjYWNoZURpc2FibGVkIjogdHJ1ZSwKICAgICAgInBhdGgiOiAiLyIsCiAgICAgICJzY3JpcHRVUkwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTk3L3NraWxsc3dhcE1vY2tTZXJ2aWNlV29ya2VyLmpzIiwKICAgICAgInN0YXR1cyI6IDIwMAogICAgfSwKICAgIHsKICAgICAgImNhY2hlRGlzYWJsZWQiOiB0cnVlLAogICAgICAicGF0aCI6ICIvZXhwbG9yZSIsCiAgICAgICJzY3JpcHRVUkwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTk3L3NraWxsc3dhcE1vY2tTZXJ2aWNlV29ya2VyLmpzIiwKICAgICAgInN0YXR1cyI6IDIwMAogICAgfSwKICAgIHsKICAgICAgImNhY2hlRGlzYWJsZWQiOiB0cnVlLAogICAgICAicGF0aCI6ICIvbGlzdGluZ3MvbGlzdGluZy1waG90byIsCiAgICAgICJzY3JpcHRVUkwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTk3L3NraWxsc3dhcE1vY2tTZXJ2aWNlV29ya2VyLmpzIiwKICAgICAgInN0YXR1cyI6IDIwMAogICAgfSwKICAgIHsKICAgICAgImNhY2hlRGlzYWJsZWQiOiB0cnVlLAogICAgICAicGF0aCI6ICIvYm9va2luZ3MvYWNjZXB0ZWQtb2ZmZXIiLAogICAgICAic2NyaXB0VVJMIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE5Ny9za2lsbHN3YXBNb2NrU2VydmljZVdvcmtlci5qcyIsCiAgICAgICJzdGF0dXMiOiAyMDAKICAgIH0sCiAgICB7CiAgICAgICJjYWNoZURpc2FibGVkIjogZmFsc2UsCiAgICAgICJwYXRoIjogIi8iLAogICAgICAic2NyaXB0VVJMIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE5Ny9za2lsbHN3YXBNb2NrU2VydmljZVdvcmtlci5qcyIsCiAgICAgICJzdGF0dXMiOiAyMDAKICAgIH0sCiAgICB7CiAgICAgICJjYWNoZURpc2FibGVkIjogZmFsc2UsCiAgICAgICJwYXRoIjogIi9leHBsb3JlIiwKICAgICAgInNjcmlwdFVSTCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxOTcvc2tpbGxzd2FwTW9ja1NlcnZpY2VXb3JrZXIuanMiLAogICAgICAic3RhdHVzIjogMjAwCiAgICB9LAogICAgewogICAgICAiY2FjaGVEaXNhYmxlZCI6IGZhbHNlLAogICAgICAicGF0aCI6ICIvbGlzdGluZ3MvbGlzdGluZy1waG90byIsCiAgICAgICJzY3JpcHRVUkwiOiAiaHR0cDovLzEyNy4wLjAuMTo0MTk3L3NraWxsc3dhcE1vY2tTZXJ2aWNlV29ya2VyLmpzIiwKICAgICAgInN0YXR1cyI6IDIwMAogICAgfSwKICAgIHsKICAgICAgImNhY2hlRGlzYWJsZWQiOiBmYWxzZSwKICAgICAgInBhdGgiOiAiL2Jvb2tpbmdzL2FjY2VwdGVkLW9mZmVyIiwKICAgICAgInNjcmlwdFVSTCI6ICJodHRwOi8vMTI3LjAuMC4xOjQxOTcvc2tpbGxzd2FwTW9ja1NlcnZpY2VXb3JrZXIuanMiLAogICAgICAic3RhdHVzIjogMjAwCiAgICB9CiAgXSwKICAiZXJyb3JzIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4649b8eed12230ee7376-873238921024cfecfef7",
+          "file": "worker-lifecycle.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "稳定 Worker 不改变 SPA 数据保留与整页刷新恢复种子的契约",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:08:57.038Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4649b8eed12230ee7376-814a93758899095082cc",
+          "file": "worker-lifecycle.spec.ts",
+          "line": 99,
+          "column": 1
+        },
+        {
+          "title": "已有官方旧 Worker 注册可迁移到稳定 Worker，深链与再次刷新正常",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:08:58.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4649b8eed12230ee7376-bc5fc0c0693c18de3152",
+          "file": "worker-lifecycle.spec.ts",
+          "line": 140,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T08:08:46.789Z",
+    "duration": 13874.283,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

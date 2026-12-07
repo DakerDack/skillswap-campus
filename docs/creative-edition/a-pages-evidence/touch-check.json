@@ -1,0 +1,28 @@
+{
+  "browser": "158.0.8127.89",
+  "method": "Chrome hasTouch/isMobile emulation, not physical devices",
+  "results": [
+    {
+      "width": 375,
+      "nativeTypeTap": true,
+      "publishNeed": true,
+      "unknownCategoryCover": true,
+      "cancelPreservesTitle": true,
+      "unpublish": true,
+      "ownIncludesInactive": true,
+      "identityIsolation": true,
+      "cHistoryPreserved": true
+    },
+    {
+      "width": 320,
+      "nativeTypeTap": true,
+      "publishNeed": true,
+      "unknownCategoryCover": true,
+      "cancelPreservesTitle": true,
+      "unpublish": true,
+      "ownIncludesInactive": true,
+      "identityIsolation": true,
+      "cHistoryPreserved": true
+    }
+  ]
+}

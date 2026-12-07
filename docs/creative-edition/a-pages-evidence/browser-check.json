@@ -1,0 +1,114 @@
+{
+  "browser": "158.0.8127.89",
+  "views": [
+    {
+      "page": "publish",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true
+    },
+    {
+      "page": "detail",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true
+    },
+    {
+      "page": "profile",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true
+    },
+    {
+      "page": "publish",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "images": true
+    },
+    {
+      "page": "detail",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "images": true
+    },
+    {
+      "page": "profile",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "images": true
+    },
+    {
+      "page": "publish",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true
+    },
+    {
+      "page": "detail",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true
+    },
+    {
+      "page": "profile",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true
+    },
+    {
+      "page": "publish",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true
+    },
+    {
+      "page": "detail",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true
+    },
+    {
+      "page": "profile",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true
+    },
+    {
+      "page": "publish",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true
+    },
+    {
+      "page": "detail",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true
+    },
+    {
+      "page": "profile",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true
+    }
+  ],
+  "states": [
+    {
+      "width": 1440,
+      "validationFocus": true,
+      "editFocus": true,
+      "cancelRestoresFocus": true,
+      "inactiveState": true,
+      "bookingSlot": true
+    },
+    {
+      "width": 375,
+      "validationFocus": true,
+      "editFocus": true,
+      "cancelRestoresFocus": true,
+      "inactiveState": true,
+      "bookingSlot": true
+    }
+  ],
+  "errors": []
+}

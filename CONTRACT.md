@@ -73,3 +73,25 @@ V1.1 硬约束是每次 60 分钟、接受时检查同一提供者冲突。以�
 ## 分支
 
 main 保存验证过的公共基线，develop 日常集成。A=feature/skills，B=feature/matching，C=feature/fulfillment，均基于同一 develop 基线快进，不覆盖成员已有提交。
+
+## Creative Edition 第一轮视觉样板
+
+feature/ui-redesign 仅预览首页与探索页：公共壳按这两个现有路径局部启用视觉主题，首页替换展示组件，探索继续调用原 Listing API。路由路径、共享类型、状态、权限、身份与 B/C 插槽不变，不修改 B/C 文件。详情、发布、个人页的整体视觉升级须等待用户审阅本轮真实截图后再开展。
+
+## Creative Edition 第三轮运行时修正
+
+用户授权修复连续整页刷新时的 Mock Worker 生命周期异常。浏览器启动使用 `/skillswapMockServiceWorker.js`，该文件以锁定的 MSW 2.15.0 官方 MIT 脚本为基础，仅保留空闲 registration，避免最后客户端离开时自注销与下一文档更新冲突；空闲请求仍 bypass，激活后仍使用相同 handlers。原生成的 `/mockServiceWorker.js` 保留。升级 MSW 时须对照上游同步稳定副本，不能只重新生成原文件。
+
+此调整影响 A/B/C 共用的浏览器 Mock 启动与刷新，未改变 API、实体、权限、业务状态或标签页内存数据规则。所有模块继续从原 useApi/useSession 获取数据；不会因保留 registration 而持久化帖子或预约。小屏公共导航只调整布局，全部现有路由及插槽不变。
+
+## 已验收 Creative 规范向 A 页面延伸
+
+PR #2 已按用户授权合并，C「圆环信号」是当前已验收的控件方向。本次用户授权延伸到发布、帖子详情和个人页的A发布管理。公共壳在原有 `/publish`、`/listings/:id`、`/profile` 路径启用同一品牌导航、页脚、容器与原生选项外观；首页与探索的已验收构图保持。公共URL、API、实体、权限、状态及插槽签名均不变。
+
+A 只调整发布/编辑表单、详情和自己的发布列表展示。B 的 `bookingRequest` 与 C 的 `BookingHistoryPanel` 原样组合，不修改其业务文件或内部行为，不将其占位界面宣称为业务已完成；共享身份、刷新重置和Mock规则保持。B/C仍可按原任务书独立开发，不依赖本轮视觉工作。
+
+## 预约路径的公共视觉壳接入
+
+用户授权 A 完成公共壳与共享视觉层接入。公共 App 在现有 `/bookings`、`/bookings/:id` 路径启用相同的 `creative-preview` 主题：品牌导航、纸色背景、容器、页脚、焦点及原生下拉的渐进增强随之生效；预约主容器增加桌面 32px、手机 24px 的上下内边距，避免内容紧贴导航。未知路径仍保留原 404 外观。不改变 URL、Routes 定义、身份、API、状态、权限或 `bookingActions(onChanged)` 插槽。
+
+本次不修改 B/C 模块，也不通过其私有类名覆盖按钮、表单、卡片或状态逻辑。B/C 可以在自己的模块显式采用现有圆环控件和 `CreativeFeedback`；整页只由公共壳拥有一个主题根节点。预约列表、详情、履约评价内部的视觉与业务完成情况分别验收，不能因公共主题启用而宣称其已完成。

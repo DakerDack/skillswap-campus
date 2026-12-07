@@ -1,0 +1,13 @@
+[
+  {
+    "control": "预约状态",
+    "escapeRetainsValue": true,
+    "filterReturnsTwoActualRecords": true,
+    "enhanced": true
+  },
+  {
+    "control": "评分",
+    "nativeKeyboardSelection": true,
+    "actualReviewSaved": true
+  }
+]

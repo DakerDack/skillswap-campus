@@ -1,0 +1,510 @@
+{
+  "viewports": [
+    {
+      "name": "home",
+      "width": 1440,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "explore",
+      "width": 1440,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "width": 1280,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "explore",
+      "width": 1280,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "explore",
+      "width": 768,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "width": 375,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "explore",
+      "width": 375,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "home",
+      "width": 320,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "explore",
+      "width": 320,
+      "count": 2,
+      "worker": "http://127.0.0.1:4195/skillswapMockServiceWorker.js",
+      "api": {
+        "ok": true,
+        "data": [
+          {
+            "id": "listing-photo",
+            "ownerId": "demo-a",
+            "kind": "offer",
+            "title": "校园摄影入门指导",
+            "category": "摄影",
+            "description": "帮助零基础同学掌握基本构图与拍摄技巧。",
+            "active": true
+          },
+          {
+            "id": "listing-python",
+            "ownerId": "demo-b",
+            "kind": "need",
+            "title": "希望学习 Python 入门",
+            "category": "编程",
+            "description": "希望有人指导基础语法和第一个小项目。",
+            "active": true
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "home-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "explore-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "home-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "explore-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "home-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "explore-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "home-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "explore-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "home-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "explore-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "additional-records-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "additional-records-1280",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "additional-records-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "additional-records-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "additional-records-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "generic-covers-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "generic-covers-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "generic-covers-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "generic-covers-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "long-category-1440",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "long-category-768",
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "long-category-375",
+      "width": 375,
+      "scrollWidth": 375,
+      "images": true,
+      "font": true
+    },
+    {
+      "name": "long-category-320",
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true,
+      "font": true
+    }
+  ],
+  "pageErrors": [],
+  "apiReceipts": [
+    {
+      "id": "listing-1",
+      "ownerId": "demo-a",
+      "kind": "offer",
+      "title": "吉他节奏互助",
+      "category": "音乐",
+      "description": "通过现有 Mock API 创建的临时验收数据，用于检查排布与文字适配。",
+      "active": true
+    },
+    {
+      "id": "listing-2",
+      "ownerId": "demo-a",
+      "kind": "need",
+      "title": "英语口语互助",
+      "category": "语言",
+      "description": "通过现有 Mock API 创建的临时验收数据，用于检查排布与文字适配。",
+      "active": true
+    },
+    {
+      "id": "listing-3",
+      "ownerId": "demo-a",
+      "kind": "offer",
+      "title": "跨学科文献阅读与课堂表达练习",
+      "category": "学术表达 / AcademicCommunicationWorkshop",
+      "description": "通过现有 Mock API 创建的临时验收数据，用于检查排布与文字适配。",
+      "active": true
+    },
+    {
+      "id": "listing-4",
+      "ownerId": "demo-a",
+      "kind": "need",
+      "title": "希望练习海报排版",
+      "category": "设计",
+      "description": "通过现有 Mock API 创建的临时验收数据，用于检查排布与文字适配。",
+      "active": true
+    }
+  ],
+  "browser": "158.0.8127.89",
+  "editSwitches": {
+    "sameId": "listing-photo",
+    "unknownHasNoImage": true,
+    "codeUsesCurrentCategory": true
+  },
+  "interactions": {
+    "mouse": true,
+    "keyboard": true,
+    "touch": true,
+    "reducedMotion": true,
+    "uniqueRecords": true,
+    "fullDocumentNavigation": true
+  }
+}

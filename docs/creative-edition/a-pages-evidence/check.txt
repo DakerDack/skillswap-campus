@@ -1,0 +1,67 @@
+
+> skillswap-campus@0.1.0 check
+> npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run build
+
+
+> skillswap-campus@0.1.0 typecheck
+> tsc -b --pretty false
+
+
+> skillswap-campus@0.1.0 lint
+> eslint .
+
+
+> skillswap-campus@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> skillswap-campus@0.1.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 D:/SkillSwap Campus
+      Coverage enabled with v8
+
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  20:49:48
+   Duration  598ms (import 68%, tests 16%, worker 10%, transform 6%)
+
+ % Coverage report from v8
+--------------|---------|----------|---------|---------|-------------------
+File          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+--------------|---------|----------|---------|---------|-------------------
+All files     |   98.33 |    98.29 |   98.48 |   98.97 |
+ api          |     100 |    96.29 |     100 |     100 |
+  index.ts    |     100 |    96.29 |     100 |     100 | 26
+ mocks        |   98.03 |    98.55 |   97.77 |   98.77 |
+  handlers.ts |   98.01 |    98.54 |   97.67 |   98.75 | 112,382
+--------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.33% ( 236/240 )
+Branches     : 98.29% ( 231/235 )
+Functions    : 98.48% ( 65/66 )
+Lines        : 98.97% ( 194/196 )
+================================================================================
+
+> skillswap-campus@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 302 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.56 kB │ gzip:   0.36 kB
+dist/assets/index-B2xHWPRt.css   67.72 kB │ gzip:  12.86 kB
+dist/assets/index-BS3UtZ5L.js   535.55 kB │ gzip: 174.86 kB
+✓ built in 1.03s
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

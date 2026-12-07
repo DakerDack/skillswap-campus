@@ -1,0 +1,85 @@
+{
+  "browser": "158.0.8127.89",
+  "viewports": [
+    {
+      "page": "home",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "imagesLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "imagesLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "imagesLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "imagesLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "scrollWidth": 768,
+      "imagesLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 768,
+      "scrollWidth": 768,
+      "imagesLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 375,
+      "scrollWidth": 375,
+      "imagesLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 375,
+      "scrollWidth": 375,
+      "imagesLoaded": true
+    },
+    {
+      "page": "home",
+      "width": 320,
+      "scrollWidth": 320,
+      "imagesLoaded": true
+    },
+    {
+      "page": "explore",
+      "width": 320,
+      "scrollWidth": 320,
+      "imagesLoaded": true
+    }
+  ],
+  "states": [
+    {
+      "width": 1440,
+      "pickerOpened": true,
+      "pointerOptionSelected": true,
+      "pendingPreservesOldResults": true,
+      "applyFilters": true
+    },
+    {
+      "width": 375,
+      "pickerOpened": true,
+      "pointerOptionSelected": true,
+      "pendingPreservesOldResults": true,
+      "applyFilters": true
+    },
+    {
+      "identityPointerSelection": true
+    }
+  ],
+  "errors": []
+}

@@ -1,7 +1,10 @@
 # 成员 A / 技能供需
 
-**分支：** `feature/skills`。**路径归属：** `src/features/listings/**`。
+分支 feature/skills，文件归属 src/features/listings/**。已实现发布offer/need、探索组合筛选、详情/只读评价、作者编辑/取消及上下架、个人页我的发布。沿冻结公共API，不修改B/C或共享契约。
 
-按 [A 的任务说明](../../../docs/tasks/A-listings.md) 完成发布/编辑、上下架、探索、搜索和详情。保留入口 `ExplorePage`、`PublishPage`、`ListingDetailPage({ bookingRequest })`、`MyListingsPanel`；详情通过 `useParams()` 读取 `id`，预约插槽由公共壳注入。
+- index.tsx：保持ExplorePage/PublishPage/ListingDetailPage/MyListingsPanel四个具名入口；非作者且上架时显示公共壳传入的bookingRequest。
+- ListingForm.tsx + form.ts：发布/编辑共用表单，必填空白校验、字段反馈、失败保留与重试、重复提交防护。
+- listings.css 保留基础规则；creative-explore.css、creative-listing-form.css、creative-listing-pages.css 提供当前 Creative 外观。A 明确采用公共 CreativeFeedback，默认 Feedback 保持原样；接入方法见 [控件采用说明](../../../docs/ui/CREATIVE_COMPONENTS.md)。
+- form.test.ts：5项校验单测。e2e/listings.spec.ts：17项真实浏览器验收，包括正常CRUD、错误重试、越权、迟到响应和窄屏键盘。
 
-通过 `useApi()`、`useSession()` 使用共享契约和 Mock；不另建身份/数据仓库，不需要等待 B/C。后续承担 UI 规范与公共组件维护；公共壳和基础外观由开工基线直接提供。
+实际命令、失败修复、范围与AI协作证据见 [A开发记录](../../../docs/development/A-skills-2026-12-03.md)。功能范围与验收依据见 [A任务书](../../../docs/tasks/A-listings.md)。演示数据仅当前标签页内存，刷新恢复；没有真实认证、数据库、多设备同步或新增非MVP功能。

@@ -1,0 +1,51 @@
+{
+  "method": "Same real paused CSS transition; all sample points in viewport; only footer stacking differs",
+  "results": [
+    {
+      "name": "fixed",
+      "samples": [
+        {
+          "x": 619.3,
+          "y": 753.59375,
+          "target": "creative-detail-link",
+          "linkReceives": true
+        },
+        {
+          "x": 655,
+          "y": 753.59375,
+          "target": "creative-detail-link",
+          "linkReceives": true
+        },
+        {
+          "x": 690.7,
+          "y": 753.59375,
+          "target": "",
+          "linkReceives": true
+        }
+      ]
+    },
+    {
+      "name": "original-layer-control",
+      "samples": [
+        {
+          "x": 619.3,
+          "y": 753.59375,
+          "target": "creative-flip-back",
+          "linkReceives": false
+        },
+        {
+          "x": 655,
+          "y": 753.59375,
+          "target": "creative-detail-link",
+          "linkReceives": true
+        },
+        {
+          "x": 690.7,
+          "y": 753.59375,
+          "target": "",
+          "linkReceives": true
+        }
+      ]
+    }
+  ]
+}

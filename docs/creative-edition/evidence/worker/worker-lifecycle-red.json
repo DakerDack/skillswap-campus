@@ -1,0 +1,189 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\SkillSwap Campus\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=node_modules/.cache/worker-lifecycle.playwright.config.mjs",
+      "--grep",
+      "CLIENT_CLOSED"
+    ],
+    "configFile": "D:\\SkillSwap Campus\\node_modules\\.cache\\worker-lifecycle.playwright.config.mjs",
+    "rootDir": "D:/SkillSwap Campus/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/SkillSwap Campus/node_modules/.cache/worker-lifecycle-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/SkillSwap Campus/e2e",
+        "testIgnore": [],
+        "testMatch": ["worker-lifecycle.spec.ts"],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\SkillSwap Campus\\node_modules\\.cache\\worker-lifecycle-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\SkillSwap Campus\\e2e",
+        "snapshotDir": "D:\\SkillSwap Campus\\e2e",
+        "testIgnore": [],
+        "testMatch": "worker-lifecycle.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4197",
+          "channel": "chrome",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["line", null],
+      [
+        "json",
+        {
+          "outputFile": "D:/SkillSwap Campus/artifacts/creative-edition/round-3/diagnostics/worker-lifecycle-red.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4197 --strictPort",
+      "cwd": "D:/SkillSwap Campus",
+      "url": "http://127.0.0.1:4197",
+      "reuseExistingServer": false,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "worker-lifecycle.spec.ts",
+      "file": "worker-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3443,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m\n    at D:\\SkillSwap Campus\\e2e\\worker-lifecycle.spec.ts:58:26",
+                    "location": {
+                      "file": "D:\\SkillSwap Campus\\e2e\\worker-lifecycle.spec.ts",
+                      "column": 26,
+                      "line": 58
+                    },
+                    "snippet": " \u001b[90m 56 |\u001b[39m   expect(result\u001b[33m.\u001b[39midleStatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 57 |\u001b[39m   expect(result\u001b[33m.\u001b[39midleContentType)\u001b[33m.\u001b[39mtoContain(\u001b[32m'text/html'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 58 |\u001b[39m   expect(result\u001b[33m.\u001b[39mupdates)\u001b[33m.\u001b[39mtoEqual([{ ok\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }\u001b[33m,\u001b[39m { ok\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }\u001b[33m,\u001b[39m { ok\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 59 |\u001b[39m   expect(result\u001b[33m.\u001b[39mregistrationExists)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 60 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m 61 |\u001b[39m   \u001b[36mawait\u001b[39m ready(page)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SkillSwap Campus\\e2e\\worker-lifecycle.spec.ts",
+                        "column": 26,
+                        "line": 58
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m    Object {\u001b[22m\n\u001b[32m-     \"ok\": true,\u001b[39m\n\u001b[31m+     \"message\": \"Failed to update a ServiceWorker for scope ('http://127.0.0.1:4197/') with script ('http://127.0.0.1:4197/mockServiceWorker.js'): Not found\",\u001b[39m\n\u001b[31m+     \"ok\": false,\u001b[39m\n\u001b[2m    },\u001b[22m\n\u001b[2m  ]\u001b[22m\n\n  56 |   expect(result.idleStatus).toBe(200);\n  57 |   expect(result.idleContentType).toContain('text/html');\n> 58 |   expect(result.updates).toEqual([{ ok: true }, { ok: true }, { ok: true }]);\n     |                          ^\n  59 |   expect(result.registrationExists).toBe(true);\n  60 |   await page.reload();\n  61 |   await ready(page);\n    at D:\\SkillSwap Campus\\e2e\\worker-lifecycle.spec.ts:58:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T08:06:41.810Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "last-client-cleanup.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJzY3JpcHRTdGF0dXMiOiAyMDAsCiAgInNjcmlwdEJ5dGVzIjogOTY2NiwKICAiaWRsZVN0YXR1cyI6IDIwMCwKICAiaWRsZUNvbnRlbnRUeXBlIjogInRleHQvaHRtbCIsCiAgInJlZ2lzdHJhdGlvbkV4aXN0cyI6IGZhbHNlLAogICJ1cGRhdGVzIjogWwogICAgewogICAgICAib2siOiBmYWxzZSwKICAgICAgIm1lc3NhZ2UiOiAiRmFpbGVkIHRvIHVwZGF0ZSBhIFNlcnZpY2VXb3JrZXIgZm9yIHNjb3BlICgnaHR0cDovLzEyNy4wLjAuMTo0MTk3LycpIHdpdGggc2NyaXB0ICgnaHR0cDovLzEyNy4wLjAuMTo0MTk3L21vY2tTZXJ2aWNlV29ya2VyLmpzJyk6IE5vdCBmb3VuZCIKICAgIH0sCiAgICB7CiAgICAgICJvayI6IGZhbHNlLAogICAgICAibWVzc2FnZSI6ICJGYWlsZWQgdG8gdXBkYXRlIGEgU2VydmljZVdvcmtlciBmb3Igc2NvcGUgKCdodHRwOi8vMTI3LjAuMC4xOjQxOTcvJykgd2l0aCBzY3JpcHQgKCdodHRwOi8vMTI3LjAuMC4xOjQxOTcvbW9ja1NlcnZpY2VXb3JrZXIuanMnKTogTm90IGZvdW5kIgogICAgfSwKICAgIHsKICAgICAgIm9rIjogZmFsc2UsCiAgICAgICJtZXNzYWdlIjogIkZhaWxlZCB0byB1cGRhdGUgYSBTZXJ2aWNlV29ya2VyIGZvciBzY29wZSAoJ2h0dHA6Ly8xMjcuMC4wLjE6NDE5Ny8nKSB3aXRoIHNjcmlwdCAoJ2h0dHA6Ly8xMjcuMC4wLjE6NDE5Ny9tb2NrU2VydmljZVdvcmtlci5qcycpOiBOb3QgZm91bmQiCiAgICB9CiAgXQp9"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SkillSwap Campus\\node_modules\\.cache\\worker-lifecycle-results\\worker-lifecycle-CLIENT-CL-0f215-可更新，空闲-bypass，刷新重新启用真实-Mock\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\SkillSwap Campus\\node_modules\\.cache\\worker-lifecycle-results\\worker-lifecycle-CLIENT-CL-0f215-可更新，空闲-bypass，刷新重新启用真实-Mock\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SkillSwap Campus\\e2e\\worker-lifecycle.spec.ts",
+                    "column": 26,
+                    "line": 58
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4649b8eed12230ee7376-5b86d89bb39ca663b071",
+          "file": "worker-lifecycle.spec.ts",
+          "line": 18,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T08:06:40.431Z",
+    "duration": 6112.344999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "develop_after_B_merge": "ba4b2d9ce98d3c5ecce48d556820e2cee70c6780",
+  "B_original_head": "5595cd3881975deb309531e4dbb9e5c84b92357c",
+  "B_source_files_byte_identical": 7,
+  "protected_features_shared_App_creative_assets_dependencies_configs_unchanged": true,
+  "C_still_placeholder_in_formal_tree": true,
+  "runtime_sha256": {
+    "src/app/styles.css": "5a830a76fc6ba4f113948f6614d62c11b5c40d9f753fedad0b0620691e843348",
+    "e2e/local-fonts.spec.ts": "ebc1b26385ed3c18bc067313dd6f3f8f2c5c0fdc90b52cf101f758f91dd88f93"
+  },
+  "check_exit": 0,
+  "unit_passed": 74,
+  "e2e_exit": 0,
+  "e2e_passed": 86,
+  "e2e_skipped_original_C_placeholder": 2,
+  "B_merge_CI": "https://github.com/DakerDack/skillswap-campus/actions/runs/47522070512",
+  "B_merge_CI_conclusion": "success"
+}

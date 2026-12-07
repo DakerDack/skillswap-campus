@@ -4,6 +4,9 @@ coverage/
 playwright-report/
 test-results/
 public/mockServiceWorker.js
+public/skillswapMockServiceWorker.js
 package-lock.json
 *.tsbuildinfo
 docs/reference/
+design-handoff/
+artifacts/creative-edition/

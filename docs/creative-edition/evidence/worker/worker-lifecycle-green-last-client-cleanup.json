@@ -1,0 +1,18 @@
+{
+  "scriptStatus": 200,
+  "scriptBytes": 11098,
+  "idleStatus": 200,
+  "idleContentType": "text/html",
+  "registrationExists": true,
+  "updates": [
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    },
+    {
+      "ok": true
+    }
+  ]
+}
