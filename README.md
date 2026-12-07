@@ -95,6 +95,8 @@ const { activeUserId } = useSession();
 - [后续执行顺序](docs/CODEX_START.md)
 - [当前集成审查、成员收尾任务与交付条件](docs/INTEGRATION_READINESS.md)
 - [A 的实际贡献、协作案例与本轮验证](docs/development/A-contribution-evidence.md)
+- [课程交付正文、个人事实稿、技术决策与答辩脚本](docs/delivery/README.md)
+- [待审修复的代码审查与五宽度组合验证](docs/reviews/RELEASE_REVIEW_2026-12-07.md)
 - [GitHub 仓库与协作](docs/REMOTE_REPO.md)
 
-在线 URL 与当前版本的生产验收已具备。课程最终仍需八章小组文档、个人报告、真实 ACU/关键 ADR 与答辩；部署可用和测试通过不能代替这些材料，也不虚构成员贡献。
+在线 URL 与当前版本的生产验收已具备。八章小组文档正文、A/B/C 个人事实稿、真实 ACU 索引、四项 ADR 和答辩脚本已整理；小组仍需核实定稿，三位成员各自补写本人理解与反思并实际演练。部署可用和测试通过不能代替这些材料，也不虚构成员贡献。
