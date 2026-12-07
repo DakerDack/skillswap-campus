@@ -1,4 +1,21 @@
-# 在线部署（Vercel）
+# 在线部署与验收
+
+## 当前生产环境：Cloudflare Pages
+
+- 地址：[SkillSwap Campus](https://skillswap-campus-d8x.pages.dev)。部署由用户本人负责，验收不自动合并或重新部署。
+- 2026-12-07 的 Cloudflare GitHub 检查记录部署提交 `45ca9813bfd68da22434be03ceb4d391091e5578`；生产产物比对和真实线上结果见 [生产验收](PRODUCTION_ACCEPTANCE.md)。后续版本以新的构建 SHA 和验收记录为准。
+- 构建命令 `npm run build`，输出目录 `dist`。Cloudflare 不读取 `vercel.json`；本次实际检查所有业务深链和刷新均返回正确页面，稳定 Worker 直接返回 JavaScript。
+- 先执行现有 `playwright.online.config.ts` 的 `deployment`，再运行 `journeys`。后者会自动包含前者作为依赖；失败时保留原结果，不跳过前置或放宽断言。
+
+```powershell
+$env:SKILLSWAP_RELEASE_URL = 'https://skillswap-campus-d8x.pages.dev'
+npm run test:e2e -- --config playwright.online.config.ts --project deployment
+npm run test:e2e -- --config playwright.online.config.ts --project journeys
+```
+
+命令需要匹配 Playwright 的浏览器。验收记录须注明所用浏览器、视口、提交、地址、结果和 Mock 边界；本机临时适配已安装 Chrome 的配置不作为全组统一配置。
+
+## Vercel（原部署方案，保留参考）
 
 ## 前置条件
 

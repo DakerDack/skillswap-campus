@@ -1,0 +1,39 @@
+
+[WebServer] (node:44240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:3860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 17 tests using 2 workers
+
+
+(node:46796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/17] [installed-chrome] › e2e\creative-layout.spec.ts:3:1 › 首页流程区仅链接到现有页面，发布与探索真实可操作且不复制帖子
+[2/17] [installed-chrome] › e2e\creative-layout.spec.ts:30:1 › 真实3D翻转中途详情入口保持在纸面上方且可点击
+[3/17] [installed-chrome] › e2e\smoke.spec.ts:4:1 › 骨架：首页及主要路由可打开
+[4/17] [installed-chrome] › e2e\smoke.spec.ts:14:1 › 骨架：可切换演示身份
+[5/17] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/publish
+[6/17] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/listings/listing-photo
+[7/17] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/bookings
+[8/17] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/bookings/accepted-offer
+[9/17] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/profile
+[10/17] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/missing-page
+[11/17] [installed-chrome] › e2e\smoke.spec.ts:37:1 › 生产预览：MSW可写、站内导航保留数据、刷新恢复种子
+[12/17] [installed-chrome] › e2e\smoke.spec.ts:72:1 › 公共组合接缝：A详情挂载B申请、C详情挂载B响应
+[13/17] [installed-chrome] › e2e\smoke.spec.ts:131:3 › 业务流程 A：发布 → 申请 → 接受 → 确认完成 → 评价与历史
+[14/17] [installed-chrome] › e2e\smoke.spec.ts:131:3 › 业务流程 B：发布 → 申请 → 接受 → 确认完成 → 评价与历史
+[15/17] [installed-chrome] › e2e\smoke.spec.ts:184:1 › 业务冲突：提供者已有重叠预约时保持待处理并显示反馈
+[16/17] [installed-chrome] › e2e\smoke.spec.ts:201:3 › 预约接缝：拒绝预约后详情更新为已拒绝
+[17/17] [installed-chrome] › e2e\smoke.spec.ts:201:3 › 预约接缝：取消预约后详情更新为已取消
+  17 passed (12.8s)

@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "production_url": "https://skillswap-campus-d8x.pages.dev",
+  "deployed_commit": "45ca9813bfd68da22434be03ceb4d391091e5578",
+  "main_at_final_verification": "45ca9813bfd68da22434be03ceb4d391091e5578",
+  "overall": "PASS",
+  "blocking_findings": 0,
+  "automation": {
+    "deployment": {
+      "stats": {
+        "startTime": "2026-12-07T05:42:27.166Z",
+        "duration": 7547.468,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0, 0]
+    },
+    "desktop_journeys": {
+      "stats": {
+        "startTime": "2026-12-07T05:43:45.641Z",
+        "duration": 43255.604,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0, 0]
+    },
+    "production_full": {
+      "stats": {
+        "startTime": "2026-12-07T05:45:14.440Z",
+        "duration": 101466.481,
+        "expected": 97,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0]
+    },
+    "mobile_journeys": {
+      "stats": {
+        "startTime": "2026-12-07T05:47:09.595Z",
+        "duration": 41876.975999999995,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0, 0]
+    },
+    "local_fix_regression": {
+      "stats": {
+        "startTime": "2026-12-07T05:53:27.248Z",
+        "duration": 12768.077000000001,
+        "expected": 17,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0]
+    }
+  },
+  "main_check_unit_tests_passed": 89,
+  "candidate_check_unit_tests_passed": 89,
+  "screenshot_count": 48,
+  "normal_page_checks": 35,
+  "scenario_count": 42,
+  "widths": [1440, 1280, 768, 375, 320],
+  "browser": "158.0.8127.108",
+  "physical_mobile_tested": false,
+  "api_responses_observed": 133,
+  "api_responses_from_service_worker": 133,
+  "api_requests_attempting_real_network": 0,
+  "page_errors": [],
+  "console_errors": [],
+  "captured_request_failures": [
+    {
+      "width": 320,
+      "url": "https://skillswap-campus-d8x.pages.dev/creative/round-2/paper-texture.png",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "network_recheck": {
+    "pages": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/explore",
+        "status": 200
+      },
+      {
+        "path": "/listings/listing-photo",
+        "status": 200
+      },
+      {
+        "path": "/bookings/accepted-offer",
+        "status": 200
+      },
+      {
+        "path": "/profile",
+        "status": 200
+      },
+      {
+        "path": "/bookings/completed-need",
+        "status": 200
+      }
+    ],
+    "textureStatus": 200,
+    "textureBytes": 2199228,
+    "failures": []
+  },
+  "python_403_diagnostic": {
+    "status": 403,
+    "headers": {
+      "Date": "Mon, 07 Dec 2026 05:49:00 GMT",
+      "Content-Type": "text/plain; charset=UTF-8",
+      "Content-Length": "17",
+      "Connection": "close",
+      "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+      "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+      "Referrer-Policy": "same-origin",
+      "X-Frame-Options": "SAMEORIGIN",
+      "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=8ZsYR%2FYo4MACPExU5uHbytiY0Pz2GuGmlQByEtVTBAWMerc1vM3F6oqeSAnrKiUSc7GT8TRgRNSaQnAzf%2FQHU%2BXQOCLx8IMvHW7JGa%2BRhZcB6LiNCdCHYP86NMqRLxr3oZVp8ySUC0ijd6i0PsP1pgQ%3D\"}]}",
+      "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+      "Server": "cloudflare",
+      "CF-RAY": "a6613e9bea071fb0-HKG",
+      "alt-svc": "h3=\":443\"; ma=86400"
+    },
+    "body": "error code: 1010\n"
+  },
+  "descriptive_ua_check": {
+    "status": 200,
+    "mime": "text/html; charset=utf-8",
+    "bytes": 562,
+    "user_agent": "SkillSwap-Acceptance/1.0"
+  },
+  "candidate_branch": "codex/production-acceptance-2026-12-07",
+  "candidate_deployed": false,
+  "protected_diff_exit_code": 0,
+  "protected_paths": [
+    "e2e",
+    "src/features/booking",
+    "src/features/fulfillment",
+    "src/shared",
+    "src/app/creative/creative.css",
+    "public",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    "vite.config.ts",
+    ".github"
+  ],
+  "temporary_preview_closed": true,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "status": "FAIL",
+      "blocking": false,
+      "description": "Homepage incorrectly says booking and fulfillment are still in development",
+      "candidate_fix": true,
+      "deployed_fix": false
+    },
+    {
+      "id": "F2",
+      "severity": "P2",
+      "status": "FAIL",
+      "blocking": false,
+      "description": "Booking controls remain blue and 41px high; repeated booking facts remain",
+      "candidate_fix": false,
+      "owner": "B/C; existing PR #10 for facts deduplication"
+    },
+    {
+      "id": "F3",
+      "severity": "P3",
+      "status": "FAIL",
+      "blocking": false,
+      "description": "Deployment guide covers Vercel while the actual production host is Cloudflare",
+      "candidate_fix": true,
+      "deployed_fix": false
+    }
+  ]
+}

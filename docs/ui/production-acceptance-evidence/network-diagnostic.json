@@ -1,0 +1,31 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/explore",
+      "status": 200
+    },
+    {
+      "path": "/listings/listing-photo",
+      "status": 200
+    },
+    {
+      "path": "/bookings/accepted-offer",
+      "status": 200
+    },
+    {
+      "path": "/profile",
+      "status": 200
+    },
+    {
+      "path": "/bookings/completed-need",
+      "status": 200
+    }
+  ],
+  "textureStatus": 200,
+  "textureBytes": 2199228,
+  "failures": []
+}
