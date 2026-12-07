@@ -2,9 +2,11 @@
 
 校园技能互助与预约履约平台 · Web 编程课程期末大作业 · 题目Ⅰ · 三人小组。
 
-当前处于**交付收尾阶段**。截至 2026-12-07，A 的技能供需与 Creative 公共视觉、B 的预约、C 的履约评价与历史均已合入 develop（`3b5ef6c`）。[发布 PR #11](https://github.com/DakerDack/skillswap-campus/pull/11) 已将该版本保留历史合入 main（`271cb0c`），两分支代码内容一致；[main CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47747931437) 的类型、Lint、格式、构建、89 项单元测试和 97 项浏览器测试通过。
+**在线演示：[SkillSwap Campus · Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。** 用户已确认该站点为正式部署，后续部署由用户本人负责。
 
-公开部署与线上验收仍待提供可核验 URL；[PR #10](https://github.com/DakerDack/skillswap-campus/pull/10) 的预约详情事实去重仍为独立草稿。当前任务见 [交付准备](docs/INTEGRATION_READINESS.md)，A 的贡献与协作证据见 [证据索引](docs/development/A-contribution-evidence.md)；[公共基线验证](docs/VALIDATION.md) 保留为早期历史记录。
+当前处于**有限修复审查与课程交付阶段**。截至 2026-12-07，A 的技能供需与 Creative 公共视觉、B 的预约、C 的履约评价与历史均已集成。生产版本对应 main `45ca9813bfd68da22434be03ceb4d391091e5578`；[main CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423) 的类型、Lint、格式、构建、89 项单元和 97 项浏览器测试通过。[真实生产验收](docs/PRODUCTION_ACCEPTANCE.md)结论 PASS，包含桌面与 375px 两条完整流程、五宽度页面检查及部署产物哈希比对。
+
+PR #10 的预约详情去重、#16 的摘要网络重试和 #15 的 C 验收记录仍待审查集成；当前任务见 [交付准备](docs/INTEGRATION_READINESS.md)。本 PR 的首页文案修正与文档同步尚未部署，不能将候选修复视为生产已更新。A 的贡献与协作证据见 [索引](docs/development/A-contribution-evidence.md)；[公共基线验证](docs/VALIDATION.md)保留为早期历史记录。
 
 ## 产品范围
 
@@ -37,14 +39,14 @@ npm run build
 npm run preview -- --host 127.0.0.1
 ```
 
-开发和生产预览**均默认启用 MSW**。数据只存在当前标签页内存，同页切换身份共享，刷新恢复种子，不同标签页/设备不共享。不是真实登录或数据库。静态部署需要 HTTPS，并为 BrowserRouter 设置非静态页面回退 index.html；实际注册的 `/skillswapMockServiceWorker.js` 必须直接返回仓库中的 JavaScript 文件，不能被回退为 HTML。原始 `/mockServiceWorker.js` 保留作上游对照，更新 MSW 时按 CONTRACT 维护稳定副本并运行 Worker 回归。最终在线部署与真实 UI 流程验收由业务集成后完成，不能用本地 preview 代替。
+开发、生产预览及当前线上站点**均启用 MSW**。数据只存在当前标签页内存，同页切换身份共享，刷新恢复种子，不同标签页/设备不共享。不是真实登录或数据库。静态部署需要 HTTPS，并为 BrowserRouter 设置非静态页面回退 index.html；实际注册的 `/skillswapMockServiceWorker.js` 必须直接返回仓库中的 JavaScript 文件，不能被回退为 HTML。原始 `/mockServiceWorker.js` 保留作上游对照，更新 MSW 时按 CONTRACT 维护稳定副本并运行 Worker 回归。当前 Cloudflare 版本已实际验收，后续发布仍须对新的部署 SHA 复验，不能用旧结果或本地 preview 代替。
 
 ### 上线验收
 
-检出用于部署的提交，将站点根地址写入 `SKILLSWAP_RELEASE_URL`。以下以 PowerShell 为例。
+检出待验收部署对应的提交，将站点根地址写入 `SKILLSWAP_RELEASE_URL`。现有站点的命令如下；部署说明与发布边界见 [DEPLOY.md](docs/DEPLOY.md)。
 
 ```powershell
-$env:SKILLSWAP_RELEASE_URL = 'https://your-release.example'
+$env:SKILLSWAP_RELEASE_URL = 'https://skillswap-campus-d8x.pages.dev'
 npm run test:e2e -- --config playwright.online.config.ts --project deployment
 npm run test:e2e -- --config playwright.online.config.ts --project journeys
 ```
@@ -59,9 +61,9 @@ Creative 展示字体 Anton 随项目本地提供，正文使用系统字体；�
 | ---- | ------------------- | --------------------------- | -------------------------------------------- |
 | A    | feature/skills      | src/features/listings/**    | UI 规范、公共组件与响应式                    |
 | B    | feature/matching    | src/features/booking/**     | 共享 API/Mock 契约与错误反馈维护             |
-| C    | feature/fulfillment | src/features/fulfillment/** | 测试/CI 维护、最终部署与在线验证             |
+| C    | feature/fulfillment | src/features/fulfillment/** | 测试/CI 维护、集成与线上验证                 |
 
-main 是验证过的稳定基线，develop 用于集成。三个 feature 分支从统一 develop 基线开始。公共基础已直接完成，A/C 无需等 B 写 API，A/B 无需等 C 搭测试。不要为了登记路由修改同一个 App.tsx；公共壳已通过插槽组合各模块入口。
+main 是验证过的稳定可演示版本，develop 用于集成，继续开发前同步当前基线并保留历史。部署由用户本人负责，C 维护验收工具、测试与 CI，A/B 配合验收各自模块。不要为了登记路由修改同一个 App.tsx；公共壳已通过插槽组合各模块入口。
 
 任务、接口、固定种子 ID 与验收条件：
 
@@ -81,12 +83,13 @@ const { activeUserId } = useSession();
 // result.ok 为 false 时显示 result.error.message，禁止假装成功。
 ```
 
-正式集成版本的 [完整流程脚本](e2e/smoke.spec.ts) 已通过真实页面分别执行 offer、need 的发布、申请、接受、需求者确认完成、评价与历史回看，并验证时段冲突后保持原状态。97 项浏览器测试包含这两条流程，不再因 C 占位跳过；这仍不能代替公开站点的线上验收。
+正式集成版本的 [完整流程脚本](e2e/smoke.spec.ts) 已在公开 Cloudflare 站点通过真实页面分别执行 offer、need 的发布、申请、接受、需求者确认完成、评价与历史回看，并验证时段冲突后保持原状态。[生产验收](docs/PRODUCTION_ACCEPTANCE.md)中，原全量 97 项用例在线通过，桌面及 375px journeys 各 16 项通过，均无失败、跳过或重试；各次有重复用例，不相加宣称独立覆盖数量。
 
 ## 审查与证据
 
 - [开发前审查与执行计划](docs/PREPARATION_REVIEW.md)
 - [公共契约](CONTRACT.md)
+- [Cloudflare 生产验收、版本与真实结果](docs/PRODUCTION_ACCEPTANCE.md)
 - [实际验证记录](docs/VALIDATION.md)
 - [Skills 检查与来源](docs/SKILLS.md)
 - [后续执行顺序](docs/CODEX_START.md)
@@ -94,4 +97,4 @@ const { activeUserId } = useSession();
 - [A 的实际贡献、协作案例与本轮验证](docs/development/A-contribution-evidence.md)
 - [GitHub 仓库与协作](docs/REMOTE_REPO.md)
 
-课程最终还需在线 URL、八章小组文档、个人报告、真实 ACU/关键 ADR 与答辩；这些不能由公共基线测试通过替代，也不虚构成员贡献。
+在线 URL 与当前版本的生产验收已具备。课程最终仍需八章小组文档、个人报告、真实 ACU/关键 ADR 与答辩；部署可用和测试通过不能代替这些材料，也不虚构成员贡献。

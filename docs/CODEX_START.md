@@ -1,6 +1,6 @@
 # Codex / 从当前集成基线继续
 
-当前阶段是**交付收尾**。截至 2026-12-07，A 的供需与 Creative 公共视觉、B 的预约、C 的履约评价和历史均已合入 develop `3b5ef6c`；[PR #11](https://github.com/DakerDack/skillswap-campus/pull/11) 已发布到 main `271cb0c`，代码内容相同。main CI 为 89 项单元、97 项浏览器通过，两条完整流程不再因占位跳过。公开部署、最终跨页视觉与课程材料仍须分别验收。按 [当前交付准备](INTEGRATION_READINESS.md) 推进，早期准备记录保留历史适用范围。
+当前阶段是**有限修复审查与课程交付**。用户已确认 [Cloudflare Pages 生产站](https://skillswap-campus-d8x.pages.dev)；2026-12-07 的 [实际生产验收](PRODUCTION_ACCEPTANCE.md)对应 main `45ca9813bfd68da22434be03ceb4d391091e5578`，结论 PASS。A/B/C 三个模块与 offer/need 两条完整流程均已上线，原全量 97 项用例在线通过，桌面与 375px journeys 各 16 项通过。**后续部署由用户本人负责**，不再等待 Vercel 授权或由 C 重新部署。当前任务见 [交付准备](INTEGRATION_READINESS.md)，早期准备与验证记录保留历史适用范围。
 
 ## 开工入口
 
@@ -22,10 +22,12 @@
 
 运行 `npm run typecheck`、`npm run lint`、`npm run format:check`、`npm run test`、`npm run build`，并实际运行相关 Playwright 用例。浏览器首次使用前按项目说明安装 Chromium。以实际退出码和断言结果记录，不以“写了测试”代替运行。
 
-B PR #8、A PR #9 和 C PR #6 均已合入，现有 main 可直接用于部署验收。A 同步当前文档、整理 [个人贡献与协作证据](development/A-contribution-evidence.md)，并维护既有视觉规范；B 收尾预约控件、字段反馈和读取失败重试；C 负责公开部署、线上检查和 PR #10 的详情事实去重。PR #10 的 B 侧方向已确认，仍需由作者将 base 改为 develop 后重新验证并完成审查。
+B PR #8、A PR #9 和 C PR #6 均已合入。A 在现有 PR #12 同步 Cloudflare 现状、[个人贡献与协作证据](development/A-contribution-evidence.md)、首页过时进度说明和验收报告；B 收尾预约控件、字段反馈和读取失败重试；C 负责测试/CI、线上复验及现有修复的审查收尾。
 
-这些任务可以并行。后续变更在各自 feature 分支完成，通过检查和相关审阅后进入 develop；经用户授权再更新 main。正式集成、历史隔离组合、视觉截图与在线结果分别记录适用 SHA，不能相互替代；不自动合并现有草稿。
+PR #10 已改为以 develop 为目标，预约事实去重 CI 为 89 项单元、98 项浏览器通过；PR #16 已实现帖子摘要网络重试，CI 为 89/99；PR #15 已补 C 公开验收记录，CI 为 89/97。三者仍为草稿，不能写成正式分支或生产已包含，也不再将其内容从头分配为未开发任务。相关证据与最新任务以 [交付准备](INTEGRATION_READINESS.md)为准。
+
+这些任务可以并行。后续变更在各自分支完成，通过检查和相关审阅后进入 develop；经用户授权再更新 main。用户决定部署，A/B/C 按新的构建 SHA 配合验收。正式集成、历史隔离组合、视觉截图与在线结果分别记录适用 SHA，不能相互替代；不自动合并或发布。
 
 ## 后续课程交付
 
-本地/CI 的两条真实业务流程与关键异常已具备验证记录；公开 URL 及线上重复验证、八章小组文档、每人报告、3–5 条真实 ACU、关键 ADR 与答辩仍需完成。个人贡献、判断和协作案例必须由实际工作留痕，不预填本人尚未核实的理解或反思。不要修改此前 Todo/W13 或其他无关项目。
+公开 URL、两条真实线上流程与关键异常已经有验证记录。接下来完成八章小组文档、每人报告、3–5 条真实 ACU、关键 ADR 和答辩演练；首页列出仓库与已确认的 Cloudflare 地址。个人贡献、判断和协作案例必须由实际工作留痕，不预填本人尚未核实的理解或反思。不要修改此前 Todo/W13 或其他无关项目。
