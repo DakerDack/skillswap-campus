@@ -1,6 +1,6 @@
 # 成员 C 履约评价交付证据
 
-记录截至 2026 年 12 月 6 日。成员 C 的分支已完成预约列表、详情、确认完成、评价和历史回看，并补充部署验收工具。PR #6 已转为待审查。以下记录供小组文档、个人报告和答辩引用，代码实现、测试与证据整理包含 Codex 协助。本人判断和反思由成员 C 核实后单独撰写。[成员分工](../tasks/C-fulfillment.md) · [PR #6](https://github.com/DakerDack/skillswap-campus/pull/6)
+更新于 2026 年 12 月 7 日。成员 C 已完成预约列表、详情、确认完成、评价、历史回看和部署验收工具。PR #6 已合入 `develop`，随后随 PR #11 进入 `main`。以下记录供小组文档、个人报告和答辩引用，代码实现、测试与证据整理包含 Codex 协助。本人判断和反思由成员 C 核实后单独撰写。[成员分工](../tasks/C-fulfillment.md) · [PR #6](https://github.com/DakerDack/skillswap-campus/pull/6) · [PR #11](https://github.com/DakerDack/skillswap-campus/pull/11)
 
 ## 实现与协作
 
@@ -18,6 +18,15 @@
 - 提交 `46c9914` 的 GitHub CI 通过 89 项单元测试和 97 项浏览器测试。数量包含三个模块及共享基础，来源是该次完整检查。[CI 日志](https://github.com/DakerDack/skillswap-campus/actions/runs/47627093237/job/146010909523)
 - 部署验收配置在本机生产预览通过 16 项。故障对照分别让稳定 Worker 路径返回 HTML，并让 Worker 尝试把 Mock API 请求发往真实网络。前者阻止后续流程运行，后者被拦截并令验收失败。[部署用例](../../e2e/deployment.online.ts) · [网络检查](../../e2e/online-fixtures.ts)
 - 演示流程从发布 offer 开始，切换账号申请，切回发布者接受，再用实际需求者完成、评价并从个人中心回看。用 need 重复执行，展示角色随供需方向变化。可补演时段冲突后保持待处理，或评价网络失败后保留输入再重试。[两条流程与冲突](../../e2e/smoke.spec.ts) · [C 的边界用例](../../e2e/fulfillment.spec.ts)
+
+## 正式集成与公开部署验收
+
+- `develop` 的集成提交为 `3b5ef6c`，C 的 B/C 接缝已进入正式分支。`main` 的 `45ca981` 通过 89 项单元测试和 97 项浏览器测试。[develop CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47747594221) · [main CI 日志](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423/job/146410246395)
+- Cloudflare Pages 的部署检查将固定地址关联到 `main` 的 `45ca9813bfd68da22434be03ceb4d391091e5578`。项目域和固定地址都可通过 HTTPS 直接访问。两处公开地址返回的 15 项构建产物逐字节一致，覆盖首页、入口 JS/CSS、Worker、字体与图片。[项目域](https://skillswap-campus-d8x.pages.dev/) · [固定部署](https://44929f30.skillswap-campus-d8x.pages.dev/) · [部署检查](https://github.com/DakerDack/skillswap-campus/runs/146423645591)
+- 2026 年 12 月 7 日，使用 Playwright 和 Edge 158 在项目域完成 `journeys` 及依赖的 `deployment` 检查，16 项通过（50.7 秒）。覆盖帖子和预约深链刷新、同源稳定 Worker、Mock API 无真实网络请求、身份切换、刷新恢复种子、两条从发布到评价及历史的流程，以及时段冲突、拒绝和取消。[验收命令](../../README.md#上线验收) · [部署检查用例](../../e2e/deployment.online.ts) · [完整流程](../../e2e/smoke.spec.ts)
+- 使用本机代理访问固定地址的一轮通过 14 项，帖子详情和 Mock 重置用例在刷新时因等待页面资源超时。通过的 16 项使用独立 Edge 测试进程直连项目域，保留原配置的验收断言。
+
+演示身份的数据在当前标签页内存中共享，整页刷新恢复种子。课程文档首页的正式入口待小组确认，Vercel 仍待仓库所有者授权。[部署 Issue #14](https://github.com/DakerDack/skillswap-campus/issues/14)
 
 ## AI 协作案例候选
 
@@ -42,6 +51,5 @@
 
 ## 待交付证据
 
-- [PR #6](https://github.com/DakerDack/skillswap-campus/pull/6) 合入后，记录正式 `develop` 的提交和全量测试结果。预约事实去重的 `93023eb` 当前是本地联调候选，待 B 确认后再纳入团队分支。
-- 发布后记录公开 URL、托管平台的实际构建 SHA、线上深链与两条流程的检查结果。演示需说明数据存于同一标签页内存，整页刷新恢复种子。
+- B 已确认预约详情由 C 展示预约信息、B 保留响应操作。去重草稿 PR #10 已改为以 `develop` 为目标，集成 CI 通过 89 项单元测试与 98 项浏览器测试。B 完成本地复验和正式评审后再决定是否纳入团队分支。[PR #10](https://github.com/DakerDack/skillswap-campus/pull/10) · [B 的反馈](https://github.com/DakerDack/skillswap-campus/pull/10#issuecomment-7471462448) · [集成 CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47757578045)
 - 课程第 3 至 6 部分可引用上述实现、协作、测试和决策记录。团队确定课程文档首页的公开地址，个人贡献与反思由各成员独立撰写。[课程说明第 11–18 页](../reference/Web编程期末大作业说明.pptx)
