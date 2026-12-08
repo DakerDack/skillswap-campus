@@ -1,0 +1,111 @@
+{
+  "commit": "45ca9813bfd68da22434be03ceb4d391091e5578",
+  "providerEvidence": "https://github.com/DakerDack/skillswap-campus/runs/146423645591",
+  "deploymentUrl": "https://44929f30.skillswap-campus-d8x.pages.dev",
+  "productionUrl": "https://skillswap-campus-d8x.pages.dev",
+  "resources": [
+    {
+      "resource": "/assets/index-C8w12O1G.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "localSha256": "dfcf3dfad1eee15f583867e5f1cca9ba360ec2d645278e76fb0eff1867ae5ad3",
+      "productionSha256": "dfcf3dfad1eee15f583867e5f1cca9ba360ec2d645278e76fb0eff1867ae5ad3",
+      "bytes": 554581,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/assets/index-CZl7Wsjz.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "localSha256": "cd0a7ccc45b02d074203a9e82fb36902c8f75dcad94746588b9afd8cf9170fd6",
+      "productionSha256": "cd0a7ccc45b02d074203a9e82fb36902c8f75dcad94746588b9afd8cf9170fd6",
+      "bytes": 79702,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/anton.ttf",
+      "status": 200,
+      "mime": "font/ttf",
+      "localSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "productionSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "bytes": 170812,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/campus-camera.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6",
+      "productionSha256": "c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6",
+      "bytes": 2447425,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/camera-cutout.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+      "productionSha256": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+      "bytes": 2572100,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/campus-student-cutout.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+      "productionSha256": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+      "bytes": 1704236,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/coding-desk.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+      "productionSha256": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+      "bytes": 1966546,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/paper-texture.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+      "productionSha256": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+      "bytes": 2199228,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/index.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "localSha256": "5817f23b360bf637e3c8cdd953592fdc0b0ceddd69ef272bcebcfaec7f6bd967",
+      "productionSha256": "5817f23b360bf637e3c8cdd953592fdc0b0ceddd69ef272bcebcfaec7f6bd967",
+      "bytes": 562,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/mockServiceWorker.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "localSha256": "26171599d94d5445297303f3a1f1cedec26835ea3d0057dcfa92ec520cb35cca",
+      "productionSha256": "26171599d94d5445297303f3a1f1cedec26835ea3d0057dcfa92ec520cb35cca",
+      "bytes": 9666,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/skillswapMockServiceWorker.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "localSha256": "33fb5595053e1f7f6c773feed1b4bafbd26d930c8c3fe50703f820049363053d",
+      "productionSha256": "33fb5595053e1f7f6c773feed1b4bafbd26d930c8c3fe50703f820049363053d",
+      "bytes": 11098,
+      "matchesLocal": true
+    }
+  ],
+  "deploymentIndexStatus": 200,
+  "deploymentIndexSha256": "5817f23b360bf637e3c8cdd953592fdc0b0ceddd69ef272bcebcfaec7f6bd967",
+  "productionMatchesIdentifiedDeployment": true,
+  "allProductionResourcesMatchMainBuild": true
+}

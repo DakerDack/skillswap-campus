@@ -12,7 +12,7 @@
 | `feature/matching`    | B：`src/features/booking/**`         |
 | `feature/fulfillment` | C：`src/features/fulfillment/**`     |
 
-首次准备时五个分支基于同一初始化提交 `867af7de11a591ea12d3062a1065cbd3d9d2b6d6`。本次公共基线提交、推送和远程核验以 [VALIDATION.md](VALIDATION.md) 为准；三人开工前应取得同一 develop 基线。V1.1 附件中的旧名 feature/listings、feature/booking 已由本次明确要求替换，业务目录保持不变。
+首次准备时五个分支基于同一初始化提交 `867af7de11a591ea12d3062a1065cbd3d9d2b6d6`，该阶段提交与验证见历史 [VALIDATION.md](VALIDATION.md)。当前三模块已进入 main，正式站点为 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)，版本和结果见 [生产验收](PRODUCTION_ACCEPTANCE.md)。继续工作先取得最新 develop 并保留成员已有提交，不再回到初始化基线。V1.1 附件中的旧名 feature/listings、feature/booking 已由明确要求替换，业务目录保持不变。
 
 ## 首次取用公共基线
 
@@ -34,6 +34,7 @@ git merge --ff-only develop
 - 各人运行公共检查和本模块测试后，正常推送自己的 feature 分支；每完成一个可运行小功能就集成 develop。
 - 共享类型、API、状态与路由变更先说明受影响模块并同步契约；无需复杂审批表。不要将他人的模块重写为自己的实现。
 - 集成时检查两条主流程和异常路径；通过后再更新 main。测试输出、提交和本人判断保留为课程证据，不能代写个人贡献。
+- 部署由用户本人负责。Cloudflare 是已确认的生产平台，Vercel App 授权不是本项目当前前置；后续 main 发布、部署及新版本线上验收分别记录，不自动合并或重新部署。
 
 ## 认证与网络排查
 

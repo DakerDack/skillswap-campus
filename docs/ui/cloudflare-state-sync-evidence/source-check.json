@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "branch": "feature/skills",
+  "base_main": "45ca9813bfd68da22434be03ceb4d391091e5578",
+  "base_develop": "3b5ef6c99ee2756fe517e8019048e737b742b308",
+  "prior_a_head": "09e40e77d9b0bc99c7f3b9a56290815b24179b5e",
+  "preserved_production_fix": "cbdc7a61f9fa3f04895ad36728e67be8db20493b",
+  "integration_merge": "fc715ca",
+  "deployment_owner": "user",
+  "production_url": "https://skillswap-campus-d8x.pages.dev",
+  "shared_business_contract_change": false,
+  "runtime_change": "existing CreativeHome progress notice only; runtime identical to cbdc7a6",
+  "protected_paths": [
+    "src/features",
+    "src/shared",
+    "e2e",
+    "public",
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    "vite.config.ts",
+    "src/app/App.tsx",
+    "src/app/styles.css",
+    "src/app/creative/creative.css",
+    "vercel.json"
+  ],
+  "protected_diff_exit_code": 0,
+  "runtime_matches_preserved_fix_exit_code": 0,
+  "prior_B_review_history_preserved": true,
+  "current_documents": [
+    "README.md",
+    "CONTRACT.md",
+    "docs/CODEX_START.md",
+    "docs/DEPLOY.md",
+    "docs/INTEGRATION_READINESS.md",
+    "docs/REMOTE_REPO.md",
+    "docs/tasks/A-listings.md",
+    "docs/tasks/C-fulfillment.md",
+    "docs/development/A-contribution-evidence.md",
+    "docs/development/A-cloudflare-state-sync-2026-12-07.md",
+    "docs/PRODUCTION_ACCEPTANCE.md"
+  ],
+  "document_sha256": {
+    "README.md": "a0330d6e61219ca889d41505510c168e344fe07bc67a08d091eda73188c12075",
+    "CONTRACT.md": "34439653cd8d5e8d736da6f6c23e77e1cae93b859fb43295e9862519488b8a83",
+    "docs/CODEX_START.md": "161d56d1c11a017f4bec98220c72086bcc42c9e6f7bf23f3042c9b154f3a0c11",
+    "docs/DEPLOY.md": "f8b300f8f93260a600114d7e5ca4b1e50f6db3d580254f2f8e5aa19255e06118",
+    "docs/INTEGRATION_READINESS.md": "cd94672fdcc5e704ab988a0c5b405e101735dd06d977762cd8923b1ad41c93db",
+    "docs/REMOTE_REPO.md": "ca7db6ea6344c18f6b66f30c53766c9ec63e439b6e3b448c298bf9fbfb737062",
+    "docs/tasks/A-listings.md": "bdfa218580f3eccb6be92c52a47447b9d7087ff8014bafff6c9e833aaac92f65",
+    "docs/tasks/C-fulfillment.md": "4459909d752de3271a2da2abda4095210e256d8d3e4bb9dd38cef95bae0b0bee",
+    "docs/development/A-contribution-evidence.md": "0067aa8f43f9906af9d5d936dcb3c0d08c1a23404119df2559848baa462f955f",
+    "docs/development/A-cloudflare-state-sync-2026-12-07.md": "611237dabfa1dd7e3e573d8271fd154a5a0a6bde75a28f74707ba4969b563e0c",
+    "docs/PRODUCTION_ACCEPTANCE.md": "6da950d6d5b7a99e5612443051e28b2a0ca592f9703ee1721b2343ef43e9889f"
+  },
+  "relative_links_checked": 103,
+  "missing_relative_links": [],
+  "commands": {
+    "check": {
+      "command": "npm run check",
+      "exit_code": 0,
+      "unit_passed": 89,
+      "log": "check.txt"
+    },
+    "playwright": {
+      "command": "npm run test:e2e -- --config node_modules/.cache/skillswap-playwright.config.mjs --retries=0 --reporter=line,json",
+      "exit_code": 0,
+      "stats": {
+        "startTime": "2026-12-07T11:59:10.215Z",
+        "duration": 40013.74,
+        "expected": 97,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0],
+      "log": "e2e.txt"
+    }
+  },
+  "production_spot_check": "production-spot-check.json",
+  "full_online_suite_rerun_this_turn": false,
+  "preview_port_4187_closed": true,
+  "deployed": false
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "resource": "/index.html",
+    "status": 200,
+    "mime": "text/html; charset=utf-8",
+    "sha256": "5817f23b360bf637e3c8cdd953592fdc0b0ceddd69ef272bcebcfaec7f6bd967",
+    "matches_verified_main_45ca981": true
+  },
+  {
+    "resource": "/assets/index-C8w12O1G.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "sha256": "dfcf3dfad1eee15f583867e5f1cca9ba360ec2d645278e76fb0eff1867ae5ad3",
+    "matches_verified_main_45ca981": true
+  },
+  {
+    "resource": "/skillswapMockServiceWorker.js",
+    "status": 200,
+    "mime": "application/javascript",
+    "sha256": "33fb5595053e1f7f6c773feed1b4bafbd26d930c8c3fe50703f820049363053d",
+    "matches_verified_main_45ca981": true
+  }
+]

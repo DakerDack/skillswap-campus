@@ -1,0 +1,8 @@
+{
+  "captured": 43,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "failures": [],
+  "outgoing": [],
+  "images": 50
+}

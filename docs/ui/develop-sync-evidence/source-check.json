@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "scope": "A integration sync; no merge into develop/main and no deployment",
+  "heads": {
+    "main": "45ca9813bfd68da22434be03ceb4d391091e5578",
+    "develop": "3e4a7230842f14467f0c17906637ccd7c097c933",
+    "A_before_sync": "f2f35d600ffab2acb5cc967282b6b0fdba5d718f",
+    "A_source_merge": "5e029b4587cb25d2d08c24e90060be1d4c2df3e9"
+  },
+  "node": "24.13.0",
+  "npm": "11.6.2",
+  "protected_paths": [
+    "src/features/booking",
+    "src/features/fulfillment",
+    "src/shared",
+    "e2e",
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts"
+  ],
+  "protected_diff_exit_code": 0,
+  "deferred_materials_and_historical_review_unchanged": true,
+  "runtime_difference_from_develop": [
+    "index.html",
+    "public/favicon.svg",
+    "src/app/creative/CreativeHome.tsx"
+  ],
+  "check_exit_code": 0,
+  "unit_tests": 89,
+  "initial_restricted_check": "FAIL: esbuild spawn EPERM, retained check-sandbox.txt",
+  "full_playwright": {
+    "startTime": "2026-12-08T11:10:59.340Z",
+    "duration": 39028.801,
+    "expected": 102,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "preview_journeys_and_deployment": {
+    "startTime": "2026-12-08T11:13:14.041Z",
+    "duration": 11504.359,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "preview_origin": "http://127.0.0.1:4193",
+  "browser": "158.0.8127.108",
+  "widths": [1440, 1280, 768, 375, 320],
+  "page_checks": 35,
+  "all_scenarios": 43,
+  "screenshots": 50,
+  "api_responses": 138,
+  "all_observed_api_from_worker": true,
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failures": [],
+    "outgoing": [],
+    "httpErrors": []
+  },
+  "closed_preview_ports": [4187, 4193],
+  "new_full_production_tests": false,
+  "remaining": [
+    "B brand styling and BookingActions read recovery",
+    "related member re-review of A PR12",
+    "authorized integration and user-owned deployment"
+  ],
+  "deferred": ["report finalization", "personal reflection", "rehearsal"],
+  "relative_links_checked": 51,
+  "historical_review_blocks_unchanged": true
+}
