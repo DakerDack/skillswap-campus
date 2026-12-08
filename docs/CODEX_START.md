@@ -1,6 +1,6 @@
 # Codex / 从当前集成基线继续
 
-当前阶段是**有限修复审查与课程交付**。用户已确认 [Cloudflare Pages 生产站](https://skillswap-campus-d8x.pages.dev)；2026-12-07 的 [实际生产验收](PRODUCTION_ACCEPTANCE.md)对应 main `45ca9813bfd68da22434be03ceb4d391091e5578`，结论 PASS。A/B/C 三个模块与 offer/need 两条完整流程均已上线，原全量 97 项用例在线通过，桌面与 375px journeys 各 16 项通过。**后续部署由用户本人负责**，不再等待 Vercel 授权或由 C 重新部署。当前任务见 [交付准备](INTEGRATION_READINESS.md)，早期准备与验证记录保留历史适用范围。
+当前阶段是**工程收尾与集成审查**。用户已确认 [Cloudflare Pages 生产站](https://skillswap-campus-d8x.pages.dev)；2026-12-07 的 [实际生产验收](PRODUCTION_ACCEPTANCE.md)对应 main `45ca9813bfd68da22434be03ceb4d391091e5578`，结论 PASS。A/B/C 三个模块与 offer/need 两条完整流程均已上线，原全量 97 项用例在线通过，桌面与 375px journeys 各 16 项通过。2026-12-08 的最新 develop 为 `3e4a723`，包含后续修复，尚不等于 main 或生产。**后续部署由用户本人负责**。先完成工程收尾与回归，材料定稿、个人反思和答辩演练后置；当前任务见 [交付准备](INTEGRATION_READINESS.md)，历史验证保持原适用范围。
 
 ## 开工入口
 
@@ -22,12 +22,12 @@
 
 运行 `npm run typecheck`、`npm run lint`、`npm run format:check`、`npm run test`、`npm run build`，并实际运行相关 Playwright 用例。浏览器首次使用前按项目说明安装 Chromium。以实际退出码和断言结果记录，不以“写了测试”代替运行。
 
-B PR #8、A PR #9 和 C PR #6 均已合入。A 在现有 PR #12 同步 Cloudflare 现状、[个人贡献与协作证据](development/A-contribution-evidence.md)、首页过时进度说明和验收报告；B 收尾预约控件、字段反馈和读取失败重试；C 负责测试/CI、线上复验及现有修复的审查收尾。
+B PR #8、A PR #9 和 C PR #6 均已合入。A 在现有 PR #12 同步最新 develop、更新工程状态与原评审项；B 的 #17 已补申请区网络读取重试、时间字段错误关联及 44px 触控尺寸，剩余为品牌视觉和响应区读取恢复；C 维护测试/CI 和最终工程回归，不再重复分配已完成的摘要重试或部署文字修正。
 
-PR #10 已改为以 develop 为目标，预约事实去重 CI 为 89 项单元、98 项浏览器通过；PR #16 已实现帖子摘要网络重试，CI 为 89/99；PR #15 已补 C 公开验收记录，CI 为 89/97。三者仍为草稿，不能写成正式分支或生产已包含，也不再将其内容从头分配为未开发任务。相关证据与最新任务以 [交付准备](INTEGRATION_READINESS.md)为准。
+PR #10、#16、#15、#17 已分别合入 develop `94876dc`、`ccba30b`、`97120e6`、`3e4a723`。#15 已按 Cloudflare/用户部署更新当前分工；#16 是 C 的帖子摘要重试，#17 是 B 申请区自己的帖子读取重试，二者读取位置不同。A #12 仍待最新提交复审，不能将其原提交上的“请求修改”视为已撤销。相关证据与最新任务以 [交付准备](INTEGRATION_READINESS.md)为准。
 
 这些任务可以并行。后续变更在各自分支完成，通过检查和相关审阅后进入 develop；经用户授权再更新 main。用户决定部署，A/B/C 按新的构建 SHA 配合验收。正式集成、历史隔离组合、视觉截图与在线结果分别记录适用 SHA，不能相互替代；不自动合并或发布。
 
 ## 后续课程交付
 
-公开 URL、两条真实线上流程与关键异常已经有验证记录。[课程材料包](delivery/README.md)已提供八章正文、A/B/C 个人事实稿、3–5 条真实 ACU 依据、四项 ADR 与答辩脚本，首页列出仓库与 Cloudflare 地址。各成员核实后定稿并亲自演练，不预填本人尚未核实的理解或反思。[最新本地组合审查](reviews/RELEASE_REVIEW_2026-12-07.md)已记录 #10/#16/#15、A 图标修复的精确 head、89 单元/100 浏览器/16 预览及五宽度证据；不是正式合并或新生产结果。不要修改此前 Todo/W13 或其他无关项目。
+公开 URL、两条真实线上流程与关键异常已有验证记录。[课程材料包](delivery/README.md)保留为 12 月 7 日的事实稿；按用户最新安排，定稿、本人反思与答辩演练等工程完成后再做，本轮不更新材料正文或声称演练通过。[12 月 7 日隔离审查](reviews/RELEASE_REVIEW_2026-12-07.md)保留当时 head 与结果；[本轮同步与评审核对](development/A-develop-sync-2026-12-08.md)记录最新工程基线及实际回归，不用历史截图或线上 PASS 替代新提交验证。不要修改此前 Todo/W13 或其他无关项目。

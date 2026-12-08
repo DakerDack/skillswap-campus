@@ -4,9 +4,9 @@
 
 **在线演示：[SkillSwap Campus · Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。** 用户已确认该站点为正式部署，后续部署由用户本人负责。
 
-当前处于**有限修复审查与课程交付阶段**。截至 2026-12-07，A 的技能供需与 Creative 公共视觉、B 的预约、C 的履约评价与历史均已集成。生产版本对应 main `45ca9813bfd68da22434be03ceb4d391091e5578`；[main CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423) 的类型、Lint、格式、构建、89 项单元和 97 项浏览器测试通过。[真实生产验收](docs/PRODUCTION_ACCEPTANCE.md)结论 PASS，包含桌面与 375px 两条完整流程、五宽度页面检查及部署产物哈希比对。
+当前优先完成**工程收尾与集成审查**。截至 2026-12-08，A 的技能供需与 Creative 公共视觉、B 的预约、C 的履约评价与历史均已集成。生产 main 仍为 `45ca9813bfd68da22434be03ceb4d391091e5578`；该版本的 [main CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423) 通过 89 项单元和 97 项浏览器测试，2026-12-07 的 [真实生产验收](docs/PRODUCTION_ACCEPTANCE.md)包含桌面/375px 两条流程、五宽度检查和产物哈希比对。后续工程提交不因此视为已上线。
 
-PR #10 的预约详情去重、#16 的摘要网络重试和 #15 的 C 验收记录仍待审查集成；当前任务见 [交付准备](docs/INTEGRATION_READINESS.md)。本 PR 的首页文案修正与文档同步尚未部署，不能将候选修复视为生产已更新。A 的贡献与协作证据见 [索引](docs/development/A-contribution-evidence.md)；[公共基线验证](docs/VALIDATION.md)保留为早期历史记录。
+PR #10 的预约详情去重、#16 的摘要网络重试、#15 的 C 验收记录和 #17 的 B 申请重试/字段关联/触控尺寸均已进入 develop `3e4a723`，其 [CI](https://github.com/DakerDack/skillswap-campus/actions/runs/48045623350)通过。A 在现有 PR #12 正常同步该基线并更新工程状态，保留首页说明与图标修复，仍待相关成员复审；当前任务见 [交付准备](docs/INTEGRATION_READINESS.md)。正式站点和分支预览分别验收，不能将预览部署或候选通过当作生产更新。A 的贡献见 [索引](docs/development/A-contribution-evidence.md)，[公共基线验证](docs/VALIDATION.md)保留为早期历史记录。
 
 ## 产品范围
 
@@ -96,7 +96,8 @@ const { activeUserId } = useSession();
 - [当前集成审查、成员收尾任务与交付条件](docs/INTEGRATION_READINESS.md)
 - [A 的实际贡献、协作案例与本轮验证](docs/development/A-contribution-evidence.md)
 - [课程交付正文、个人事实稿、技术决策与答辩脚本](docs/delivery/README.md)
-- [待审修复的代码审查与五宽度组合验证](docs/reviews/RELEASE_REVIEW_2026-12-07.md)
+- [12 月 7 日的隔离审查与五宽度组合验证（历史）](docs/reviews/RELEASE_REVIEW_2026-12-07.md)
+- [A 同步最新 develop 与评审核对](docs/development/A-develop-sync-2026-12-08.md)
 - [GitHub 仓库与协作](docs/REMOTE_REPO.md)
 
-在线 URL 与当前版本的生产验收已具备。八章小组文档正文、A/B/C 个人事实稿、真实 ACU 索引、四项 ADR 和答辩脚本已整理；小组仍需核实定稿，三位成员各自补写本人理解与反思并实际演练。部署可用和测试通过不能代替这些材料，也不虚构成员贡献。
+在线 URL 与已发布版本的生产验收已具备。按用户 2026-12-08 的安排，先完成工程收尾、评审和回归，课程材料定稿、个人反思与答辩演练后置；已有事实稿保持原日期，不虚构定稿或演练完成。
