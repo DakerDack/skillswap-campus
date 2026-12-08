@@ -1,0 +1,264 @@
+{
+  "root": "http://127.0.0.1:4193",
+  "browser": "158.0.8127.108",
+  "results": [
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "request",
+      "width": 1440,
+      "metrics": {
+        "width": 192,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "pending",
+      "width": 1440,
+      "metrics": {
+        "width": 137,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "accepted",
+      "width": 1440,
+      "metrics": {
+        "width": 98,
+        "height": 52,
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "request",
+      "width": 1280,
+      "metrics": {
+        "width": 192,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "pending",
+      "width": 1280,
+      "metrics": {
+        "width": 137,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "accepted",
+      "width": 1280,
+      "metrics": {
+        "width": 98,
+        "height": 52,
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "request",
+      "width": 768,
+      "metrics": {
+        "width": 192,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "pending",
+      "width": 768,
+      "metrics": {
+        "width": 137,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "accepted",
+      "width": 768,
+      "metrics": {
+        "width": 98,
+        "height": 52,
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "request",
+      "width": 375,
+      "metrics": {
+        "width": 192,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "pending",
+      "width": 375,
+      "metrics": {
+        "width": 137,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "accepted",
+      "width": 375,
+      "metrics": {
+        "width": 98,
+        "height": 52,
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "request",
+      "width": 320,
+      "metrics": {
+        "width": 192,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "pending",
+      "width": 320,
+      "metrics": {
+        "width": 137,
+        "height": 52,
+        "background": "rgb(245, 121, 59)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "normal-page-dimensions-and-permissions",
+      "name": "accepted",
+      "width": 320,
+      "metrics": {
+        "width": 98,
+        "height": 52,
+        "background": "rgba(0, 0, 0, 0)",
+        "borderRadius": "999px",
+        "creativeAction": true,
+        "decorativeChildren": 1
+      },
+      "pass": true
+    },
+    {
+      "scenario": "network-retry-preserves-facts-and-mutation-callback",
+      "width": 1440,
+      "activation": "keyboard Enter",
+      "pass": true
+    },
+    {
+      "scenario": "network-retry-preserves-facts-and-mutation-callback",
+      "width": 375,
+      "activation": "touch with reduced motion",
+      "pass": true
+    },
+    {
+      "scenario": "business-read-error-no-false-retry-or-action",
+      "code": "FORBIDDEN",
+      "pass": true
+    },
+    {
+      "scenario": "business-read-error-no-false-retry-or-action",
+      "code": "NOT_FOUND",
+      "pass": true
+    },
+    {
+      "scenario": "identity-switch-ignores-held-old-actor-response",
+      "pass": true
+    },
+    {
+      "scenario": "visual-adoption-comparison",
+      "actual": {
+        "color": "rgb(245, 121, 59)",
+        "creative": true,
+        "icons": 1
+      },
+      "reference": {
+        "color": "rgb(245, 121, 59)",
+        "creative": true,
+        "icons": 1
+      },
+      "focus": {
+        "outline": "rgb(21, 21, 21)",
+        "width": "2px"
+      },
+      "adoptionMatches": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "outgoing": [],
+  "failures": []
+}

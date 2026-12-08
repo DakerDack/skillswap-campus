@@ -51,3 +51,7 @@ A 已用独立浏览器脚本实际核对恢复、权限与迟到响应，但脚
 本轮还按实际 Cloudflare 固定部署 `https://0564b9f0.skillswap-campus-d8x.pages.dev` 核对新主域产物：[版本与 12 项哈希](../ui/booking-pr21-evidence/version-check.json)、[提供方记录](../ui/booking-pr21-evidence/provider-checks.json)。新版真实线上 deployment/journeys 与上一版 1529acf 全量线上结果分别见 [同日生产记录](../PRODUCTION_ACCEPTANCE_2026-12-08.md)，不相互替代。
 
 临时预览已关闭。建议保留已验证的功能修复，由 B 继续按原设计规范收尾展示和持久回归；不重做首页、增加新业务或回滚已合并成果。报告定稿、本人反思和演练仍后置。
+
+## 后续候选修正（不改变上述原版本审查结论）
+
+用户随后授权 A 直接修正，无需再转交 B。既有草稿 PR #23 增量包含预约展示层的 Creative 采用及 5 项持久回归，业务逻辑、原测试与 C 保持不变。实际本机检查、五宽度截图和故障恢复证据见 [修正记录](../development/A-booking-creative-fix-2026-12-08.md)。本段不把旧版视觉失败改写为通过，也不声称候选已合并或上线。

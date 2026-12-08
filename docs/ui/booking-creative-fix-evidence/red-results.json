@@ -1,0 +1,187 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\SkillSwap Campus\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "node_modules/.cache/skillswap-playwright.config.mjs",
+      "e2e/booking.spec.ts",
+      "--grep",
+      "预约圆环控件",
+      "--retries=0",
+      "--reporter=line,json"
+    ],
+    "configFile": "D:\\SkillSwap Campus\\node_modules\\.cache\\skillswap-playwright.config.mjs",
+    "rootDir": "D:/SkillSwap Campus/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/SkillSwap Campus/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "installed-chrome",
+        "name": "installed-chrome",
+        "testDir": "D:/SkillSwap Campus/e2e",
+        "testIgnore": [],
+        "testMatch": ["**/*.@(spec|test).?(c|m)[jt]s?(x)"],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\SkillSwap Campus\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "installed-chrome",
+        "testDir": "D:\\SkillSwap Campus\\e2e",
+        "snapshotDir": "D:\\SkillSwap Campus\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4187",
+          "trace": "on-first-retry",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "installed-chrome"
+      }
+    ],
+    "quiet": false,
+    "reporter": [["line"], ["json"]],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": {
+      "command": "npm run build && npm run preview -- --host 127.0.0.1 --port 4187 --strictPort",
+      "url": "http://127.0.0.1:4187",
+      "cwd": "D:/SkillSwap Campus",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "booking.spec.ts",
+      "file": "booking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "预约圆环控件保留窄屏键盘校验和减少动态行为",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "installed-chrome",
+              "projectName": "installed-chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 623,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m52\u001b[39m\nReceived:    \u001b[31m45\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m52\u001b[39m\nReceived:    \u001b[31m45\u001b[39m\n    at D:\\SkillSwap Campus\\e2e\\booking.spec.ts:261:31",
+                    "location": {
+                      "file": "D:\\SkillSwap Campus\\e2e\\booking.spec.ts",
+                      "column": 31,
+                      "line": 261
+                    },
+                    "snippet": " \u001b[90m 259 |\u001b[39m       color\u001b[33m:\u001b[39m getComputedStyle(element)\u001b[33m.\u001b[39mbackgroundColor\u001b[33m,\u001b[39m\n \u001b[90m 260 |\u001b[39m     }))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 261 |\u001b[39m     expect(appearance\u001b[33m.\u001b[39mheight)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m52\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 262 |\u001b[39m     expect(appearance\u001b[33m.\u001b[39mcolor)\u001b[33m.\u001b[39mtoBe(\u001b[32m'rgb(245, 121, 59)'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 263 |\u001b[39m     \u001b[36mconst\u001b[39m signal \u001b[33m=\u001b[39m submit\u001b[33m.\u001b[39mlocator(\u001b[32m'.creative-action-icon'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 264 |\u001b[39m     \u001b[36mawait\u001b[39m expect(signal)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\SkillSwap Campus\\e2e\\booking.spec.ts",
+                        "column": 31,
+                        "line": 261
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m52\u001b[39m\nReceived:    \u001b[31m45\u001b[39m\n\n  259 |       color: getComputedStyle(element).backgroundColor,\n  260 |     }));\n> 261 |     expect(appearance.height).toBeGreaterThanOrEqual(52);\n      |                               ^\n  262 |     expect(appearance.color).toBe('rgb(245, 121, 59)');\n  263 |     const signal = submit.locator('.creative-action-icon');\n  264 |     await expect(signal).toBeVisible();\n    at D:\\SkillSwap Campus\\e2e\\booking.spec.ts:261:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T14:29:23.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\SkillSwap Campus\\test-results\\booking-预约圆环控件保留窄屏键盘校验和减少动态行为-installed-chrome\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\SkillSwap Campus\\e2e\\booking.spec.ts",
+                    "column": 31,
+                    "line": 261
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a3a10f2351dcc49e1cb9-005ac17f8e9e91468f5a",
+          "file": "booking.spec.ts",
+          "line": 250,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T14:29:13.275Z",
+    "duration": 11902.687,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

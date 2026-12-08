@@ -6,7 +6,7 @@
 
 当前优先完成**既有设计规范的工程收尾**。核查时 main 为 `e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c`，develop 为 `2c3e3cc`；A/B/C 核心模块、#12/#17/#21 及 #22 发布均已集成。Cloudflare 正式主域的 12 项产物与该 main 构建一致，新版桌面/375px deployment/journeys 各 16 项通过；main CI 及本机原完整回归为 89 单元、102 浏览器通过，见 [本轮生产记录](docs/PRODUCTION_ACCEPTANCE_2026-12-08.md)。
 
-[PR #21 复核](docs/reviews/BOOKING_PR21_REVIEW_2026-12-08.md)确认响应区网络读取恢复已完成；品牌统一仍未通过：蓝色按钮、默认 Feedback 和 45px 主动作尚未采用已认可的 Creative 规范。B 后续只需完成视觉采用及新恢复路径的持久回归，不重做已验证功能。当前任务见 [工程收尾](docs/INTEGRATION_READINESS.md)。
+[PR #21 复核](docs/reviews/BOOKING_PR21_REVIEW_2026-12-08.md)确认响应区读取恢复已完成，但发现品牌采用与持久回归缺口。经用户授权，A 在现有草稿 [PR #23](https://github.com/DakerDack/skillswap-campus/pull/23) 直接补齐预约区已有圆环控件、CreativeFeedback 和 5 项回归；本机 89 单元、107 浏览器通过，见 [修正证据](docs/development/A-booking-creative-fix-2026-12-08.md)。这是尚未合入、尚未部署的候选修正，不能将其结果写成 main 或线上已更新。当前任务见 [工程收尾](docs/INTEGRATION_READINESS.md)。
 
 上一版 `1529acf` 的完整线上 102 项通过与代理首轮 101/102、纹理请求取消记录按原版本保留，不冒充新版全量线上已重跑。[12 月 7 日验收](docs/PRODUCTION_ACCEPTANCE.md)和 [公共基线验证](docs/VALIDATION.md)均为历史证据；A 贡献见 [索引](docs/development/A-contribution-evidence.md)。定稿、反思及演练继续后置。
 
