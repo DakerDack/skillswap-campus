@@ -129,7 +129,7 @@ function BookingDetail({ id, bookingActions }: DetailProps & { id: string }) {
       {!booking && !readError && <CreativeFeedback kind="loading">正在读取预约…</CreativeFeedback>}
       {booking && (
         <>
-          <BookingSummary booking={booking} />
+          <BookingSummary key={booking.listingId} booking={booking} />
           <div key={actionsVersion}>{bookingActions(reloadBooking)}</div>
           {booking.status === 'ACCEPTED' && (
             <section className="fulfillment-panel fulfillment-confirmation" aria-label="确认履约">
@@ -170,7 +170,12 @@ function BookingDetail({ id, bookingActions }: DetailProps & { id: string }) {
 
 function BookingSummary({ booking }: { booking: Booking }) {
   const api = useApi();
+  const [listingReadVersion, setListingReadVersion] = useState(0);
   const [listingResult, setListingResult] = useState<ApiResult<Listing>>();
+  const participants = [
+    { role: '提供者', id: booking.providerId },
+    { role: '需求者', id: booking.consumerId },
+  ];
 
   useEffect(() => {
     let cancelled = false;
@@ -180,7 +185,12 @@ function BookingSummary({ booking }: { booking: Booking }) {
     return () => {
       cancelled = true;
     };
-  }, [api, booking.listingId]);
+  }, [api, booking.listingId, listingReadVersion]);
+
+  function retryListing() {
+    setListingResult(undefined);
+    setListingReadVersion((version) => version + 1);
+  }
 
   return (
     <section className="fulfillment-panel" aria-label="预约信息">
@@ -201,9 +211,17 @@ function BookingSummary({ booking }: { booking: Booking }) {
           {bookingStatusLabels[booking.status]}
         </span>
       </div>
-      {listingResult?.ok === false && (
-        <p className="fulfillment-muted">帖子信息暂不可查看。{listingResult.error.message}</p>
+      {listingReadVersion > 0 && !listingResult && (
+        <CreativeFeedback kind="loading">正在重新读取帖子信息…</CreativeFeedback>
       )}
+      {listingResult?.ok === false &&
+        (listingResult.error.code === 'NETWORK_ERROR' ? (
+          <CreativeFeedback kind="error" onRetry={retryListing}>
+            帖子信息暂不可查看。{listingResult.error.message}
+          </CreativeFeedback>
+        ) : (
+          <p className="fulfillment-muted">帖子信息暂不可查看。{listingResult.error.message}</p>
+        ))}
       <dl className="fulfillment-facts">
         <div>
           <dt>预约时间</dt>
@@ -213,13 +231,29 @@ function BookingSummary({ booking }: { booking: Booking }) {
             {BOOKING_DURATION_MINUTES} 分钟
           </dd>
         </div>
-        <div>
-          <dt>提供者</dt>
-          <dd>{displayUser(booking.providerId)}</dd>
-        </div>
-        <div>
-          <dt>需求者</dt>
-          <dd>{displayUser(booking.consumerId)}</dd>
+        {participants.map(({ role, id }) => (
+          <div key={role}>
+            <dt>{role}</dt>
+            <dd className="fulfillment-fact-person">
+              <span>{displayUser(id)}</span>
+              {id === booking.senderId && (
+                <>
+                  {' '}
+                  <span className="fulfillment-participant-label">申请者</span>
+                </>
+              )}
+              {id === booking.receiverId && (
+                <>
+                  {' '}
+                  <span className="fulfillment-participant-label">帖子作者</span>
+                </>
+              )}
+            </dd>
+          </div>
+        ))}
+        <div className="fulfillment-booking-number">
+          <dt>预约编号</dt>
+          <dd>{booking.id}</dd>
         </div>
       </dl>
       <div className="fulfillment-message">

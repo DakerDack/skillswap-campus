@@ -121,6 +121,35 @@
   margin: 0.2rem 0 0;
 }
 
+.fulfillment-fact-person {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+}
+
+.fulfillment-fact-person > span {
+  min-width: 0;
+}
+
+.fulfillment-participant-label {
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  color: #51483e;
+  background: #eee6d9;
+  font-size: 0.8125rem;
+}
+
+.fulfillment-booking-number {
+  grid-column: 1 / -1;
+}
+
+.fulfillment-booking-number dd {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
 .fulfillment-message {
   margin-top: 1rem;
   padding-top: 1rem;
