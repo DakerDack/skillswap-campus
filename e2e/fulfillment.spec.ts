@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
-import type { ApiResult, Booking, Review } from '../src/shared/contracts';
+import type { ApiResult, Booking, Review, UpdateListingInput } from '../src/shared/contracts';
 
 type FulfillmentTestWindow = Window & {
   __releaseBookings?: () => void;
   __releaseReview?: () => void;
   __reviewRequests?: number;
+  __listingRetry?: { bookingReads: number; listingReads: number; release?: () => void };
 };
 
 function identity(page: Page) {
@@ -17,6 +18,18 @@ function navigation(page: Page) {
 
 function appointmentInfo(page: Page) {
   return page.getByRole('region', { name: '预约信息' });
+}
+
+async function updatePhotoListing(page: Page, input: UpdateListingInput) {
+  const updated = await page.evaluate(async (update) => {
+    const response = await fetch('/api/listings/listing-photo', {
+      method: 'PATCH',
+      headers: { 'X-Demo-User': 'demo-a', 'Content-Type': 'application/json' },
+      body: JSON.stringify(update),
+    });
+    return response.ok;
+  }, input);
+  expect(updated).toBe(true);
 }
 
 const scenarios = [
@@ -102,6 +115,93 @@ test('已评价预约直接显示原评价，缺少的预约显示找不到', as
 
   await page.goto('/bookings/nonexistent-booking');
   await expect(page.getByRole('alert')).toContainText('预约不存在。');
+});
+
+test('帖子读取失败可就地重试，预约信息和履约权限保持可用', async ({ page }) => {
+  await page.addInitScript(() => {
+    const fetchNormally = window.fetch.bind(window);
+    const control: NonNullable<FulfillmentTestWindow['__listingRetry']> = {
+      bookingReads: 0,
+      listingReads: 0,
+    };
+    (window as FulfillmentTestWindow).__listingRetry = control;
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      const actor = new Headers(init?.headers).get('X-Demo-User');
+      if (actor === 'demo-b' && init?.method === 'GET') {
+        if (url.pathname === '/api/bookings/accepted-offer') control.bookingReads += 1;
+        if (url.pathname === '/api/listings/listing-photo') {
+          control.listingReads += 1;
+          if (control.listingReads === 1) throw new TypeError('Injected listing network error');
+          await new Promise<void>((resolve) => {
+            control.release = resolve;
+          });
+        }
+      }
+      return fetchNormally(input, init);
+    };
+  });
+
+  await page.goto('/bookings/accepted-offer');
+  const summary = appointmentInfo(page);
+  const complete = page.getByRole('button', { name: '确认完成', exact: true });
+  await expect(summary.getByRole('link', { name: '校园摄影入门指导' })).toBeVisible();
+  await expect(complete).toHaveCount(0);
+  await identity(page).selectOption('demo-b');
+
+  const retry = summary.getByRole('button', { name: '重试', exact: true });
+  await expect(summary.getByText(/帖子信息暂不可查看。/)).toBeVisible();
+  await expect(retry).toBeVisible();
+  await expect(summary.getByText('已接受', { exact: true })).toBeVisible();
+  await expect(summary.getByText('希望获得入门指导', { exact: true })).toBeVisible();
+  await expect(complete).toBeEnabled();
+  await expect(page.getByRole('button', { name: '取消预约', exact: true })).toBeEnabled();
+  const facts = await summary.locator('dl').innerText();
+  const bookingReads = await page.evaluate(
+    () => (window as FulfillmentTestWindow).__listingRetry?.bookingReads,
+  );
+
+  const updatedTitle = '更新后的校园摄影指导';
+  await updatePhotoListing(page, { title: updatedTitle });
+  await retry.click();
+  await expect(summary.getByRole('status')).toHaveText(/正在重新读取帖子信息/);
+  await expect(retry).toHaveCount(0);
+  await expect(summary.locator('dl')).toHaveText(facts, { useInnerText: true });
+  await expect(complete).toBeEnabled();
+  await expect
+    .poll(() =>
+      page.evaluate(() => Boolean((window as FulfillmentTestWindow).__listingRetry?.release)),
+    )
+    .toBe(true);
+  await page.evaluate(() => (window as FulfillmentTestWindow).__listingRetry?.release?.());
+
+  await expect(summary.getByRole('link', { name: updatedTitle })).toHaveAttribute(
+    'href',
+    '/listings/listing-photo',
+  );
+  await expect(summary.getByText(/帖子信息暂不可查看。/)).toHaveCount(0);
+  await expect(summary.locator('dl')).toHaveText(facts, { useInnerText: true });
+  await expect(complete).toBeEnabled();
+  const readCounts = await page.evaluate(() => {
+    const control = (window as FulfillmentTestWindow).__listingRetry;
+    return [control?.bookingReads, control?.listingReads];
+  });
+  expect(readCounts).toEqual([bookingReads, 2]);
+});
+
+test('帖子下架后隐藏旧标题并保留预约，权限失败不提供重试', async ({ page }) => {
+  await page.goto('/bookings/accepted-offer');
+  const summary = appointmentInfo(page);
+  const title = summary.getByRole('link', { name: '校园摄影入门指导' });
+  await expect(title).toBeVisible();
+
+  await updatePhotoListing(page, { active: false });
+  await identity(page).selectOption('demo-b');
+  await expect(summary.getByText(/此帖子已下架。/)).toBeVisible();
+  await expect(title).toHaveCount(0);
+  await expect(summary.getByRole('button', { name: '重试', exact: true })).toHaveCount(0);
+  await expect(summary.getByText('已接受', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '确认完成', exact: true })).toBeEnabled();
 });
 
 test('评价校验拦截空值，网络错误保留草稿并允许重试一次', async ({ page }) => {
