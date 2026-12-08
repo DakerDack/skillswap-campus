@@ -1,0 +1,10 @@
+{
+  "scenarios": 21,
+  "failedChecks": [],
+  "adoptionMatches": true,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "outgoing": [],
+  "failures": [],
+  "screenshots": 27
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "test": "worker-lifecycle-CLIENT-CL-0f215-可更新，空闲-bypass，刷新重新启用真实-Mock-chromium",
+    "scriptStatus": 200,
+    "scriptBytes": 11098,
+    "idleStatus": 200,
+    "idleContentType": "text/html; charset=utf-8",
+    "registrationExists": true,
+    "updates": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ]
+  },
+  {
+    "test": "worker-lifecycle-冷暖缓存下整页-g-bd96e-链均保留-Worker-并返回真实-Mock-JSON-chromium",
+    "checks": [
+      {
+        "cacheDisabled": true,
+        "path": "/",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": true,
+        "path": "/explore",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": true,
+        "path": "/listings/listing-photo",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": true,
+        "path": "/bookings/accepted-offer",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": false,
+        "path": "/",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": false,
+        "path": "/explore",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": false,
+        "path": "/listings/listing-photo",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      },
+      {
+        "cacheDisabled": false,
+        "path": "/bookings/accepted-offer",
+        "scriptURL": "https://skillswap-campus-d8x.pages.dev/skillswapMockServiceWorker.js",
+        "status": 200
+      }
+    ],
+    "errors": []
+  }
+]

@@ -187,3 +187,185 @@ test('预约操作控件触控高度不少于 44px', async ({ page }) => {
     44,
   );
 });
+
+type BookingRecoveryWindow = typeof window & {
+  __bookingRecovery: {
+    reads: Record<string, number>;
+    cancellations: number;
+    retryResolved: boolean;
+    releaseRetry?: () => void;
+  };
+};
+
+async function failActionsRead(
+  page: Page,
+  code: 'NETWORK_ERROR' | 'FORBIDDEN' | 'NOT_FOUND' = 'NETWORK_ERROR',
+  bookingId = 'accepted-offer',
+) {
+  await page.addInitScript(
+    ({ code, bookingId }) => {
+      const original = window.fetch.bind(window);
+      const control: BookingRecoveryWindow['__bookingRecovery'] = {
+        reads: {},
+        cancellations: 0,
+        retryResolved: false,
+      };
+      (window as BookingRecoveryWindow).__bookingRecovery = control;
+      window.fetch = async (input, init) => {
+        const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+        const actor = new Headers(init?.headers).get('X-Demo-User') ?? '';
+        if (url.pathname === `/api/bookings/${bookingId}` && init?.method === 'GET') {
+          control.reads[actor] = (control.reads[actor] ?? 0) + 1;
+          // C 首先读取详情，B 随后读取操作；只让 B 的读取失败。
+          if (actor === 'demo-a' && control.reads[actor] === 2) {
+            if (code === 'NETWORK_ERROR') throw new TypeError('Injected booking read failure');
+            return new Response(
+              JSON.stringify({ ok: false, error: { code, message: `读取被拒绝：${code}` } }),
+              {
+                status: code === 'NOT_FOUND' ? 404 : 403,
+                headers: { 'Content-Type': 'application/json' },
+              },
+            );
+          }
+          if (actor === 'demo-a' && control.reads[actor] === 3 && code === 'NETWORK_ERROR') {
+            await new Promise<void>((resolve) => {
+              control.releaseRetry = resolve;
+            });
+            const response = await original(input, init);
+            control.retryResolved = true;
+            return response;
+          }
+        }
+        if (url.pathname === `/api/bookings/${bookingId}/cancel` && init?.method === 'POST') {
+          control.cancellations += 1;
+          if (control.cancellations === 1) throw new TypeError('Injected cancellation failure');
+        }
+        return original(input, init);
+      };
+    },
+    { code, bookingId },
+  );
+}
+
+test('预约圆环控件保留窄屏键盘校验和减少动态行为', async ({ page }) => {
+  for (const width of [375, 320]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto('/listings/listing-photo');
+    await switchIdentity(page, 'demo-b');
+    const submit = page.getByRole('button', { name: '提交预约申请', exact: true });
+    await expect(submit).toBeEnabled();
+    const appearance = await submit.evaluate((element) => ({
+      height: element.getBoundingClientRect().height,
+      color: getComputedStyle(element).backgroundColor,
+    }));
+    expect(appearance.height).toBeGreaterThanOrEqual(52);
+    expect(appearance.color).toBe('rgb(245, 121, 59)');
+    const signal = submit.locator('.creative-action-icon');
+    await expect(signal).toBeVisible();
+    await expect(signal).toHaveAttribute('aria-hidden', 'true');
+
+    await page.locator('input[type="datetime-local"]').focus();
+    const message = page.getByLabel('留言（可选）');
+    // 原生日期输入含多个可 Tab 的日期/时间分段，不拦截它们的键盘行为。
+    for (let step = 0; step < 10; step += 1) {
+      await page.keyboard.press('Tab');
+      if (await message.evaluate((element) => element === document.activeElement)) break;
+    }
+    await expect(message).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(submit).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('alert')).toHaveText('请选择有效的预约时间。');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await submit.hover();
+    await page.mouse.down();
+    expect(await submit.evaluate((element) => getComputedStyle(element).transform)).toBe('none');
+    expect(await signal.evaluate((element) => getComputedStyle(element).transform)).toBe('none');
+    await page.mouse.up();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  }
+});
+
+test('响应区重试保留预约事实，操作失败不重读，成功后同步父状态', async ({ page }) => {
+  await failActionsRead(page);
+  await page.goto('/bookings/accepted-offer');
+  const actions = bookingActions(page);
+  const info = bookingInfo(page);
+  const retry = actions.getByRole('button', { name: '重试', exact: true });
+  await expect(retry).toBeVisible();
+  expect(
+    await retry.evaluate((element) => element.getBoundingClientRect().height),
+  ).toBeGreaterThanOrEqual(52);
+  const facts = await info.locator('dl').innerText();
+  await retry.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    actions.getByRole('status').getByText('正在加载预约操作…', { exact: true }),
+  ).toBeVisible();
+  await expect(retry).toHaveCount(0);
+  await expect(info.locator('dl')).toHaveText(facts, { useInnerText: true });
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Boolean((window as BookingRecoveryWindow).__bookingRecovery.releaseRetry),
+      ),
+    )
+    .toBe(true);
+  await page.evaluate(() => (window as BookingRecoveryWindow).__bookingRecovery.releaseRetry?.());
+  const cancel = actions.getByRole('button', { name: '取消预约', exact: true });
+  await expect(cancel).toBeEnabled();
+  await expect(info.locator('dl')).toHaveText(facts, { useInnerText: true });
+  await cancel.click();
+  await expect(actions.getByRole('alert')).toContainText('请求失败');
+  await expect(info.getByText('已接受', { exact: true })).toBeVisible();
+  await expect(cancel).toBeEnabled();
+  expect(
+    await page.evaluate(() => (window as BookingRecoveryWindow).__bookingRecovery.reads['demo-a']),
+  ).toBe(3);
+  await cancel.click();
+  await expect(info.getByText('已取消', { exact: true })).toBeVisible();
+  await expect(cancel).toHaveCount(0);
+  expect(
+    await page.evaluate(() => (window as BookingRecoveryWindow).__bookingRecovery.reads['demo-a']),
+  ).toBeGreaterThan(3);
+});
+
+for (const code of ['FORBIDDEN', 'NOT_FOUND'] as const) {
+  test(`响应区 ${code} 不提供重试或失效动作`, async ({ page }) => {
+    await failActionsRead(page, code);
+    await page.goto('/bookings/accepted-offer');
+    const actions = bookingActions(page);
+    await expect(actions.getByRole('alert')).toContainText(`读取被拒绝：${code}`);
+    await expect(actions.getByRole('button')).toHaveCount(0);
+    await expect(bookingInfo(page).getByText('已接受', { exact: true })).toBeVisible();
+  });
+}
+
+test('响应区重试期间切换身份，迟到响应不恢复旧身份权限', async ({ page }) => {
+  await failActionsRead(page, 'NETWORK_ERROR', 'pending-offer');
+  await page.goto('/bookings/pending-offer');
+  const actions = bookingActions(page);
+  await actions.getByRole('button', { name: '重试', exact: true }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Boolean((window as BookingRecoveryWindow).__bookingRecovery.releaseRetry),
+      ),
+    )
+    .toBe(true);
+  await switchIdentity(page, 'demo-b');
+  const cancel = actions.getByRole('button', { name: '取消预约', exact: true });
+  await expect(cancel).toBeEnabled();
+  await page.evaluate(() => (window as BookingRecoveryWindow).__bookingRecovery.releaseRetry?.());
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as BookingRecoveryWindow).__bookingRecovery.retryResolved),
+    )
+    .toBe(true);
+  await expect(actions.getByRole('button', { name: '接受预约', exact: true })).toHaveCount(0);
+  await expect(actions.getByRole('button', { name: '拒绝预约', exact: true })).toHaveCount(0);
+  await expect(cancel).toBeEnabled();
+});

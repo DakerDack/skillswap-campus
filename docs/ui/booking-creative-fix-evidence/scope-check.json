@@ -1,0 +1,19 @@
+{
+  "BookingRequest.tsx logic identical": true,
+  "BookingActions.tsx logic identical": true,
+  "original booking tests retained verbatim": true,
+  "changed runtime and test files": [
+    "e2e/booking.spec.ts",
+    "src/features/booking/BookingActions.tsx",
+    "src/features/booking/BookingRequest.tsx",
+    "src/features/booking/booking.css"
+  ],
+  "shared contracts API C homepage assets dependencies configs unchanged": true,
+  "sourceBase": "e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c",
+  "sourceSHA256": {
+    "e2e/booking.spec.ts": "cd216800ff8b57bd3dc204ab5b4def9ea4f2ee5c7ee151db1c4a21777e2fa780",
+    "src/features/booking/BookingActions.tsx": "251ed1f8a5cf71a59786d03c3366fe74c7c1b928bea9bced2d514266e25048c4",
+    "src/features/booking/BookingRequest.tsx": "4ae3d1265e3c8e6077f90aa8d7a50a0b01d11bdc35adae0c5924592c4ef80097",
+    "src/features/booking/booking.css": "84d6bc911070951d5ed41e804f8351c6b8f5679a236806b8e0406278678d37ee"
+  }
+}

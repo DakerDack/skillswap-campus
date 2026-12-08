@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ApiErrorCode, Booking } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
-import { Feedback } from '../../shared/ui/Feedback';
+import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { getBookingPermissions, isTerminalStatus } from './logic';
 import './booking.css';
 
@@ -97,50 +97,73 @@ export function BookingActions({
     <section className="booking-actions" aria-label="预约响应">
       <h2>预约操作</h2>
 
-      {load.status === 'loading' && <Feedback kind="loading">正在加载预约操作…</Feedback>}
+      {load.status === 'loading' && (
+        <CreativeFeedback kind="loading">正在加载预约操作…</CreativeFeedback>
+      )}
 
       {load.status === 'error' && (
-        <Feedback kind="error" onRetry={load.code === 'NETWORK_ERROR' ? retryBooking : undefined}>
+        <CreativeFeedback
+          kind="error"
+          onRetry={load.code === 'NETWORK_ERROR' ? retryBooking : undefined}
+        >
           {load.message}
-        </Feedback>
+        </CreativeFeedback>
       )}
 
       {booking && (
         <>
-          {actionError && <Feedback kind="error">{actionError}</Feedback>}
+          {actionError && <CreativeFeedback kind="error">{actionError}</CreativeFeedback>}
 
-          {notice && <Feedback kind="success">{notice}</Feedback>}
+          {notice && <CreativeFeedback kind="success">{notice}</CreativeFeedback>}
 
           {canAct ? (
             <div className="booking-buttons">
               {permissions.canAccept && (
                 <button
                   type="button"
-                  className="booking-button booking-button--primary"
+                  className="creative-action is-primary"
                   disabled={pending !== null}
+                  aria-busy={pending === 'accept'}
                   onClick={() => void runAction('accept')}
                 >
-                  {pending === 'accept' ? '接受中…' : '接受预约'}
+                  <span className="creative-action-label">
+                    {pending === 'accept' ? '接受中…' : '接受预约'}
+                  </span>
+                  <span className="creative-action-icon" aria-hidden="true">
+                    {pending === 'accept' ? '…' : '↗'}
+                  </span>
                 </button>
               )}
               {permissions.canReject && (
                 <button
                   type="button"
-                  className="booking-button"
+                  className="creative-action is-secondary"
                   disabled={pending !== null}
+                  aria-busy={pending === 'reject'}
                   onClick={() => void runAction('reject')}
                 >
-                  {pending === 'reject' ? '拒绝中…' : '拒绝预约'}
+                  <span className="creative-reset-icon" aria-hidden="true">
+                    ×
+                  </span>
+                  <span className="creative-action-label">
+                    {pending === 'reject' ? '拒绝中…' : '拒绝预约'}
+                  </span>
                 </button>
               )}
               {permissions.canCancel && (
                 <button
                   type="button"
-                  className="booking-button booking-button--danger"
+                  className="creative-action is-secondary booking-action--danger"
                   disabled={pending !== null}
+                  aria-busy={pending === 'cancel'}
                   onClick={() => void runAction('cancel')}
                 >
-                  {pending === 'cancel' ? '取消中…' : '取消预约'}
+                  <span className="creative-reset-icon" aria-hidden="true">
+                    ↶
+                  </span>
+                  <span className="creative-action-label">
+                    {pending === 'cancel' ? '取消中…' : '取消预约'}
+                  </span>
                 </button>
               )}
             </div>

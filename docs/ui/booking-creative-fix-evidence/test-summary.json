@@ -1,0 +1,20 @@
+{
+  "full": {
+    "startTime": "2026-12-08T14:39:52.423Z",
+    "duration": 57564.606,
+    "expected": 107,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "mobile": {
+    "startTime": "2026-12-08T14:41:52.883Z",
+    "duration": 17393.426,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "screenshotsCollected": 27,
+  "screenshotsCommitted": 12
+}

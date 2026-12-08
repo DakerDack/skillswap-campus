@@ -1,0 +1,10 @@
+import { defineConfig } from '@playwright/test';
+import original from '../../playwright.online.config.ts';
+export default defineConfig({
+  ...original,
+  testDir: 'D:/SkillSwap Campus/e2e',
+  outputDir: 'D:/SkillSwap Campus/artifacts/creative-edition/booking-creative-fix-2026-12-08/mobile-results',
+  workers: 2,
+  retries: 0,
+  use: { ...original.use, channel: 'chrome', viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, trace: 'retain-on-failure' },
+});

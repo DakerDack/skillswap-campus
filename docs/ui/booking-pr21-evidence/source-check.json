@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-08",
+  "pr21_head": "b3cfa35934b47be08710ef66b20d99779263b6c4",
+  "develop_merge": "2c3e3ccddd73d714c1814266a60315d942ebd4b9",
+  "main": "e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c",
+  "local_origin": "http://127.0.0.1:4193",
+  "local_check_exit_code": 0,
+  "unit_tests": 89,
+  "full_local": {
+    "startTime": "2026-12-08T13:56:00.847Z",
+    "duration": 36590.644,
+    "expected": 102,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "online": {
+    "journeys": {
+      "startTime": "2026-12-08T14:01:11.802Z",
+      "duration": 55724.779,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "mobile": {
+      "startTime": "2026-12-08T14:02:10.302Z",
+      "duration": 68976.579,
+      "expected": 16,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "online_origin": "https://skillswap-campus-d8x.pages.dev",
+  "runtime_hash_matches": 12,
+  "review_functional_scenarios_passed": 20,
+  "visual_adoption": "NOT_ACCEPTED: blue 45px primary and default Feedback",
+  "review_capture_screenshots": 24,
+  "protected_paths": [
+    "src",
+    "e2e",
+    "public",
+    "index.html",
+    "package.json",
+    "package-lock.json",
+    ".github",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    "vite.config.ts"
+  ],
+  "protected_diff_exit_code": 0,
+  "pr_head_runtime_matches_main": true,
+  "academic_materials_unchanged": true,
+  "agent_merged_or_deployed": false,
+  "closed_preview_ports": [4187, 4193]
+}

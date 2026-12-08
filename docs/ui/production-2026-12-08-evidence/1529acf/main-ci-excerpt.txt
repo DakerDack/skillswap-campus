@@ -1,0 +1,5 @@
+2026-12-08T13:12:38.7898815Z All matched files use Prettier code style!
+2026-12-08T13:12:41.5315449Z       Tests  89 passed (89)
+2026-12-08T13:12:49.4264216Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-08T13:13:17.1544743Z [WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-08T13:14:47.7921486Z   102 passed (1.7m)

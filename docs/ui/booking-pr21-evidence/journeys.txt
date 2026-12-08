@@ -1,0 +1,26 @@
+
+Running 16 tests using 1 worker
+
+
+[1/16] [deployment] › e2e\deployment.online.ts:12:1 › 部署根路径直接提供 Worker，预约深链和刷新继续使用同源 Mock
+
+[2/16] [journeys] › e2e\smoke.spec.ts:4:1 › 骨架：首页及主要路由可打开
+[3/16] [journeys] › e2e\smoke.spec.ts:14:1 › 骨架：可切换演示身份
+[4/16] [journeys] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/publish
+[5/16] [journeys] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/listings/listing-photo
+[6/16] [journeys] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/bookings
+[7/16] [journeys] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/bookings/accepted-offer
+[8/16] [journeys] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/profile
+[9/16] [journeys] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/missing-page
+[10/16] [journeys] › e2e\smoke.spec.ts:37:1 › 生产预览：MSW可写、站内导航保留数据、刷新恢复种子
+[11/16] [journeys] › e2e\smoke.spec.ts:72:1 › 公共组合接缝：A详情挂载B申请、C详情挂载B响应
+[12/16] [journeys] › e2e\smoke.spec.ts:131:3 › 业务流程 A：发布 → 申请 → 接受 → 确认完成 → 评价与历史
+[13/16] [journeys] › e2e\smoke.spec.ts:131:3 › 业务流程 B：发布 → 申请 → 接受 → 确认完成 → 评价与历史
+[14/16] [journeys] › e2e\smoke.spec.ts:186:1 › 业务冲突：提供者已有重叠预约时保持待处理并显示反馈
+[15/16] [journeys] › e2e\smoke.spec.ts:203:3 › 预约接缝：拒绝预约后详情更新为已拒绝
+[16/16] [journeys] › e2e\smoke.spec.ts:203:3 › 预约接缝：取消预约后详情更新为已取消
+  16 passed (55.7s)
+(node:61408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
