@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "scope": "local candidate review; no merge into develop/main and no deployment",
+  "candidate_branch": "codex/release-candidate-2026-12-07",
+  "initial_combination": "e877abb2c1e1823105919bb2a0d0d0d6e4a25d9a",
+  "final_candidate": "3d800a400977f8914faa87f275682a1d50d1e48d",
+  "author_heads": {
+    "A_PR12": "52921c4147505094d29d010a97fea5a06dcfc4f7",
+    "BC_PR10": "1bb3c1d0d667f805a96cfa1765548d4e575d9524",
+    "C_PR16": "602a931581662cfcdebc59a68d5a1bf7823daea4",
+    "C_PR15": "dffaba7b27cf7a55e06d53fcd012179ad35384bc"
+  },
+  "additional_A_fix": "dc35253114e3336e576aac4c42471200780a0b9a",
+  "additional_runtime_files": ["index.html", "public/favicon.svg"],
+  "all_author_heads_preserved": true,
+  "protected_paths": [
+    "src/shared",
+    "src/features/listings",
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    "vite.config.ts",
+    "src/app/creative/creative.css",
+    "src/app/creative/CreativeHome.css"
+  ],
+  "protected_diff_exit_code": 0,
+  "source_tree": {
+    "src": "970f873ba3ac266932217e6988878b39ee392bff",
+    "e2e": "ee0bd5d4652d50fd06e8fbe71d6035d26e8b1f24",
+    "public": "33448a6878972462fc89012cee27a1138cb1c5c3",
+    "index.html": "058334cf20db39d6d20eae9b7bb4738ca2b0dd70"
+  },
+  "checks": {
+    "check": {
+      "command": "npm run check",
+      "exit_code": 0,
+      "unit_tests": 89,
+      "log": "combination-check.txt"
+    },
+    "playwright": {
+      "command": "npm run test:e2e -- --config node_modules/.cache/skillswap-playwright.config.mjs --retries=0 --reporter=line,json",
+      "exit_code": 0,
+      "stats": {
+        "startTime": "2026-12-07T12:40:06.613Z",
+        "duration": 42060.603,
+        "expected": 100,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 2,
+      "retries": [0],
+      "log": "combination-e2e.txt"
+    },
+    "deployment_and_journeys": {
+      "origin": "http://127.0.0.1:4193",
+      "exit_code": 0,
+      "stats": {
+        "startTime": "2026-12-07T12:40:52.361Z",
+        "duration": 12613.662999999999,
+        "expected": 16,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "log": "preview-acceptance.txt"
+    }
+  },
+  "browser": "158.0.8127.108",
+  "widths": [1440, 1280, 768, 375, 320],
+  "page_checks": 35,
+  "all_scenarios": 42,
+  "screenshots": 48,
+  "api_responses": 133,
+  "all_observed_api_from_worker": true,
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failures": [],
+    "outgoing": [],
+    "httpErrors": []
+  },
+  "favicon_red": "browser-check-favicon-red.json",
+  "favicon_green": "favicon-check.json",
+  "remaining": [
+    "B control styling, minimum touch target, field error association and read retry",
+    "C PR15 stale Vercel sentence",
+    "formal reviews and authorized merges",
+    "member verification and independent reflection",
+    "user-controlled deployment after approval"
+  ],
+  "preview_ports_closed": [4187, 4193],
+  "new_production_tests_this_turn": false
+}

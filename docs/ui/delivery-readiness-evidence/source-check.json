@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "branch": "feature/skills",
+  "base_commit": "3b5ef6c99ee2756fe517e8019048e737b742b308",
+  "change_scope": "documentation and verification evidence only",
+  "changed_documents": [
+    "README.md",
+    "CONTRACT.md",
+    "docs/CODEX_START.md",
+    "docs/INTEGRATION_READINESS.md",
+    "docs/tasks/A-listings.md",
+    "docs/development/A-contribution-evidence.md"
+  ],
+  "protected_paths": [
+    "src",
+    "e2e",
+    "public",
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    "vite.config.ts",
+    "eslint.config.mjs",
+    "tsconfig.json",
+    "tsconfig.app.json",
+    "tsconfig.node.json",
+    ".gitignore",
+    ".prettierignore"
+  ],
+  "protected_diff_exit_code": 0,
+  "document_sha256": {
+    "README.md": "e89b1a4f624a8906a72b7ea8a2d007cdd6ccd70621bfb6663f581aafc4e2dc1e",
+    "CONTRACT.md": "e289a7919efe9b6ebe1983b9f97edba1af3110898eb6e721bd99d9f4464416f2",
+    "docs/CODEX_START.md": "8ceb77b9d714475d5aef3b5b02752166b081e3dc4403525d4270d861eda7a2d9",
+    "docs/INTEGRATION_READINESS.md": "0da21b0b1604dbba9559cf397d3a3f297c184aafdeb3c39ea0412f47bd37b4ad",
+    "docs/tasks/A-listings.md": "bdfa218580f3eccb6be92c52a47447b9d7087ff8014bafff6c9e833aaac92f65",
+    "docs/development/A-contribution-evidence.md": "74e90555c4afe7db1c54c6e27828694de521be584b35edd3c44453ec3839e292"
+  },
+  "relative_links_checked": 62,
+  "missing_relative_links": [],
+  "checks": {
+    "sandbox": {
+      "exit_code": 1,
+      "stage": "test:coverage startup",
+      "error": "spawn EPERM (esbuild child process)",
+      "log": "check-sandbox.txt"
+    },
+    "permission_reviewed_rerun": {
+      "command": "npm run check",
+      "exit_code": 0,
+      "unit_files": 7,
+      "unit_passed": 89,
+      "api_mock_statement_coverage_percent": 98.33,
+      "api_mock_branch_coverage_percent": 98.29,
+      "build_css_kb": 79.7,
+      "build_js_kb": 554.58,
+      "log": "check.txt"
+    },
+    "playwright": {
+      "command": "npm run test:e2e -- --config node_modules/.cache/skillswap-playwright.config.mjs --retries=0 --reporter=line,json",
+      "exit_code": 0,
+      "expected": 97,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "duration_ms": 38734.179000000004,
+      "workers": 2,
+      "retries": 0,
+      "browser": "installed Chrome (channel chrome)",
+      "preview_origin": "http://127.0.0.1:4187",
+      "log": "e2e.txt"
+    }
+  },
+  "preview_port_4187_closed": true,
+  "new_visual_screenshots": false,
+  "verified_public_deployment_url": null,
+  "personal_reflection_status": "member verification and independent writing required"
+}

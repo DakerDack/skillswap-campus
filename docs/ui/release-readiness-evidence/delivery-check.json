@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "branch": "feature/skills",
+  "source_commit": "dc35253114e3336e576aac4c42471200780a0b9a",
+  "relative_links_checked": 135,
+  "missing_links": [],
+  "team_chapters": 8,
+  "A_runtime_diff_since_52921c4": ["index.html", "public/favicon.svg"],
+  "protected_paths": [
+    "src/features/booking",
+    "src/features/fulfillment",
+    "src/shared",
+    "src/features/listings",
+    "e2e",
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    "src/app/creative/creative.css",
+    "src/app/creative/CreativeHome.css"
+  ],
+  "protected_diff_exit_code": 0,
+  "closed_ports": [4187, 4193],
+  "status": "PASS"
+}

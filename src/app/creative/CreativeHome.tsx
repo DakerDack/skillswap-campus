@@ -209,7 +209,9 @@ export function CreativeHome() {
             </Link>
           </li>
         </ol>
-        <p className="home-steps-boundary">当前可体验发布与探索；预约和履约页面仍在开发。</p>
+        <p className="home-steps-boundary">
+          同一标签页内可体验发布、预约、完成与评价；刷新后恢复初始数据。
+        </p>
       </section>
     </div>
   );
