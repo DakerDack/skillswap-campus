@@ -36,6 +36,6 @@ API 层拒绝相同有效申请、时间冲突、越权、非法状态；B 的�
 
 ## 五、剩余工作与本人定稿
 
-当前蓝色控件和 41px 按钮需要采用既有圆环规范、至少 44px 触控高度、字段错误关联与读取失败重试。具体文件/保留规则/验收条件见 [组合审查](../reviews/RELEASE_REVIEW_2026-12-07.md)，不扩展时间、状态或 API。B 还需对 #10 提交正式评审。
+至少 44px 触控高度、预约时间字段错误关联及 `BookingRequest` 读取失败重试已由 [PR #17](https://github.com/DakerDack/skillswap-campus/pull/17) 完成，并随 `3e4a723` 合入 develop。B 已对 [PR #10 的 `1bb3c1d` 完成 APPROVED 正式评审](https://github.com/DakerDack/skillswap-campus/pull/10#pullrequestreview-6220822641)。预约控件采用既有圆环规范的品牌统一仍为后续工程，具体范围见 [当前工程任务](../INTEGRATION_READINESS.md#当前任务与验收)，不扩展时间、状态或 API。
 
 个人最终稿应独立说明：为何不在模块复制冲突规则、何时应调用回调、UTC 与本地输入的关系，以及一次 AI 输出审查的证据和下一次改进方法。引用本人实际提交与测试，避免将团队公共基础、A 的视觉实现或 C 的评价归作个人开发。
