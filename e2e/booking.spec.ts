@@ -154,3 +154,36 @@ test('不存在的预约显示错误', async ({ page }) => {
   await page.goto('/bookings/does-not-exist');
   await expect(page.getByRole('alert').getByText('预约不存在。', { exact: true })).toBeVisible();
 });
+
+test('预约时间错误与输入框关联', async ({ page }) => {
+  await page.goto('/listings/listing-photo');
+  await switchIdentity(page, 'demo-b');
+  await page.getByRole('button', { name: '提交预约申请' }).click();
+
+  const input = page.locator('input[type="datetime-local"]');
+  const error = page.getByRole('alert');
+  await expect(error).toHaveText('请选择有效的预约时间。');
+  const errorId = await error.getAttribute('id');
+  if (!errorId) throw new Error('预约时间错误缺少 id');
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await expect(input).toHaveAttribute('aria-describedby', errorId);
+});
+
+test('预约操作控件触控高度不少于 44px', async ({ page }) => {
+  await page.goto('/listings/listing-photo');
+  await switchIdentity(page, 'demo-b');
+  const submit = page.getByRole('button', { name: '提交预约申请' });
+  expect(await submit.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(
+    44,
+  );
+  const input = page.locator('input[type="datetime-local"]');
+  expect(await input.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(
+    44,
+  );
+
+  await page.goto('/bookings/pending-offer');
+  const accept = page.getByRole('button', { name: '接受预约' });
+  expect(await accept.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(
+    44,
+  );
+});

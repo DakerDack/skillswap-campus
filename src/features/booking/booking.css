@@ -27,6 +27,8 @@
 
 .booking-request .booking-error,
 .booking-actions .booking-error {
+  display: grid;
+  gap: 10px;
   margin: 18px 0 0;
   padding: 12px 14px;
   border: 1px solid #f3c9c6;
@@ -34,6 +36,31 @@
   background: #fdecec;
   color: #b3261e;
   font-size: 14px;
+}
+
+.booking-error p {
+  margin: 0;
+}
+
+.booking-retry {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #e0b4b0;
+  border-radius: 10px;
+  background: #fff;
+  color: #b3261e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booking-retry:hover {
+  background: #fdf3f2;
 }
 
 .booking-request .booking-notice,
@@ -74,6 +101,7 @@
 .booking-field input,
 .booking-field textarea {
   width: 100%;
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid #d8e2ed;
   border-radius: 10px;
@@ -96,6 +124,10 @@
 
 .booking-submit {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 11px 20px;
   border: 0;
   border-radius: 10px;
@@ -152,6 +184,9 @@
 }
 
 .booking-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 14px;
   font-weight: 600;
   color: #356fd1;
@@ -171,6 +206,10 @@
 }
 
 .booking-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 10px 18px;
   border: 1px solid #d8e2ed;
   border-radius: 10px;
