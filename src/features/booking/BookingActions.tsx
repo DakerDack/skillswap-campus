@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Booking } from '../../shared/contracts';
+import type { ApiErrorCode, Booking } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
+import { Feedback } from '../../shared/ui/Feedback';
 import { getBookingPermissions, isTerminalStatus } from './logic';
 import './booking.css';
 
 type LoadState =
   | { status: 'loading' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; code: ApiErrorCode; message: string }
   | { status: 'ready'; booking: Booking };
 
 type PendingAction = 'accept' | 'reject' | 'cancel';
@@ -30,6 +31,7 @@ export function BookingActions({
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [readVersion, setReadVersion] = useState(0);
   const identityRef = useRef(activeUserId);
   identityRef.current = activeUserId;
 
@@ -45,13 +47,18 @@ export function BookingActions({
       setLoad(
         result.ok
           ? { status: 'ready', booking: result.data }
-          : { status: 'error', message: result.error.message },
+          : { status: 'error', code: result.error.code, message: result.error.message },
       );
     });
     return () => {
       cancelled = true;
     };
-  }, [api, bookingId, activeUserId]);
+  }, [api, bookingId, activeUserId, readVersion]);
+
+  function retryBooking() {
+    setLoad({ status: 'loading' });
+    setReadVersion((version) => version + 1);
+  }
 
   async function runAction(action: PendingAction) {
     if (pending) return;
@@ -90,31 +97,19 @@ export function BookingActions({
     <section className="booking-actions" aria-label="预约响应">
       <h2>预约操作</h2>
 
-      {load.status === 'loading' && (
-        <p className="booking-status" role="status">
-          正在加载预约操作…
-        </p>
-      )}
+      {load.status === 'loading' && <Feedback kind="loading">正在加载预约操作…</Feedback>}
 
       {load.status === 'error' && (
-        <p className="booking-error" role="alert">
+        <Feedback kind="error" onRetry={load.code === 'NETWORK_ERROR' ? retryBooking : undefined}>
           {load.message}
-        </p>
+        </Feedback>
       )}
 
       {booking && (
         <>
-          {actionError && (
-            <p className="booking-error" role="alert">
-              {actionError}
-            </p>
-          )}
+          {actionError && <Feedback kind="error">{actionError}</Feedback>}
 
-          {notice && (
-            <p className="booking-notice booking-notice--ok" role="status">
-              {notice}
-            </p>
-          )}
+          {notice && <Feedback kind="success">{notice}</Feedback>}
 
           {canAct ? (
             <div className="booking-buttons">
