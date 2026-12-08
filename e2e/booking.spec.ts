@@ -15,7 +15,8 @@ async function switchIdentity(page: Page, userId: 'demo-a' | 'demo-b') {
   await page.getByRole('combobox', { name: '演示身份' }).selectOption(userId);
 }
 
-const statusText = (page: Page) => page.locator('.booking-actions .booking-details dd').first();
+const bookingInfo = (page: Page) => page.getByRole('region', { name: '预约信息' });
+const bookingActions = (page: Page) => page.getByRole('region', { name: '预约响应' });
 
 test('作者看到自己的帖子时没有预约申请区域', async ({ page }) => {
   await page.goto('/listings/listing-photo');
@@ -42,41 +43,46 @@ test('申请者可以创建预约并看到待处理状态', async ({ page }) => 
 
 test('待处理预约按身份显示不同操作', async ({ page }) => {
   await page.goto('/bookings/pending-offer');
-  await expect(page.getByRole('button', { name: '接受预约' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '拒绝预约' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '取消预约' })).toHaveCount(0);
+  const actions = bookingActions(page);
+  await expect(actions.getByRole('button', { name: '接受预约' })).toBeVisible();
+  await expect(actions.getByRole('button', { name: '拒绝预约' })).toBeVisible();
+  await expect(actions.getByRole('button', { name: '取消预约' })).toHaveCount(0);
 
   await switchIdentity(page, 'demo-b');
-  await expect(page.getByRole('button', { name: '取消预约' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '接受预约' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: '拒绝预约' })).toHaveCount(0);
+  await expect(actions.getByRole('button', { name: '取消预约' })).toBeVisible();
+  await expect(actions.getByRole('button', { name: '接受预约' })).toHaveCount(0);
+  await expect(actions.getByRole('button', { name: '拒绝预约' })).toHaveCount(0);
 });
 
 test('作者接受后状态变为已接受且出现取消', async ({ page }) => {
   await page.goto('/bookings/pending-offer');
-  await page.getByRole('button', { name: '接受预约' }).click();
+  const actions = bookingActions(page);
+  await actions.getByRole('button', { name: '接受预约' }).click();
 
-  await expect(page.getByText('已接受预约。')).toBeVisible();
-  await expect(statusText(page)).toHaveText('已接受');
-  await expect(page.getByRole('button', { name: '取消预约' })).toBeVisible();
+  await expect(actions.getByRole('status')).toContainText('已接受预约。');
+  await expect(bookingInfo(page).getByText('已接受', { exact: true })).toBeVisible();
+  await expect(actions.getByRole('button', { name: '取消预约' })).toBeVisible();
 });
 
 test('作者拒绝后进入终态且没有操作按钮', async ({ page }) => {
   await page.goto('/bookings/pending-offer');
-  await page.getByRole('button', { name: '拒绝预约' }).click();
+  const actions = bookingActions(page);
+  await actions.getByRole('button', { name: '拒绝预约' }).click();
 
-  await expect(page.getByText('已拒绝预约。')).toBeVisible();
-  await expect(statusText(page)).toHaveText('已拒绝');
-  await expect(page.locator('.booking-actions button')).toHaveCount(0);
+  await expect(actions.getByRole('status')).toContainText('已拒绝预约。');
+  await expect(bookingInfo(page).getByText('已拒绝', { exact: true })).toBeVisible();
+  await expect(actions.getByRole('button')).toHaveCount(0);
 });
 
 test('申请者可以取消待处理预约', async ({ page }) => {
   await page.goto('/bookings/pending-offer');
   await switchIdentity(page, 'demo-b');
-  await page.getByRole('button', { name: '取消预约' }).click();
+  const actions = bookingActions(page);
+  await actions.getByRole('button', { name: '取消预约' }).click();
 
-  await expect(page.getByText('预约已取消。')).toBeVisible();
-  await expect(statusText(page)).toHaveText('已取消');
+  await expect(actions.getByRole('status')).toContainText('预约已取消。');
+  await expect(bookingInfo(page).getByText('已取消', { exact: true })).toBeVisible();
+  await expect(actions.getByRole('button')).toHaveCount(0);
 });
 
 test('接受时段冲突时显示失败反馈且保持待处理', async ({ page }) => {
@@ -93,11 +99,55 @@ test('接受时段冲突时显示失败反馈且保持待处理', async ({ page 
   await expect(page.getByRole('heading', { name: '预约详情' })).toBeVisible();
 
   await switchIdentity(page, 'demo-a');
-  await page.getByRole('button', { name: '接受预约' }).click();
+  const actions = bookingActions(page);
+  await actions.getByRole('button', { name: '接受预约' }).click();
 
-  await expect(page.getByRole('alert')).toHaveText('提供者在此时段已有预约。');
-  await expect(statusText(page)).toHaveText('待处理');
-  await expect(page.locator('.booking-notice--ok')).toHaveCount(0);
+  await expect(actions.getByRole('alert')).toContainText('提供者在此时段已有预约。');
+  await expect(bookingInfo(page).getByText('待处理', { exact: true })).toBeVisible();
+  await expect(actions.getByRole('status')).toHaveCount(0);
+  await expect(actions.getByRole('button', { name: '接受预约' })).toBeEnabled();
+});
+
+test('预约信息集中展示，offer 和 need 的角色附注与各自操作一致', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 850 });
+  for (const { id, providerRole, consumerRole, message } of [
+    {
+      id: 'accepted-offer',
+      providerRole: '帖子作者',
+      consumerRole: '申请者',
+      message: '希望获得入门指导',
+    },
+    {
+      id: 'accepted-need',
+      providerRole: '申请者',
+      consumerRole: '帖子作者',
+      message: '我可以提供帮助',
+    },
+  ]) {
+    await page.goto(`/bookings/${id}`);
+    const detail = page.getByRole('region', { name: '预约详情', exact: true });
+    const info = bookingInfo(page);
+    const actions = bookingActions(page);
+    const fact = (term: string) =>
+      info.getByText(term, { exact: true }).locator('..').getByRole('definition');
+
+    await expect(actions.getByRole('heading', { name: '预约操作', exact: true })).toBeVisible();
+    await expect(actions.getByRole('button', { name: '取消预约' })).toBeEnabled();
+    await expect(info.getByText('已接受', { exact: true })).toBeVisible();
+    await expect(fact('预约编号')).toHaveText(id);
+    await expect(fact('预约时间').locator('time')).toHaveAttribute('datetime', /T.+Z$/);
+    await expect(fact('预约时间')).toContainText('60 分钟');
+    await expect(fact('提供者')).toContainText('演示用户甲');
+    await expect(fact('提供者')).toContainText(providerRole);
+    await expect(fact('需求者')).toContainText('演示用户乙');
+    await expect(fact('需求者')).toContainText(consumerRole);
+    await expect(info.getByText(message, { exact: true })).toBeVisible();
+
+    await expect(actions.getByRole('term')).toHaveCount(0);
+    await expect(actions.getByText(id)).toHaveCount(0);
+    await expect(detail.getByText('已接受', { exact: true })).toHaveCount(1);
+    await expect(detail.getByText(message, { exact: true })).toHaveCount(1);
+  }
 });
 
 test('不存在的预约显示错误', async ({ page }) => {
