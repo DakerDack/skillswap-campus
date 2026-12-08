@@ -21,7 +21,7 @@
 
 ## 正式集成与公开部署验收
 
-- `develop` 的集成提交为 `3b5ef6c`，C 的 B/C 接缝已进入正式分支。`main` 的 `45ca981` 通过 89 项单元测试和 97 项浏览器测试。[develop CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47747594221) · [main CI 日志](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423/job/146410246395)
+- PR #6 首次合入 `develop` 的提交为 `3b5ef6c`，B/C 的预约接缝由此进入正式分支。`main` 的 `45ca981` 通过 89 项单元测试和 97 项浏览器测试。[初次集成 CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47747594221) · [main CI 日志](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423/job/146410246395)
 - Cloudflare Pages 的部署检查将固定地址关联到 `main` 的 `45ca9813bfd68da22434be03ceb4d391091e5578`。项目域和固定地址都可通过 HTTPS 直接访问。两处公开地址返回的 15 项构建产物逐字节一致，覆盖首页、入口 JS/CSS、Worker、字体与图片。[项目域](https://skillswap-campus-d8x.pages.dev/) · [固定部署](https://44929f30.skillswap-campus-d8x.pages.dev/) · [部署检查](https://github.com/DakerDack/skillswap-campus/runs/146423645591)
 - 2026 年 12 月 7 日，使用 Playwright 和 Edge 158 在项目域完成 `journeys` 及依赖的 `deployment` 检查，16 项通过（50.7 秒）。覆盖帖子和预约深链刷新、同源稳定 Worker、Mock API 无真实网络请求、身份切换、刷新恢复种子、两条从发布到评价及历史的流程，以及时段冲突、拒绝和取消。[验收命令](../../README.md#上线验收) · [部署检查用例](../../e2e/deployment.online.ts) · [完整流程](../../e2e/smoke.spec.ts)
 - 使用本机代理访问固定地址的一轮通过 14 项，帖子详情和 Mock 重置用例在刷新时因等待页面资源超时。通过的 16 项使用独立 Edge 测试进程直连项目域，保留原配置的验收断言。
@@ -51,5 +51,5 @@
 
 ## 后续集成与课程材料
 
-- B 已正式通过两项后续改动的评审。预约详情去重以 `develop` 为目标，独立集成 CI 通过 89 项单元测试和 98 项浏览器测试。帖子摘要重试通过 89 项单元测试和 99 项浏览器测试。两项均待纳入团队分支。[预约详情评审](https://github.com/DakerDack/skillswap-campus/pull/10#pullrequestreview-6220822641) · [摘要重试评审](https://github.com/DakerDack/skillswap-campus/pull/16#pullrequestreview-6220823088)
+- B 已正式通过两项后续改动的评审。预约详情去重和帖子摘要重试分别合入 `develop` 的 `94876dc` 和 `ccba30b`。去重 CI 通过 89 项单元测试和 98 项浏览器测试，重试 CI 通过 89 项单元测试和 99 项浏览器测试。[预约详情评审](https://github.com/DakerDack/skillswap-campus/pull/10#pullrequestreview-6220822641) · [去重合并](https://github.com/DakerDack/skillswap-campus/commit/94876dca05524d01bc551f5d63dca4d94557f0c1) · [摘要重试评审](https://github.com/DakerDack/skillswap-campus/pull/16#pullrequestreview-6220823088) · [重试合并](https://github.com/DakerDack/skillswap-campus/commit/ccba30bba74b8b6e1a28258cb9ba2911d7eeb024)
 - 课程第 3 至 6 部分可引用上述实现、协作、测试和决策记录。小组报告已填写 Cloudflare 入口，成员各自核实个人事实稿、独立撰写判断与反思，并按答辩脚本演练。[小组报告草稿](https://github.com/DakerDack/skillswap-campus/blob/f2f35d600ffab2acb5cc967282b6b0fdba5d718f/docs/delivery/TEAM_REPORT.md) · [C 个人报告事实稿](https://github.com/DakerDack/skillswap-campus/blob/f2f35d600ffab2acb5cc967282b6b0fdba5d718f/docs/delivery/C_REPORT.md) · [课程说明第 11–18 页](../reference/Web编程期末大作业说明.pptx)
