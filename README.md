@@ -4,9 +4,11 @@
 
 **在线演示：[SkillSwap Campus · Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。** 用户已确认该站点为正式部署，后续部署由用户本人负责。
 
-当前优先完成**工程收尾与集成审查**。截至 2026-12-08，A 的技能供需与 Creative 公共视觉、B 的预约、C 的履约评价与历史均已集成。生产 main 仍为 `45ca9813bfd68da22434be03ceb4d391091e5578`；该版本的 [main CI](https://github.com/DakerDack/skillswap-campus/actions/runs/47753096423) 通过 89 项单元和 97 项浏览器测试，2026-12-07 的 [真实生产验收](docs/PRODUCTION_ACCEPTANCE.md)包含桌面/375px 两条流程、五宽度检查和产物哈希比对。后续工程提交不因此视为已上线。
+当前优先完成**既有设计规范的工程收尾**。核查时 main 为 `e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c`，develop 为 `2c3e3cc`；A/B/C 核心模块、#12/#17/#21 及 #22 发布均已集成。Cloudflare 正式主域的 12 项产物与该 main 构建一致，新版桌面/375px deployment/journeys 各 16 项通过；main CI 及本机原完整回归为 89 单元、102 浏览器通过，见 [本轮生产记录](docs/PRODUCTION_ACCEPTANCE_2026-12-08.md)。
 
-PR #10 的预约详情去重、#16 的摘要网络重试、#15 的 C 验收记录和 #17 的 B 申请重试/字段关联/触控尺寸均已进入 develop `3e4a723`，其 [CI](https://github.com/DakerDack/skillswap-campus/actions/runs/48045623350)通过。A 在现有 PR #12 正常同步该基线并更新工程状态，保留首页说明与图标修复，仍待相关成员复审；当前任务见 [交付准备](docs/INTEGRATION_READINESS.md)。正式站点和分支预览分别验收，不能将预览部署或候选通过当作生产更新。A 的贡献见 [索引](docs/development/A-contribution-evidence.md)，[公共基线验证](docs/VALIDATION.md)保留为早期历史记录。
+[PR #21 复核](docs/reviews/BOOKING_PR21_REVIEW_2026-12-08.md)确认响应区网络读取恢复已完成；品牌统一仍未通过：蓝色按钮、默认 Feedback 和 45px 主动作尚未采用已认可的 Creative 规范。B 后续只需完成视觉采用及新恢复路径的持久回归，不重做已验证功能。当前任务见 [工程收尾](docs/INTEGRATION_READINESS.md)。
+
+上一版 `1529acf` 的完整线上 102 项通过与代理首轮 101/102、纹理请求取消记录按原版本保留，不冒充新版全量线上已重跑。[12 月 7 日验收](docs/PRODUCTION_ACCEPTANCE.md)和 [公共基线验证](docs/VALIDATION.md)均为历史证据；A 贡献见 [索引](docs/development/A-contribution-evidence.md)。定稿、反思及演练继续后置。
 
 ## 产品范围
 
@@ -89,7 +91,8 @@ const { activeUserId } = useSession();
 
 - [开发前审查与执行计划](docs/PREPARATION_REVIEW.md)
 - [公共契约](CONTRACT.md)
-- [Cloudflare 生产验收、版本与真实结果](docs/PRODUCTION_ACCEPTANCE.md)
+- [12 月 8 日生产验收、最新复验与版本边界](docs/PRODUCTION_ACCEPTANCE_2026-12-08.md)
+- [12 月 7 日生产验收（历史）](docs/PRODUCTION_ACCEPTANCE.md)
 - [实际验证记录](docs/VALIDATION.md)
 - [Skills 检查与来源](docs/SKILLS.md)
 - [后续执行顺序](docs/CODEX_START.md)
@@ -97,7 +100,8 @@ const { activeUserId } = useSession();
 - [A 的实际贡献、协作案例与本轮验证](docs/development/A-contribution-evidence.md)
 - [课程交付正文、个人事实稿、技术决策与答辩脚本](docs/delivery/README.md)
 - [12 月 7 日的隔离审查与五宽度组合验证（历史）](docs/reviews/RELEASE_REVIEW_2026-12-07.md)
-- [A 同步最新 develop 与评审核对](docs/development/A-develop-sync-2026-12-08.md)
+- [A 同步 develop 与评审核对（当时记录）](docs/development/A-develop-sync-2026-12-08.md)
+- [B #21 功能、视觉与回归审查](docs/reviews/BOOKING_PR21_REVIEW_2026-12-08.md)
 - [GitHub 仓库与协作](docs/REMOTE_REPO.md)
 
 在线 URL 与已发布版本的生产验收已具备。按用户 2026-12-08 的安排，先完成工程收尾、评审和回归，课程材料定稿、个人反思与答辩演练后置；已有事实稿保持原日期，不虚构定稿或演练完成。

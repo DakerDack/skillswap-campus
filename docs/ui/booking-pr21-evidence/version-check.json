@@ -1,0 +1,120 @@
+{
+  "commit": "e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c",
+  "providerEvidence": "https://github.com/DakerDack/skillswap-campus/commit/e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c/checks",
+  "deploymentUrl": "https://0564b9f0.skillswap-campus-d8x.pages.dev",
+  "productionUrl": "https://skillswap-campus-d8x.pages.dev",
+  "resources": [
+    {
+      "resource": "/assets/index-CYUVUk4b.css",
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "localSha256": "607622607fc34ac0c83c61e42e00689c223aa115ba31d81590e17b5ac5f21b4b",
+      "productionSha256": "607622607fc34ac0c83c61e42e00689c223aa115ba31d81590e17b5ac5f21b4b",
+      "bytes": 80434,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/assets/index-DqScTvin.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "localSha256": "e67f20f0cc525ac477defe84248d00387a80f65aa352e9c712b4c4468f17c605",
+      "productionSha256": "e67f20f0cc525ac477defe84248d00387a80f65aa352e9c712b4c4468f17c605",
+      "bytes": 554438,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/anton.ttf",
+      "status": 200,
+      "mime": "font/ttf",
+      "localSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "productionSha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "bytes": 170812,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/campus-camera.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6",
+      "productionSha256": "c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6",
+      "bytes": 2447425,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/camera-cutout.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+      "productionSha256": "bd2ff8b31d47f6cea6bb24a9ad31213a5cb2028a7f546eff91e821d7b26cbbb5",
+      "bytes": 2572100,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/campus-student-cutout.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+      "productionSha256": "2662b8938efdf3c3c8421ad1d27e8648747b92a8c2abd05e82eb117a27e55d19",
+      "bytes": 1704236,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/coding-desk.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+      "productionSha256": "e6aee97a057d91f91c0628c8a9c3fdea9fe68eaa1d8436273a44e293537216b5",
+      "bytes": 1966546,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/creative/round-2/paper-texture.png",
+      "status": 200,
+      "mime": "image/png",
+      "localSha256": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+      "productionSha256": "4354b0c20f2817a432aad95fcdcfaf59e7f4aa74d5b793d82a44ee2eb3fbbf1c",
+      "bytes": 2199228,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/favicon.svg",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "localSha256": "88b947c42fac5147838de2b59c67fb0ac1953366a4a9bc2ee60465ec5d0eeb85",
+      "productionSha256": "88b947c42fac5147838de2b59c67fb0ac1953366a4a9bc2ee60465ec5d0eeb85",
+      "bytes": 209,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/index.html",
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "localSha256": "657677b82b4395224bf03cdd03584af4ff181a0097e9250bb482caab0729e40c",
+      "productionSha256": "657677b82b4395224bf03cdd03584af4ff181a0097e9250bb482caab0729e40c",
+      "bytes": 627,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/mockServiceWorker.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "localSha256": "26171599d94d5445297303f3a1f1cedec26835ea3d0057dcfa92ec520cb35cca",
+      "productionSha256": "26171599d94d5445297303f3a1f1cedec26835ea3d0057dcfa92ec520cb35cca",
+      "bytes": 9666,
+      "matchesLocal": true
+    },
+    {
+      "resource": "/skillswapMockServiceWorker.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "localSha256": "33fb5595053e1f7f6c773feed1b4bafbd26d930c8c3fe50703f820049363053d",
+      "productionSha256": "33fb5595053e1f7f6c773feed1b4bafbd26d930c8c3fe50703f820049363053d",
+      "bytes": 11098,
+      "matchesLocal": true
+    }
+  ],
+  "deploymentIndexStatus": 200,
+  "deploymentIndexSha256": "657677b82b4395224bf03cdd03584af4ff181a0097e9250bb482caab0729e40c",
+  "productionMatchesIdentifiedDeployment": true,
+  "allProductionResourcesMatchMainBuild": true
+}

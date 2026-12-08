@@ -1,6 +1,6 @@
 # Codex / 从当前集成基线继续
 
-当前阶段是**工程收尾与集成审查**。用户已确认 [Cloudflare Pages 生产站](https://skillswap-campus-d8x.pages.dev)；2026-12-07 的 [实际生产验收](PRODUCTION_ACCEPTANCE.md)对应 main `45ca9813bfd68da22434be03ceb4d391091e5578`，结论 PASS。A/B/C 三个模块与 offer/need 两条完整流程均已上线，原全量 97 项用例在线通过，桌面与 375px journeys 各 16 项通过。2026-12-08 的最新 develop 为 `3e4a723`，包含后续修复，尚不等于 main 或生产。**后续部署由用户本人负责**。先完成工程收尾与回归，材料定稿、个人反思和答辩演练后置；当前任务见 [交付准备](INTEGRATION_READINESS.md)，历史验证保持原适用范围。
+当前阶段是**已有规范的工程收尾**。核查时 main 为 `e1d9a3c`、develop 为 `2c3e3cc`；#12/#17/#21 已合入，#22 已发布，正式入口为 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。[12 月 8 日生产记录](PRODUCTION_ACCEPTANCE_2026-12-08.md)区分旧版 1529acf 全量线上结果与新版 e1d9a3c 的部署/核心流程复验；不再按 45ca981 或“#12 待审”安排当前任务。**部署由用户本人负责**，材料定稿、个人反思和演练最后再做。
 
 ## 开工入口
 
@@ -22,12 +22,12 @@
 
 运行 `npm run typecheck`、`npm run lint`、`npm run format:check`、`npm run test`、`npm run build`，并实际运行相关 Playwright 用例。浏览器首次使用前按项目说明安装 Chromium。以实际退出码和断言结果记录，不以“写了测试”代替运行。
 
-B PR #8、A PR #9 和 C PR #6 均已合入。A 在现有 PR #12 同步最新 develop、更新工程状态与原评审项；B 的 #17 已补申请区网络读取重试、时间字段错误关联及 44px 触控尺寸，剩余为品牌视觉和响应区读取恢复；C 维护测试/CI 和最终工程回归，不再重复分配已完成的摘要重试或部署文字修正。
+A 的 #12 已获 B 正式批准并通过 #19 发布；B #17 的申请区重试、字段 ARIA 和 44px 已完成；C #10/#16 的去重/摘要重试已完成；B #21 的响应区读取重试已通过 #22 进入 main。A 已对 #21 做 [合并后专项复核](reviews/BOOKING_PR21_REVIEW_2026-12-08.md)，20 个功能/响应式场景通过，视觉采用尚未通过。
 
-PR #10、#16、#15、#17 已分别合入 develop `94876dc`、`ccba30b`、`97120e6`、`3e4a723`。#15 已按 Cloudflare/用户部署更新当前分工；#16 是 C 的帖子摘要重试，#17 是 B 申请区自己的帖子读取重试，二者读取位置不同。A #12 仍待最新提交复审，不能将其原提交上的“请求修改”视为已撤销。相关证据与最新任务以 [交付准备](INTEGRATION_READINESS.md)为准。
+接下来 B 在所属模块采用已有 Creative 圆环动作与 CreativeFeedback，并给新读取恢复补持久 CI 回归；A 负责规范/视觉复核和工程状态，C 维护回归及新发布验证。不要再次分配“从头实现重试”或撤销已完成的评审。精确源与证据见 [工程任务](INTEGRATION_READINESS.md)。
 
 这些任务可以并行。后续变更在各自分支完成，通过检查和相关审阅后进入 develop；经用户授权再更新 main。用户决定部署，A/B/C 按新的构建 SHA 配合验收。正式集成、历史隔离组合、视觉截图与在线结果分别记录适用 SHA，不能相互替代；不自动合并或发布。
 
 ## 后续课程交付
 
-公开 URL、两条真实线上流程与关键异常已有验证记录。[课程材料包](delivery/README.md)保留为 12 月 7 日的事实稿；按用户最新安排，定稿、本人反思与答辩演练等工程完成后再做，本轮不更新材料正文或声称演练通过。[12 月 7 日隔离审查](reviews/RELEASE_REVIEW_2026-12-07.md)保留当时 head 与结果；[本轮同步与评审核对](development/A-develop-sync-2026-12-08.md)记录最新工程基线及实际回归，不用历史截图或线上 PASS 替代新提交验证。不要修改此前 Todo/W13 或其他无关项目。
+公开 URL、两条真实线上流程与关键异常已有验证记录。[课程材料包](delivery/README.md)保留为 12 月 7 日的事实稿；按用户最新安排，定稿、本人反思与答辩演练等工程完成后再做，本轮不更新材料正文或声称演练通过。[12 月 7 日隔离审查](reviews/RELEASE_REVIEW_2026-12-07.md)保留当时 head 与结果；[当时同步记录](development/A-develop-sync-2026-12-08.md)保留其工程基线与回归；当前以 [#21 复核](reviews/BOOKING_PR21_REVIEW_2026-12-08.md)和 [新生产记录](PRODUCTION_ACCEPTANCE_2026-12-08.md)为准，不用历史截图或线上 PASS 替代新提交验证。不要修改此前 Todo/W13 或其他无关项目。

@@ -1,6 +1,6 @@
 # SkillSwap Campus / 公共契约 v1
 
-**状态：公共契约已确定，A/B/C 已集成并上线。** 截至 2026-12-07，生产站为用户确认的 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)，对应 main `45ca981`，已通过 [生产验收](docs/PRODUCTION_ACCEPTANCE.md)。部署由用户本人负责，C 维护测试/CI 与线上验证；课程材料和后续修正仍按 [交付准备](docs/INTEGRATION_READINESS.md)推进。产品范围以 V1.1 为准，实体、API、状态和权限规则不变。变更签名时同步本文件、类型、Mock 和受影响测试，无需签字审批。
+**状态：公共契约已确定，A/B/C 已集成并上线。** 核查时 main 为 `e1d9a3c`，正式站点为 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)，版本与各轮实际验证见 [12 月 8 日记录](docs/PRODUCTION_ACCEPTANCE_2026-12-08.md)。部署由用户本人负责，C 维护测试/CI 与线上验证，工程收尾见 [当前任务](docs/INTEGRATION_READINESS.md)。本轮仅同步状态入口；产品范围以 V1.1 为准，实体、API、状态、权限及下文公共规则均不变。变更签名时同步本文件、类型、Mock 和受影响测试，无需签字审批。
 
 ## 范围与角色
 

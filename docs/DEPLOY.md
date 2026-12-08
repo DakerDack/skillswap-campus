@@ -3,9 +3,10 @@
 ## 已确认的生产环境
 
 - **正式地址：[SkillSwap Campus](https://skillswap-campus-d8x.pages.dev)。** 用户已确认当前网站部署在 Cloudflare Pages，后续部署由用户本人负责。成员维护测试与验收，不自动合并或重新部署。
-- 2026-12-07 的实际部署为 main `45ca9813bfd68da22434be03ceb4d391091e5578`。Cloudflare 提供方记录、固定部署 URL 与生产文件哈希相符，见 [生产验收](PRODUCTION_ACCEPTANCE.md)。
-- 当前版本已通过真实线上验收：原全量 97 项、桌面 journeys 16 项、375px journeys 16 项均通过，包含 offer/need 两条完整流程。不同运行有重叠用例，不相加宣称独立覆盖数量。
-- 构建命令 `npm run build`，输出目录 `dist`。本次实际检查的业务深链与刷新均正常，稳定 Worker 直接返回 JavaScript。后续按新的构建 SHA 复验，不能沿用旧版本结论。
+- 核查时正式 main 为 `e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c`，固定部署 `https://0564b9f0.skillswap-campus-d8x.pages.dev`；主域 12 项运行时文件与该 main 构建逐项匹配。
+- 新版桌面/375px 的 deployment/journeys 各 16 项实际通过；本地完整回归及 main CI 为 89 单元、102 浏览器通过。[生产记录](PRODUCTION_ACCEPTANCE_2026-12-08.md)列出日志、命令和范围。
+- 1529acf 的完整线上 102 项通过及代理首次超时、两次纹理取消属于上一版，原失败保留；45ca981 的 [12 月 7 日验收](PRODUCTION_ACCEPTANCE.md)亦保留历史边界。新版 e1d9a3c 没有重新跑全量 102 项线上套件，不能混用。
+- 构建命令 `npm run build`，输出 `dist`。稳定 Worker 必须直接返回 JavaScript，深链应回退到应用 HTML；后续始终按新的实际部署 SHA 复验。
 
 ## 后续版本的线上验收
 

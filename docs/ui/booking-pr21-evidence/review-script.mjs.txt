@@ -1,0 +1,181 @@
+import { chromium } from 'playwright';
+import { expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+const root = process.env.REVIEW_ORIGIN || 'http://127.0.0.1:4193';
+const out = 'D:/SkillSwap Campus/artifacts/creative-edition/pr21-review-2026-12-08';
+await fs.mkdir(`${out}/screenshots`, { recursive: true });
+const browser = await chromium.launch({ channel: 'chrome' });
+const contexts = [], results = [], pageErrors = [], consoleErrors = [], outgoing = [], failures = [];
+async function pageFor(width = 375) {
+  const context = await browser.newContext({ viewport: { width, height: width <= 375 ? 812 : 1000 }, isMobile: width <= 375, hasTouch: width <= 375 });
+  contexts.push(context);
+  await context.route(url => url.origin === root && url.pathname.startsWith('/api'), async route => {
+    outgoing.push({ url: route.request().url(), method: route.request().method() });
+    await route.abort('blockedbyclient');
+  });
+  const page = await context.newPage();
+  page.on('pageerror', e => pageErrors.push({ width, url: page.url(), error: e.message }));
+  page.on('console', m => { if (m.type() === 'error') consoleErrors.push({ width, error: m.text() }); });
+  page.on('requestfailed', r => failures.push({ width, url: r.url(), error: r.failure()?.errorText }));
+  return page;
+}
+async function shot(page, name) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('img').evaluateAll(images => Promise.all(images.map(i => i.decode().catch(() => {}))));
+  await page.screenshot({ path: `${out}/screenshots/${name}.png`, fullPage: true });
+}
+async function installFailure(page, { id = 'accepted-offer', code = 'NETWORK_ERROR', hold = false, postFailure = false } = {}) {
+  await page.addInitScript(({ id, code, hold, postFailure }) => {
+    const original = window.fetch.bind(window);
+    const control = { reads: {}, posts: 0, released: false };
+    window.__pr21 = control;
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      const actor = new Headers(init?.headers).get('X-Demo-User');
+      const method = init?.method || 'GET';
+      if (url.pathname === `/api/bookings/${id}` && method === 'GET') {
+        control.reads[actor] = (control.reads[actor] || 0) + 1;
+        if (actor === 'demo-a' && control.reads[actor] === 2) {
+          if (hold) await new Promise(resolve => { control.releaseOld = resolve; });
+          else if (code === 'NETWORK_ERROR') throw new TypeError('PR21 review: injected read failure');
+          else return new Response(JSON.stringify({ ok: false, error: { code, message: `受控读取错误 ${code}` } }), { status: code === 'NOT_FOUND' ? 404 : 403, headers: { 'Content-Type': 'application/json' } });
+        }
+        if (!hold && code === 'NETWORK_ERROR' && actor === 'demo-a' && control.reads[actor] === 3) {
+          await new Promise(resolve => { control.releaseRetry = resolve; });
+        }
+      }
+      if (postFailure && method === 'POST' && url.pathname === `/api/bookings/${id}/cancel`) {
+        control.posts++;
+        if (control.posts === 1) throw new TypeError('PR21 review: injected mutation failure');
+      }
+      const result = await original(input, init);
+      if (hold && actor === 'demo-a' && control.reads[actor] === 2) control.released = true;
+      return result;
+    };
+  }, { id, code, hold, postFailure });
+}
+try {
+  for (const width of [1440, 1280, 768, 375, 320]) {
+    const page = await pageFor(width);
+    for (const [name, path, actor, button] of [
+      ['request', '/listings/listing-photo', 'demo-b', '提交预约申请'],
+      ['pending', '/bookings/pending-offer', 'demo-a', '接受预约'],
+      ['accepted', '/bookings/accepted-offer', 'demo-a', '取消预约'],
+    ]) {
+      await page.goto(root + path);
+      await page.getByRole('combobox', { name: '演示身份' }).selectOption(actor);
+      const control = page.getByRole('button', { name: button, exact: true });
+      await expect(control).toBeEnabled();
+      await page.evaluate(() => document.fonts.ready);
+      const metrics = await control.evaluate(el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return { width: r.width, height: r.height, background: s.backgroundColor, borderRadius: s.borderRadius, creativeAction: el.classList.contains('creative-action'), decorativeChildren: el.querySelectorAll('[aria-hidden="true"]').length }; });
+      expect(metrics.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+      if (name === 'request') {
+        const input = page.locator('input[type="datetime-local"]');
+        await control.click();
+        await expect(input).toHaveAttribute('aria-invalid', 'true');
+        const described = await input.getAttribute('aria-describedby');
+        expect(described).toBeTruthy();
+        await expect(page.locator(`[id="${described}"]`)).toHaveText('请选择有效的预约时间。');
+      }
+      await shot(page, `${name}-${width}`);
+      results.push({ scenario: 'normal-page-dimensions-and-permissions', name, width, metrics, pass: true });
+    }
+    await page.context().close();
+  }
+  for (const width of [1440, 375]) {
+    const page = await pageFor(width);
+    await installFailure(page, { postFailure: true });
+    await page.goto(root + '/bookings/accepted-offer');
+    const response = page.getByRole('region', { name: '预约响应', exact: true });
+    const info = page.getByRole('region', { name: '预约信息', exact: true });
+    const retry = response.getByRole('button', { name: '重试', exact: true });
+    await expect(retry).toBeVisible();
+    const facts = await info.locator('dl').innerText();
+    await expect(info.getByText('已接受', { exact: true })).toBeVisible();
+    expect(await retry.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    await shot(page, `response-error-${width}`);
+    if (width <= 375) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await retry.tap();
+    } else {
+      await retry.focus();
+      await page.keyboard.press('Enter');
+    }
+    await expect(response.getByRole('status')).toHaveText('正在加载预约操作…');
+    await expect(retry).toHaveCount(0);
+    await expect(info.locator('dl')).toHaveText(facts, { useInnerText: true });
+    await expect.poll(() => page.evaluate(() => Boolean(window.__pr21.releaseRetry))).toBe(true);
+    await shot(page, `response-retrying-${width}`);
+    await page.evaluate(() => window.__pr21.releaseRetry());
+    const cancel = response.getByRole('button', { name: '取消预约', exact: true });
+    await expect(cancel).toBeEnabled();
+    await expect(info.locator('dl')).toHaveText(facts, { useInnerText: true });
+    expect(await page.evaluate(() => window.__pr21.reads['demo-a'])).toBe(3);
+    await cancel.click();
+    await expect(response.getByRole('alert')).toContainText('请求失败');
+    await expect(cancel).toBeEnabled();
+    await expect(info.getByText('已接受', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => window.__pr21.reads['demo-a'])).toBe(3);
+    await cancel.click();
+    await expect(info.getByText('已取消', { exact: true })).toBeVisible();
+    await expect(response.getByRole('button', { name: '取消预约', exact: true })).toHaveCount(0);
+    expect(await page.evaluate(() => window.__pr21.reads['demo-a'])).toBeGreaterThan(3);
+    await shot(page, `response-success-${width}`);
+    results.push({ scenario: 'network-retry-preserves-facts-and-mutation-callback', width, activation: width <= 375 ? 'touch with reduced motion' : 'keyboard Enter', pass: true });
+    await page.context().close();
+  }
+  for (const code of ['FORBIDDEN', 'NOT_FOUND']) {
+    const page = await pageFor();
+    await installFailure(page, { code });
+    await page.goto(root + '/bookings/accepted-offer');
+    const response = page.getByRole('region', { name: '预约响应', exact: true });
+    await expect(response.getByRole('alert')).toContainText(code);
+    await expect(response.getByRole('button', { name: '重试', exact: true })).toHaveCount(0);
+    await expect(response.getByRole('button', { name: '取消预约', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: '预约信息', exact: true }).getByText('已接受', { exact: true })).toBeVisible();
+    results.push({ scenario: 'business-read-error-no-false-retry-or-action', code, pass: true });
+    await page.context().close();
+  }
+  {
+    const page = await pageFor();
+    await installFailure(page, { id: 'pending-offer', hold: true });
+    await page.goto(root + '/bookings/pending-offer');
+    await expect.poll(() => page.evaluate(() => Boolean(window.__pr21.releaseOld))).toBe(true);
+    await page.getByRole('combobox', { name: '演示身份' }).selectOption('demo-b');
+    const response = page.getByRole('region', { name: '预约响应', exact: true });
+    await expect(response.getByRole('button', { name: '取消预约', exact: true })).toBeVisible();
+    await page.evaluate(() => window.__pr21.releaseOld());
+    await expect.poll(() => page.evaluate(() => window.__pr21.released)).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.__pr21.reads['demo-b'])).toBeGreaterThanOrEqual(2);
+    await expect(response.getByRole('button', { name: '接受预约', exact: true })).toHaveCount(0);
+    await expect(response.getByRole('button', { name: '拒绝预约', exact: true })).toHaveCount(0);
+    await expect(response.getByRole('button', { name: '取消预约', exact: true })).toBeEnabled();
+    await shot(page, 'identity-after-late-response-375');
+    results.push({ scenario: 'identity-switch-ignores-held-old-actor-response', pass: true });
+    await page.context().close();
+  }
+  {
+    const page = await pageFor();
+    await page.goto(root + '/listings/listing-photo');
+    await page.getByRole('combobox', { name: '演示身份' }).selectOption('demo-b');
+    const submit = page.getByRole('button', { name: '提交预约申请', exact: true });
+    await expect(submit).toBeEnabled();
+    await submit.focus();
+    const focus = await submit.evaluate(el => ({ outline: getComputedStyle(el).outlineColor, width: getComputedStyle(el).outlineWidth }));
+    await submit.screenshot({ path: `${out}/screenshots/B-primary-detail.png` });
+    const actual = await submit.evaluate(el => ({ color: getComputedStyle(el).backgroundColor, creative: el.classList.contains('creative-action'), icons: el.querySelectorAll('.creative-action-icon').length }));
+    await page.goto(root + '/explore');
+    const brand = page.getByRole('link', { name: '发布技能或需求', exact: true });
+    await expect(brand).toBeVisible();
+    await brand.screenshot({ path: `${out}/screenshots/approved-brand-primary.png` });
+    const reference = await brand.evaluate(el => ({ color: getComputedStyle(el).backgroundColor, creative: el.classList.contains('creative-action'), icons: el.querySelectorAll('.creative-action-icon').length }));
+    results.push({ scenario: 'visual-adoption-comparison', actual, reference, focus, adoptionMatches: actual.creative && actual.color === reference.color });
+    await page.context().close();
+  }
+  expect(outgoing).toEqual([]); expect(pageErrors).toEqual([]); expect(consoleErrors).toEqual([]);
+} finally {
+  await browser.close();
+  await fs.writeFile(`${out}/browser-review.json`, JSON.stringify({ root, browser: browser.version(), results, pageErrors, consoleErrors, outgoing, failures }, null, 2));
+}
+console.log(JSON.stringify({ scenarios: results.length, failedChecks: results.filter(x => x.pass === false), adoptionMatches: results.find(x => x.scenario === 'visual-adoption-comparison')?.adoptionMatches, pageErrors, consoleErrors, outgoing, failures, screenshots: (await fs.readdir(`${out}/screenshots`)).length }, null, 2));

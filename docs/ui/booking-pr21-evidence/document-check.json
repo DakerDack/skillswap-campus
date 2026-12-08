@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "relative_links_checked": 106,
+  "missing_links": [],
+  "protected_paths": [
+    "src",
+    "e2e",
+    "public",
+    "index.html",
+    "package.json",
+    "package-lock.json",
+    "playwright.config.ts",
+    "playwright.online.config.ts",
+    ".github",
+    "vite.config.ts",
+    "docs/delivery",
+    "docs/PRODUCTION_ACCEPTANCE.md",
+    "docs/reviews/RELEASE_REVIEW_2026-12-07.md"
+  ],
+  "protected_diff_exit_code": 0,
+  "business_contract_body_unchanged": true,
+  "historical_review_blocks_unchanged": true,
+  "closed_preview_ports": [4187, 4193],
+  "status": "PASS"
+}

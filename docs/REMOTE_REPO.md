@@ -12,7 +12,7 @@
 | `feature/matching`    | B：`src/features/booking/**`         |
 | `feature/fulfillment` | C：`src/features/fulfillment/**`     |
 
-首次准备时五个分支基于同一初始化提交 `867af7de11a591ea12d3062a1065cbd3d9d2b6d6`，该阶段提交与验证见历史 [VALIDATION.md](VALIDATION.md)。当前三模块已进入 main，正式站点为 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)，版本和结果见 [生产验收](PRODUCTION_ACCEPTANCE.md)。继续工作先取得最新 develop 并保留成员已有提交，不再回到初始化基线。V1.1 附件中的旧名 feature/listings、feature/booking 已由明确要求替换，业务目录保持不变。
+首次准备时五个分支基于同一初始化提交 `867af7de11a591ea12d3062a1065cbd3d9d2b6d6`，该阶段提交与验证见历史 [VALIDATION.md](VALIDATION.md)。当前三模块已进入 main，正式站点为 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)，版本和结果见 [12 月 8 日生产验收与发布复验](PRODUCTION_ACCEPTANCE_2026-12-08.md)。继续工作先取得最新 develop 并保留成员已有提交，不再回到初始化基线。V1.1 附件中的旧名 feature/listings、feature/booking 已由明确要求替换，业务目录保持不变。
 
 ## 首次取用公共基线
 
