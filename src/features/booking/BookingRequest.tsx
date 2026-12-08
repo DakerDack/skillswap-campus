@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { ApiErrorCode, Booking, Listing } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
+import { Feedback } from '../../shared/ui/Feedback';
 import {
   BOOKING_DURATION_LABEL,
   BOOKING_STATUS_LABELS,
@@ -101,21 +102,12 @@ export function BookingRequest({ listingId }: { listingId: string }) {
         <p className="booking-ref">帖子编号：{listingId}</p>
       </div>
 
-      {load.status === 'loading' && (
-        <p className="booking-status" role="status">
-          正在读取帖子信息…
-        </p>
-      )}
+      {load.status === 'loading' && <Feedback kind="loading">正在读取帖子信息…</Feedback>}
 
       {load.status === 'error' && (
-        <div className="booking-error" role="alert">
-          <p>{load.message}</p>
-          {load.code === 'NETWORK_ERROR' && (
-            <button type="button" className="booking-retry" onClick={retryListing}>
-              重试
-            </button>
-          )}
-        </div>
+        <Feedback kind="error" onRetry={load.code === 'NETWORK_ERROR' ? retryListing : undefined}>
+          {load.message}
+        </Feedback>
       )}
 
       {load.status === 'ready' && (
