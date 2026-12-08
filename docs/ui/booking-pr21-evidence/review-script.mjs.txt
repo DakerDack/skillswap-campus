@@ -36,7 +36,12 @@ async function installFailure(page, { id = 'accepted-offer', code = 'NETWORK_ERR
       if (url.pathname === `/api/bookings/${id}` && method === 'GET') {
         control.reads[actor] = (control.reads[actor] || 0) + 1;
         if (actor === 'demo-a' && control.reads[actor] === 2) {
-          if (hold) await new Promise(resolve => { control.releaseOld = resolve; });
+          if (hold) {
+            await new Promise(resolve => { control.releaseOld = resolve; });
+            const oldReply = await original(input, init);
+            control.released = true;
+            return oldReply;
+          }
           else if (code === 'NETWORK_ERROR') throw new TypeError('PR21 review: injected read failure');
           else return new Response(JSON.stringify({ ok: false, error: { code, message: `受控读取错误 ${code}` } }), { status: code === 'NOT_FOUND' ? 404 : 403, headers: { 'Content-Type': 'application/json' } });
         }
@@ -49,7 +54,6 @@ async function installFailure(page, { id = 'accepted-offer', code = 'NETWORK_ERR
         if (control.posts === 1) throw new TypeError('PR21 review: injected mutation failure');
       }
       const result = await original(input, init);
-      if (hold && actor === 'demo-a' && control.reads[actor] === 2) control.released = true;
       return result;
     };
   }, { id, code, hold, postFailure });
