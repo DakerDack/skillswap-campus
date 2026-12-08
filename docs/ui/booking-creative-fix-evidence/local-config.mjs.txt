@@ -1,0 +1,13 @@
+import { defineConfig, devices } from '@playwright/test';
+import baseline from '../../playwright.config.ts';
+export default defineConfig({
+  ...baseline,
+  testDir: 'D:/SkillSwap Campus/e2e',
+  webServer: {
+    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4187 --strictPort',
+    url: 'http://127.0.0.1:4187', cwd: 'D:/SkillSwap Campus', reuseExistingServer: false,
+  },
+  use: { ...baseline.use, baseURL: 'http://127.0.0.1:4187' },
+  workers: 2,
+  projects: [{ name: 'installed-chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }],
+});

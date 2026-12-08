@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import type { ApiErrorCode, Booking, Listing } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
-import { Feedback } from '../../shared/ui/Feedback';
+import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import {
   BOOKING_DURATION_LABEL,
   BOOKING_STATUS_LABELS,
@@ -102,19 +102,24 @@ export function BookingRequest({ listingId }: { listingId: string }) {
         <p className="booking-ref">帖子编号：{listingId}</p>
       </div>
 
-      {load.status === 'loading' && <Feedback kind="loading">正在读取帖子信息…</Feedback>}
+      {load.status === 'loading' && (
+        <CreativeFeedback kind="loading">正在读取帖子信息…</CreativeFeedback>
+      )}
 
       {load.status === 'error' && (
-        <Feedback kind="error" onRetry={load.code === 'NETWORK_ERROR' ? retryListing : undefined}>
+        <CreativeFeedback
+          kind="error"
+          onRetry={load.code === 'NETWORK_ERROR' ? retryListing : undefined}
+        >
           {load.message}
-        </Feedback>
+        </CreativeFeedback>
       )}
 
       {load.status === 'ready' && (
         <>
           {created && (
-            <div className="booking-success" role="status">
-              <strong>预约申请已提交</strong>
+            <div className="booking-success">
+              <CreativeFeedback kind="success">预约申请已提交</CreativeFeedback>
               <dl className="booking-details">
                 <div>
                   <dt>预约编号</dt>
@@ -131,8 +136,9 @@ export function BookingRequest({ listingId }: { listingId: string }) {
                   </dd>
                 </div>
               </dl>
-              <Link className="booking-link" to={`/bookings/${created.id}`}>
+              <Link className="creative-detail-link" to={`/bookings/${created.id}`}>
                 查看预约详情
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
           )}
@@ -186,8 +192,18 @@ export function BookingRequest({ listingId }: { listingId: string }) {
                 </p>
               )}
 
-              <button className="booking-submit" type="submit" disabled={submitting}>
-                {submitting ? '提交中…' : '提交预约申请'}
+              <button
+                className="booking-submit creative-action is-primary"
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+              >
+                <span className="creative-action-label">
+                  {submitting ? '提交中…' : '提交预约申请'}
+                </span>
+                <span className="creative-action-icon" aria-hidden="true">
+                  {submitting ? '…' : '↗'}
+                </span>
               </button>
             </form>
           )}

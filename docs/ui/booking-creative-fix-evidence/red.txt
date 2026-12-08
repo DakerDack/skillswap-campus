@@ -1,0 +1,40 @@
+
+
+
+
+Running 1 test using 1 worker
+
+
+[1/1] [installed-chrome] › e2e\booking.spec.ts:250:1 › 预约圆环控件保留窄屏键盘校验和减少动态行为
+  1) [installed-chrome] › e2e\booking.spec.ts:250:1 › 预约圆环控件保留窄屏键盘校验和减少动态行为 ────────────────────────
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 52
+    Received:    45
+
+      259 |       color: getComputedStyle(element).backgroundColor,
+      260 |     }));
+    > 261 |     expect(appearance.height).toBeGreaterThanOrEqual(52);
+          |                               ^
+      262 |     expect(appearance.color).toBe('rgb(245, 121, 59)');
+      263 |     const signal = submit.locator('.creative-action-icon');
+      264 |     await expect(signal).toBeVisible();
+        at D:\SkillSwap Campus\e2e\booking.spec.ts:261:31
+
+    Error Context: test-results\booking-预约圆环控件保留窄屏键盘校验和减少动态行为-installed-chrome\error-context.md
+
+
+  1 failed
+    [installed-chrome] › e2e\booking.spec.ts:250:1 › 预约圆环控件保留窄屏键盘校验和减少动态行为 ─────────────────────────
+[WebServer] (node:65448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:74556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:11828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

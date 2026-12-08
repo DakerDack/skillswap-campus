@@ -1,0 +1,118 @@
+[
+  {
+    "method": "goto",
+    "params": {
+      "url": "/",
+      "waitUntil": "load"
+    },
+    "start_ms": 176133.063,
+    "end_ms": 178512.945,
+    "duration_ms": 2379.9,
+    "error": null
+  },
+  {
+    "method": "reload",
+    "params": {
+      "waitUntil": "load"
+    },
+    "start_ms": 180402.369,
+    "end_ms": 185121.894,
+    "duration_ms": 4719.5,
+    "error": null
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "/explore",
+      "waitUntil": "load"
+    },
+    "start_ms": 187359.691,
+    "end_ms": 189140.299,
+    "duration_ms": 1780.6,
+    "error": null
+  },
+  {
+    "method": "reload",
+    "params": {
+      "waitUntil": "load"
+    },
+    "start_ms": 189266.654,
+    "end_ms": 191545.811,
+    "duration_ms": 2279.2,
+    "error": null
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "/listings/listing-photo",
+      "waitUntil": "load"
+    },
+    "start_ms": 193229.027,
+    "end_ms": 194670.2,
+    "duration_ms": 1441.2,
+    "error": null
+  },
+  {
+    "method": "reload",
+    "params": {
+      "waitUntil": "load"
+    },
+    "start_ms": 194771.731,
+    "end_ms": 197221.926,
+    "duration_ms": 2450.2,
+    "error": null
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "/bookings/accepted-offer",
+      "waitUntil": "load"
+    },
+    "start_ms": 198136.131,
+    "end_ms": 199796.054,
+    "duration_ms": 1659.9,
+    "error": null
+  },
+  {
+    "method": "reload",
+    "params": {
+      "waitUntil": "load"
+    },
+    "start_ms": 199859.833,
+    "end_ms": 201347.426,
+    "duration_ms": 1487.6,
+    "error": null
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "/",
+      "waitUntil": "load"
+    },
+    "start_ms": 202303.748,
+    "end_ms": 203050.295,
+    "duration_ms": 746.5,
+    "error": null
+  },
+  {
+    "method": "reload",
+    "params": {
+      "waitUntil": "load"
+    },
+    "start_ms": 203106.468,
+    "end_ms": 203772.446,
+    "duration_ms": 666.0,
+    "error": null
+  },
+  {
+    "method": "goto",
+    "params": {
+      "url": "/explore",
+      "waitUntil": "load"
+    },
+    "start_ms": 205690.068,
+    "end_ms": 206250.515,
+    "duration_ms": 560.4,
+    "error": null
+  }
+]

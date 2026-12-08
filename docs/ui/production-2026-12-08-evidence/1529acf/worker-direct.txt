@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+
+[1/4] [chromium] › e2e\worker-lifecycle.spec.ts:18:1 › CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock
+[2/4] [chromium] › e2e\worker-lifecycle.spec.ts:68:1 › 冷暖缓存下整页 goto、reload 与深链均保留 Worker 并返回真实 Mock JSON
+[3/4] [chromium] › e2e\worker-lifecycle.spec.ts:102:1 › 稳定 Worker 不改变 SPA 数据保留与整页刷新恢复种子的契约
+[4/4] [chromium] › e2e\worker-lifecycle.spec.ts:143:1 › 已有官方旧 Worker 注册可迁移到稳定 Worker，深链与再次刷新正常
+  4 passed (36.3s)
+(node:52644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
