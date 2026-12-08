@@ -1,14 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Booking } from '../../shared/contracts';
-import { DEMO_USERS } from '../../shared/mocks/seed';
 import { useApi, useSession } from '../../shared/session';
-import {
-  BOOKING_DURATION_LABEL,
-  BOOKING_STATUS_LABELS,
-  formatLocalDateTime,
-  getBookingPermissions,
-  isTerminalStatus,
-} from './logic';
+import { getBookingPermissions, isTerminalStatus } from './logic';
 import './booking.css';
 
 type LoadState =
@@ -23,10 +16,6 @@ const ACTION_NOTICES: Record<PendingAction, string> = {
   reject: '已拒绝预约。',
   cancel: '预约已取消。',
 };
-
-function nicknameOf(userId: string) {
-  return DEMO_USERS.find((user) => user.id === userId)?.nickname ?? userId;
-}
 
 export function BookingActions({
   bookingId,
@@ -97,24 +86,13 @@ export function BookingActions({
     permissions !== null &&
     (permissions.canAccept || permissions.canReject || permissions.canCancel);
 
-  let unavailableHint = '';
-  if (booking) {
-    unavailableHint = isTerminalStatus(booking.status)
-      ? `该预约状态为「${BOOKING_STATUS_LABELS[booking.status]}」，不能再操作。`
-      : '当前身份没有可执行的操作。';
-  }
-
   return (
     <section className="booking-actions" aria-label="预约响应">
-      <div className="booking-head">
-        <span className="eyebrow">预约安排</span>
-        <h3>预约状态</h3>
-        <p className="booking-ref">预约编号：{bookingId}</p>
-      </div>
+      <h2>预约操作</h2>
 
       {load.status === 'loading' && (
         <p className="booking-status" role="status">
-          正在读取预约…
+          正在加载预约操作…
         </p>
       )}
 
@@ -126,41 +104,6 @@ export function BookingActions({
 
       {booking && (
         <>
-          <dl className="booking-details">
-            <div>
-              <dt>当前状态</dt>
-              <dd>{BOOKING_STATUS_LABELS[booking.status]}</dd>
-            </div>
-            <div>
-              <dt>预约时间</dt>
-              <dd>
-                {formatLocalDateTime(booking.scheduledAt)}（{BOOKING_DURATION_LABEL}）
-              </dd>
-            </div>
-            <div>
-              <dt>申请者</dt>
-              <dd>{nicknameOf(booking.senderId)}</dd>
-            </div>
-            <div>
-              <dt>帖子作者</dt>
-              <dd>{nicknameOf(booking.receiverId)}</dd>
-            </div>
-            <div>
-              <dt>提供者</dt>
-              <dd>{nicknameOf(booking.providerId)}</dd>
-            </div>
-            <div>
-              <dt>需求者</dt>
-              <dd>{nicknameOf(booking.consumerId)}</dd>
-            </div>
-            {booking.message !== '' && (
-              <div>
-                <dt>留言</dt>
-                <dd>{booking.message}</dd>
-              </div>
-            )}
-          </dl>
-
           {actionError && (
             <p className="booking-error" role="alert">
               {actionError}
@@ -207,7 +150,13 @@ export function BookingActions({
               )}
             </div>
           ) : (
-            !notice && <p className="booking-notice">{unavailableHint}</p>
+            !notice && (
+              <p className="booking-notice">
+                {isTerminalStatus(booking.status)
+                  ? '此预约已结束，无法继续操作。'
+                  : '当前身份没有可执行的操作。'}
+              </p>
+            )
           )}
         </>
       )}

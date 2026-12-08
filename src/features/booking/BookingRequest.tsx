@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import type { Booking, Listing } from '../../shared/contracts';
+import type { ApiErrorCode, Booking, Listing } from '../../shared/contracts';
 import { useApi, useSession } from '../../shared/session';
 import {
   BOOKING_DURATION_LABEL,
@@ -13,7 +13,7 @@ import './booking.css';
 
 type LoadState =
   | { status: 'loading' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; code: ApiErrorCode; message: string }
   | { status: 'ready'; listing: Listing };
 
 export function BookingRequest({ listingId }: { listingId: string }) {
@@ -25,6 +25,7 @@ export function BookingRequest({ listingId }: { listingId: string }) {
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [created, setCreated] = useState<Booking | null>(null);
+  const [readVersion, setReadVersion] = useState(0);
   const identityRef = useRef(activeUserId);
   identityRef.current = activeUserId;
 
@@ -40,13 +41,18 @@ export function BookingRequest({ listingId }: { listingId: string }) {
       setLoad(
         result.ok
           ? { status: 'ready', listing: result.data }
-          : { status: 'error', message: result.error.message },
+          : { status: 'error', code: result.error.code, message: result.error.message },
       );
     });
     return () => {
       cancelled = true;
     };
-  }, [api, listingId, activeUserId]);
+  }, [api, listingId, activeUserId, readVersion]);
+
+  function retryListing() {
+    setLoad({ status: 'loading' });
+    setReadVersion((version) => version + 1);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -84,6 +90,8 @@ export function BookingRequest({ listingId }: { listingId: string }) {
   const minValue = toLocalInputValue(new Date());
   const listing = load.status === 'ready' ? load.listing : null;
   const isOwner = listing !== null && listing.ownerId === activeUserId;
+  const hintId = `booking-time-hint-${listingId}`;
+  const errorId = `booking-time-error-${listingId}`;
 
   return (
     <section className="booking-request" aria-label="预约申请">
@@ -100,9 +108,14 @@ export function BookingRequest({ listingId }: { listingId: string }) {
       )}
 
       {load.status === 'error' && (
-        <p className="booking-error" role="alert">
-          {load.message}
-        </p>
+        <div className="booking-error" role="alert">
+          <p>{load.message}</p>
+          {load.code === 'NETWORK_ERROR' && (
+            <button type="button" className="booking-retry" onClick={retryListing}>
+              重试
+            </button>
+          )}
+        </div>
       )}
 
       {load.status === 'ready' && (
@@ -153,10 +166,12 @@ export function BookingRequest({ listingId }: { listingId: string }) {
                   type="datetime-local"
                   value={scheduledAt}
                   min={minValue}
+                  aria-describedby={formError ? errorId : hintId}
+                  aria-invalid={formError ? true : undefined}
                   onChange={(event) => setScheduledAt(event.target.value)}
                   required
                 />
-                <p className="booking-hint">
+                <p className="booking-hint" id={hintId}>
                   每次固定 {BOOKING_DURATION_LABEL}，按浏览器本地时区显示，提交后存为 UTC。
                 </p>
               </div>
@@ -174,7 +189,7 @@ export function BookingRequest({ listingId }: { listingId: string }) {
               </div>
 
               {formError && (
-                <p className="booking-error" role="alert">
+                <p className="booking-error" id={errorId} role="alert">
                   {formError}
                 </p>
               )}
