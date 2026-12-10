@@ -1,21 +1,27 @@
 import { expect } from '@playwright/test';
 import { test } from './online-fixtures';
 
-test('共享海报由文档预加载持有，发布页也完成真实图片请求', async ({ page }) => {
-  await page.goto('/publish');
-  for (const file of ['camera-cutout.png', 'coding-desk.png']) {
-    const path = `/creative/round-2/${file}`;
-    const preload = page.locator(`head link[rel="preload"][as="image"][href="${path}"]`);
-    await expect(preload).toHaveCount(1);
+test('共享海报选择轻量格式并保留原图回退、尺寸与透明度布局', async ({ page }) => {
+  await page.goto('/explore');
+  for (const [art, file, width, height] of [
+    ['photo', 'camera-cutout', 1536, 1024],
+    ['code', 'coding-desk', 1448, 1086],
+  ] as const) {
+    const image = page.locator(`article[data-art="${art}"] img`);
+    await expect(image).toHaveAttribute('src', `/creative/round-2/${file}.png`);
+    await expect(image).toHaveAttribute('width', String(width));
+    await expect(image).toHaveAttribute('height', String(height));
     await expect
       .poll(() =>
-        page.evaluate((path) => {
-          return performance
-            .getEntriesByName(new URL(path, location.href).href)
-            .some((entry) => (entry as PerformanceResourceTiming).initiatorType === 'link');
-        }, path),
+        image.evaluate((el) => {
+          const img = el as HTMLImageElement;
+          return { complete: img.complete, width: img.naturalWidth, height: img.naturalHeight };
+        }),
       )
-      .toBe(true);
+      .toEqual({ complete: true, width, height });
+    expect(await image.evaluate((el) => (el as HTMLImageElement).currentSrc)).toContain(
+      `${file}.webp`,
+    );
   }
 });
 

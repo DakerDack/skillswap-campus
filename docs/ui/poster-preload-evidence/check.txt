@@ -27,8 +27,8 @@ All matched files use Prettier code style!
 
  Test Files  7 passed (7)
       Tests  89 passed (89)
-   Start at  19:37:36
-   Duration  729ms (import 61%, worker 17%, tests 15%, transform 7%)
+   Start at  19:45:52
+   Duration  785ms (import 57%, worker 16%, tests 15%, transform 11%)
 
  % Coverage report from v8
 --------------|---------|----------|---------|---------|-------------------
@@ -53,13 +53,13 @@ Lines        : 98.97% ( 194/196 )
 
 vite v6.4.6 building for production...
 transforming...
-✓ 314 modules transformed.
+✓ 315 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                   0.79 kB │ gzip:   0.44 kB
-dist/assets/index-C4qhWsHw.css   79.59 kB │ gzip:  15.04 kB
-dist/assets/index-8eGRwa66.js   555.24 kB │ gzip: 179.69 kB
-✓ built in 1.06s
+dist/index.html                   0.63 kB │ gzip:   0.39 kB
+dist/assets/index-BaTtAv2T.css   79.59 kB │ gzip:  15.04 kB
+dist/assets/index-B2bHImu8.js   555.23 kB │ gzip: 179.81 kB
+✓ built in 1.22s
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application

@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Listing } from '../../contracts';
 import { DEMO_USERS } from '../../mocks/seed';
+import { PosterImage } from './PosterImage';
 import './FlipSkill.css';
 
 export function listingArtwork(listing: Listing) {
@@ -72,21 +73,9 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
                       : listing.category}
                 </span>
                 {art === 'photo' ? (
-                  <img
-                    className="creative-flip-camera"
-                    src="/creative/round-2/camera-cutout.png"
-                    alt=""
-                    width="1536"
-                    height="1024"
-                  />
+                  <PosterImage art="photo" className="creative-flip-camera" />
                 ) : art === 'code' ? (
-                  <img
-                    className="creative-flip-code"
-                    src="/creative/round-2/coding-desk.png"
-                    alt=""
-                    width="1448"
-                    height="1086"
-                  />
+                  <PosterImage art="code" className="creative-flip-code" />
                 ) : (
                   <span className="creative-flip-generic" aria-hidden="true">
                     <i />

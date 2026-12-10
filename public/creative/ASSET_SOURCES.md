@@ -26,3 +26,7 @@
 - 文件为生成工具返回的原始 PNG 的逐字节副本，未裁剪、调色、转换格式或经 Python 处理；原生成文件保留不动。
 - SHA-256：`c7a9e7903c9a4cb3dfd89fa4a2eedd6a840a3018dd49b1bfc5e1145386b372c6`。
 - 完整生成 prompt 与工具记录见 [SOURCE.md](SOURCE.md)。
+
+## 2026-12-10 海报交付副本
+
+`round-2/camera-cutout.webp`、`round-2/coding-desk.webp` 由相邻同名原始PNG以Pillow WebP quality=95、method=6、exact=True编码。原始PNG、其生成来源和元数据原样保留；副本不裁切、不改尺寸、构图或颜色意图，透明通道保持。编码是有损交付优化，不冒称新生成素材或像素无损；picture/source使用WebP，原PNG作为回退。具体体积及视觉核对见 docs/development/A-poster-preload-2026-12-10.md。

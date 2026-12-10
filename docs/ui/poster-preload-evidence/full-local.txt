@@ -6,8 +6,8 @@ Running 109 tests using 2 workers
 
 
 
-[1/109] [installed-chrome] › e2e\booking.spec.ts:28:1 › 申请者可以创建预约并看到待处理状态
-[2/109] [installed-chrome] › e2e\booking.spec.ts:21:1 › 作者看到自己的帖子时没有预约申请区域
+[1/109] [installed-chrome] › e2e\booking.spec.ts:21:1 › 作者看到自己的帖子时没有预约申请区域
+[2/109] [installed-chrome] › e2e\booking.spec.ts:28:1 › 申请者可以创建预约并看到待处理状态
 [3/109] [installed-chrome] › e2e\booking.spec.ts:44:1 › 待处理预约按身份显示不同操作
 [4/109] [installed-chrome] › e2e\booking.spec.ts:57:1 › 作者接受后状态变为已接受且出现取消
 [5/109] [installed-chrome] › e2e\booking.spec.ts:67:1 › 作者拒绝后进入终态且没有操作按钮
@@ -109,23 +109,23 @@ Running 109 tests using 2 workers
 [101/109] [installed-chrome] › e2e\smoke.spec.ts:186:1 › 业务冲突：提供者已有重叠预约时保持待处理并显示反馈
 [102/109] [installed-chrome] › e2e\smoke.spec.ts:203:3 › 预约接缝：拒绝预约后详情更新为已拒绝
 [103/109] [installed-chrome] › e2e\smoke.spec.ts:203:3 › 预约接缝：取消预约后详情更新为已取消
-[104/109] [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 共享海报由文档预加载持有，发布页也完成真实图片请求
-[105/109] [installed-chrome] › e2e\static-assets.spec.ts:22:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker
+[104/109] [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 共享海报选择轻量格式并保留原图回退、尺寸与透明度布局
+[105/109] [installed-chrome] › e2e\static-assets.spec.ts:28:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker
 [106/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:18:1 › CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock
 [107/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:68:1 › 冷暖缓存下整页 goto、reload 与深链均保留 Worker 并返回真实 Mock JSON
 [108/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:102:1 › 稳定 Worker 不改变 SPA 数据保留与整页刷新恢复种子的契约
 [109/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:143:1 › 已有官方旧 Worker 注册可迁移到稳定 Worker，深链与再次刷新正常
-  109 passed (39.9s)
-[WebServer] (node:56100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+  109 passed (43.1s)
+[WebServer] (node:13316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 [WebServer]
 [WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
 [WebServer] - Using dynamic import() to code-split the application
 [WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 [WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-[WebServer] (node:9740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:49220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-(node:53076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:30112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:54732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:22912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)

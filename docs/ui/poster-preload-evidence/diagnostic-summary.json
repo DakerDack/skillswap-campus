@@ -30,5 +30,13 @@
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
+  },
+  "preload-real-candidate": {
+    "startTime": "2026-12-10T11:40:21.538Z",
+    "duration": 82216.85100000001,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
   }
 }

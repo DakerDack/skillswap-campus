@@ -12,6 +12,7 @@ import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
 import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
+import { PosterImage } from '../../shared/ui/creative/PosterImage';
 import './listings.css';
 import './creative-explore.css';
 import './creative-listing-pages.css';
@@ -526,12 +527,7 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                       <br />
                       FOCUS.
                     </span>
-                    <img
-                      src="/creative/round-2/camera-cutout.png"
-                      width="1536"
-                      height="1024"
-                      alt=""
-                    />
+                    <PosterImage art="photo" />
                   </>
                 ) : artwork === 'code' ? (
                   <>
@@ -540,12 +536,7 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                       <br />
                       WORLD.
                     </span>
-                    <img
-                      src="/creative/round-2/coding-desk.png"
-                      width="1448"
-                      height="1086"
-                      alt=""
-                    />
+                    <PosterImage art="code" />
                   </>
                 ) : (
                   <div className="creative-listing-type-art" aria-hidden="true">
