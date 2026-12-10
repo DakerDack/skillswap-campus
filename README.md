@@ -4,10 +4,9 @@
 
 **在线演示：[SkillSwap Campus · Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。** 用户已确认该站点为正式部署，后续部署由用户本人负责。
 
-当前优先完成**既有设计规范的工程收尾**。核查时 main 为 `e1d9a3c8eed9f6ee9e7751c1d37de2d4c185c84c`，develop 为 `2c3e3cc`；A/B/C 核心模块、#12/#17/#21 及 #22 发布均已集成。Cloudflare 正式主域的 12 项产物与该 main 构建一致，新版桌面/375px deployment/journeys 各 16 项通过；main CI 及本机原完整回归为 89 单元、102 浏览器通过，见 [本轮生产记录](docs/PRODUCTION_ACCEPTANCE_2026-12-08.md)。
+当前 main 已通过 [PR #24](https://github.com/DakerDack/skillswap-campus/pull/24) 发布预约区 Creative 收尾，提交 `7070c37`；PR #23 已合入，不再是待处理草稿。上轮生产两条业务流程在桌面/手机各 16 项通过，全量为 106/107，主题图片加载时延问题保留真实失败记录。
 
-[PR #21 复核](docs/reviews/BOOKING_PR21_REVIEW_2026-12-08.md)确认响应区读取恢复已完成，但发现品牌采用与持久回归缺口。经用户授权，A 在现有草稿 [PR #23](https://github.com/DakerDack/skillswap-campus/pull/23) 直接补齐预约区已有圆环控件、CreativeFeedback 和 5 项回归；本机 89 单元、107 浏览器通过，见 [修正证据](docs/development/A-booking-creative-fix-2026-12-08.md)。这是尚未合入、尚未部署的候选修正，不能将其结果写成 main 或线上已更新。当前任务见 [工程收尾](docs/INTEGRATION_READINESS.md)。
-
+当前在独立分支修复静态资源加载：Worker 只处理同源 API，图片/字体回归浏览器原生路径；原主题断言和素材保持，本机 89 单元、108 浏览器通过。[修正与网络对照](docs/development/A-static-image-loading-2026-12-10.md)区分候选检查、旧生产和代理故障；新版本须经过 CI、部署及真实线上验收后再记为已发布。
 上一版 `1529acf` 的完整线上 102 项通过与代理首轮 101/102、纹理请求取消记录按原版本保留，不冒充新版全量线上已重跑。[12 月 7 日验收](docs/PRODUCTION_ACCEPTANCE.md)和 [公共基线验证](docs/VALIDATION.md)均为历史证据；A 贡献见 [索引](docs/development/A-contribution-evidence.md)。定稿、反思及演练继续后置。
 
 ## 产品范围

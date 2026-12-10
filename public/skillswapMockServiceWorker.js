@@ -2,7 +2,7 @@
  * SkillSwap local lifecycle fork of MSW 2.15.0.
  * Upstream: https://github.com/mswjs/msw/blob/v2.15.0/src/mockServiceWorker.js
  * The generated public/mockServiceWorker.js remains unchanged.
- * Only CLIENT_CLOSED cleanup differs: remove the client, retain registration.
+ * Local changes: retain registration on CLIENT_CLOSED; intercept same-origin API only.
  * The upstream protocol/version markers and integrity warnings are retained.
  * On an MSW update, review/rebase this fork and run worker-lifecycle.spec.ts.
  *
@@ -110,6 +110,15 @@ addEventListener('message', async function (event) {
 })
 
 addEventListener('fetch', function (event) {
+  // Static assets must use native loading/cancellation, not MSW's response stream.
+  const url = new URL(event.request.url)
+  if (
+    url.origin !== self.location.origin ||
+    (url.pathname !== '/api' && !url.pathname.startsWith('/api/'))
+  ) {
+    return
+  }
+
   const requestInterceptedAt = Date.now()
 
   // Bypass navigation requests.

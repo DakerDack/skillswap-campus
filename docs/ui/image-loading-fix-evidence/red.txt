@@ -1,0 +1,40 @@
+
+
+
+
+Running 1 test using 1 worker
+
+
+[1/1] [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker
+  1) [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker ──────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      16 |     expect(response.status()).toBe(200);
+      17 |     expect(bytes).toBeGreaterThan(0);
+    > 18 |     expect(response.fromServiceWorker()).toBe(false);
+         |                                          ^
+      19 |   }
+      20 |
+      21 |   const apiResponse = page.waitForResponse(new URL('/api/listings', page.url()).href);
+        at D:\SkillSwap Campus\e2e\static-assets.spec.ts:18:42
+
+    Error Context: test-results\static-assets-静态图片和字体直接加载，只有同源-API-经过-Mock-Worker-installed-chrome\error-context.md
+
+
+  1 failed
+    [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker ───────
+[WebServer] (node:35564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:40132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:43384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
