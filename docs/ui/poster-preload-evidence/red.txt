@@ -1,0 +1,49 @@
+
+
+
+
+Running 1 test using 1 worker
+
+
+[1/1] [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 共享海报由文档预加载持有，发布页也完成真实图片请求
+  1) [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 共享海报由文档预加载持有，发布页也完成真实图片请求 ────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('head link[rel="preload"][as="image"][href="/creative/round-2/camera-cutout.png"]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('head link[rel="preload"][as="image"][href="/creative/round-2/camera-cutout.png"]') with timeout 5000ms
+      - waiting for locator('head link[rel="preload"][as="image"][href="/creative/round-2/camera-cutout.png"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+       7 |     const path = `/creative/round-2/${file}`;
+       8 |     const preload = page.locator(`head link[rel="preload"][as="image"][href="${path}"]`);
+    >  9 |     await expect(preload).toHaveCount(1);
+         |                           ^
+      10 |     await expect
+      11 |       .poll(() =>
+      12 |         page.evaluate((path) => {
+        at D:\SkillSwap Campus\e2e\static-assets.spec.ts:9:27
+
+    Error Context: test-results\static-assets-共享海报由文档预加载持有，发布页也完成真实图片请求-installed-chrome\error-context.md
+
+
+  1 failed
+    [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 共享海报由文档预加载持有，发布页也完成真实图片请求 ─────────────────
+[WebServer] (node:56252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:56208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:49752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

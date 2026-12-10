@@ -275,7 +275,7 @@
   transform: rotate(-8deg);
 }
 
-.creative-home-coding-photo > img {
+.creative-home-coding-photo img {
   display: block;
   width: 100%;
   height: calc(100% - 27px);
@@ -560,7 +560,7 @@
     padding: 5px 5px 0;
     transform: rotate(-7deg);
   }
-  .creative-home-coding-photo > img {
+  .creative-home-coding-photo img {
     height: calc(100% - 22px);
   }
   .creative-home-coding-photo > figcaption {

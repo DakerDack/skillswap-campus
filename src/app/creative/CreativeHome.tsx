@@ -4,6 +4,7 @@ import type { ApiResult, Listing } from '../../shared/contracts';
 import { useApi } from '../../shared/session';
 import { Feedback } from '../../shared/ui/Feedback';
 import { FlipSkill } from '../../shared/ui/creative/FlipSkill';
+import { PosterImage } from '../../shared/ui/creative/PosterImage';
 import './CreativeHome.css';
 
 function CampusCollage() {
@@ -23,19 +24,13 @@ function CampusCollage() {
         </figure>
       </div>
       <figure className="creative-home-coding-photo">
-        <img src="/creative/round-2/coding-desk.png" alt="" width="1448" height="1086" />
+        <PosterImage art="code" />
         <figcaption>
           <span>CODE / CREATE</span>
           <span>LEARN BY DOING ↗</span>
         </figcaption>
       </figure>
-      <img
-        className="creative-home-camera"
-        src="/creative/round-2/camera-cutout.png"
-        alt=""
-        width="1536"
-        height="1024"
-      />
+      <PosterImage art="photo" className="creative-home-camera" />
       <div className="creative-home-photo-label">
         A DIFFERENT
         <br />
