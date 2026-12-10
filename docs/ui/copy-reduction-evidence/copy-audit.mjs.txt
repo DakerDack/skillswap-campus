@@ -1,0 +1,46 @@
+import { chromium } from 'playwright';
+import { expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+const stage = process.argv[2] || 'before';
+const root = process.env.SKILLSWAP_RELEASE_URL || 'http://127.0.0.1:4194';
+const out = 'D:/SkillSwap Campus/artifacts/creative-edition/copy-reduction-2026-12-10';
+await fs.mkdir(out, { recursive: true });
+const browser = await chromium.launch({ channel: 'chrome', args: ['--no-proxy-server'] });
+const results = [], errors = [], failed = [];
+try {
+  for (const width of stage === 'before' ? [1440, 375] : [1440, 1280, 768, 375, 320]) {
+    const context = await browser.newContext({ viewport: { width, height: 1000 }, hasTouch: width <= 375, isMobile: width <= 375 });
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('requestfailed', r => failed.push({ url: r.url(), error: r.failure()?.errorText }));
+    for (const [name, path] of [['home', '/'], ['explore', '/explore'], ['publish', '/publish'], ['detail', '/listings/listing-photo'], ['profile', '/profile'], ['bookings', '/bookings']]) {
+      await page.goto(root + path);
+      await page.evaluate(() => document.fonts.ready);
+      if (['home', 'explore', 'profile'].includes(name)) await page.getByRole('article', { name: '校园摄影入门指导', exact: true }).waitFor();
+      if (name === 'detail') await page.getByRole('heading', { name: '校园摄影入门指导', exact: true }).waitFor();
+      if (name === 'bookings') await page.getByRole('link', { name: /查看详情/ }).first().waitFor();
+      await page.waitForLoadState('networkidle');
+      await page.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+      const data = await page.locator('main').evaluate(main => {
+        const text = main.innerText;
+        const small = [...main.querySelectorAll('*')].flatMap(el => {
+          if (el.children.length || !el.textContent.trim() || !el.getClientRects().length || el.closest('[aria-hidden="true"], select, option')) return [];
+          const css = getComputedStyle(el);
+          return parseFloat(css.fontSize) < 14 && css.visibility === 'visible' ? [{ text: el.textContent.trim(), size: css.fontSize }] : [];
+        });
+        return { text, characters: text.replace(/\s/g, '').length, small, height: main.getBoundingClientRect().height, scrollWidth: document.documentElement.scrollWidth };
+      });
+      expect(data.scrollWidth).toBeLessThanOrEqual(width);
+      if ([1440, 1280, 375].includes(width)) await page.screenshot({ path: `${out}/${stage}-${name}-${width}.png`, fullPage: true });
+      results.push({ name, width, ...data });
+    }
+    await context.close();
+  }
+  expect(errors).toEqual([]);
+  expect(failed).toEqual([]);
+} finally {
+  await browser.close();
+  await fs.writeFile(`${out}/${stage}-audit.json`, JSON.stringify({ root, results, errors, failed }, null, 2));
+}
+console.log(JSON.stringify(results.map(({ name, width, characters, small, height }) => ({ name, width, characters, small: small.length, height: Math.round(height) })), null, 2));

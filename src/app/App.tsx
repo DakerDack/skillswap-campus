@@ -116,7 +116,6 @@ export function App() {
               <span>
                 SKILLSWAP <i aria-hidden="true">//</i>
               </span>
-              <p>分享一点擅长，连接一次互助。</p>
             </div>
             <nav className="creative-footer-nav" aria-label="页脚导航">
               <Link to="/explore">
@@ -161,9 +160,7 @@ function Profile() {
     <div className="creative-profile">
       <header className="creative-profile-heading">
         <div>
-          <p className="creative-profile-kicker">PERSONAL SPACE / 我的校园互助</p>
           <h1>个人中心</h1>
-          <p className="creative-profile-lead">管理你的技能与求助，留住每一次分享。</p>
         </div>
         <span className="creative-profile-mark" aria-hidden="true">
           //

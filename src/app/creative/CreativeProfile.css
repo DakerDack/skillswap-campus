@@ -12,23 +12,11 @@
   padding-bottom: 26px;
   border-bottom: 2px solid var(--creative-ink);
 }
-.creative-profile-kicker {
-  margin: 0 0 16px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
 .creative-profile-heading h1 {
   margin: 0;
   font-size: clamp(34px, 4.6vw, 60px);
   line-height: 1.2;
   letter-spacing: -0.045em;
-}
-.creative-profile-lead {
-  margin: 14px 0 0;
-  color: #63594c;
-  font-size: 14px;
-  line-height: 1.8;
 }
 .creative-profile-mark {
   color: var(--creative-orange);
