@@ -5,8 +5,11 @@
 
 .creative-home-hero {
   position: relative;
-  min-height: 640px;
-  height: clamp(640px, 48vw, 670px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: clamp(640px, 48vw, 670px);
   isolation: isolate;
 }
 
@@ -77,10 +80,8 @@
 }
 
 .creative-home-copy {
-  position: absolute;
+  position: relative;
   z-index: 8;
-  left: 0;
-  bottom: 72px;
   width: 43%;
   min-width: 0;
 }
@@ -374,7 +375,6 @@
 @media (max-width: 1050px) {
   .creative-home-hero {
     min-height: 600px;
-    height: 600px;
   }
   .creative-home-title-block {
     width: 67%;
@@ -388,7 +388,6 @@
     letter-spacing: 0.05em;
   }
   .creative-home-copy {
-    bottom: 24px;
     width: 49%;
   }
   .creative-home-description > p {
@@ -442,6 +441,7 @@
     flex-direction: column;
     min-height: 0;
     height: auto;
+    gap: 0;
     padding-bottom: 5px;
   }
   .creative-home-title-block {
