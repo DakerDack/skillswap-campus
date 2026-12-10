@@ -1,0 +1,18 @@
+[
+  {
+    "file": "camera-cutout",
+    "originalBytes": 2572100,
+    "webpBytes": 481548,
+    "sameDimensions": true,
+    "alphaExactlyEqual": true,
+    "RGB_PSNR_dB": 43.92
+  },
+  {
+    "file": "coding-desk",
+    "originalBytes": 1966546,
+    "webpBytes": 183490,
+    "sameDimensions": true,
+    "alphaExactlyEqual": true,
+    "RGB_PSNR_dB": 45.27
+  }
+]

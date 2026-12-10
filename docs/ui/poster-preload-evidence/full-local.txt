@@ -1,0 +1,131 @@
+
+
+
+
+Running 109 tests using 2 workers
+
+
+
+[1/109] [installed-chrome] › e2e\booking.spec.ts:21:1 › 作者看到自己的帖子时没有预约申请区域
+[2/109] [installed-chrome] › e2e\booking.spec.ts:28:1 › 申请者可以创建预约并看到待处理状态
+[3/109] [installed-chrome] › e2e\booking.spec.ts:44:1 › 待处理预约按身份显示不同操作
+[4/109] [installed-chrome] › e2e\booking.spec.ts:57:1 › 作者接受后状态变为已接受且出现取消
+[5/109] [installed-chrome] › e2e\booking.spec.ts:67:1 › 作者拒绝后进入终态且没有操作按钮
+[6/109] [installed-chrome] › e2e\booking.spec.ts:77:1 › 申请者可以取消待处理预约
+[7/109] [installed-chrome] › e2e\booking.spec.ts:88:1 › 接受时段冲突时显示失败反馈且保持待处理
+[8/109] [installed-chrome] › e2e\booking.spec.ts:111:1 › 预约信息集中展示，offer 和 need 的角色附注与各自操作一致
+[9/109] [installed-chrome] › e2e\booking.spec.ts:153:1 › 不存在的预约显示错误
+[10/109] [installed-chrome] › e2e\booking.spec.ts:158:1 › 预约时间错误与输入框关联
+[11/109] [installed-chrome] › e2e\booking.spec.ts:172:1 › 预约操作控件触控高度不少于 44px
+[12/109] [installed-chrome] › e2e\booking.spec.ts:250:1 › 预约圆环控件保留窄屏键盘校验和减少动态行为
+[13/109] [installed-chrome] › e2e\booking.spec.ts:292:1 › 响应区重试保留预约事实，操作失败不重读，成功后同步父状态
+[14/109] [installed-chrome] › e2e\booking.spec.ts:337:3 › 响应区 FORBIDDEN 不提供重试或失效动作
+[15/109] [installed-chrome] › e2e\booking.spec.ts:337:3 › 响应区 NOT_FOUND 不提供重试或失效动作
+[16/109] [installed-chrome] › e2e\booking.spec.ts:347:1 › 响应区重试期间切换身份，迟到响应不恢复旧身份权限
+[17/109] [installed-chrome] › e2e\creative-a-pages.spec.ts:3:1 › A延伸页面在320/375px入口可触达，个人发布与C历史各自独立
+[18/109] [installed-chrome] › e2e\creative-a-pages.spec.ts:37:1 › 空白提交聚焦摘要，键盘错误链接进入对应字段且不发送POST
+[19/109] [installed-chrome] › e2e\creative-a-pages.spec.ts:60:1 › 编辑取消保留API原值并返焦，非作者详情仍挂载唯一B申请入口
+[20/109] [installed-chrome] › e2e\creative-a-pages.spec.ts:83:1 › 320px原生类型选择与圆形提交支持键盘发布need
+[21/109] [installed-chrome] › e2e\creative-booking-shell.spec.ts:3:1 › 预约两条现有路由在五种宽度共享品牌壳，入口可见且没有横向溢出
+[22/109] [installed-chrome] › e2e\creative-booking-shell.spec.ts:46:1 › 预约壳保留身份、键盘往返及深层刷新，主题匹配不扩散到未知路径
+[23/109] [installed-chrome] › e2e\creative-c-controls.spec.ts:3:1 › C方案按压只缩圆钮，文字与按钮不跳动，减少动态保留真实操作
+[24/109] [installed-chrome] › e2e\creative-content.spec.ts:28:1 › 真实新增多类别供需只出现一次，筛选后不补入无关记录
+[25/109] [installed-chrome] › e2e\creative-content.spec.ts:63:1 › 同一种类型也可自然排布两实卡与剩余列表，单条和空结果不造填充
+[26/109] [installed-chrome] › e2e\creative-content.spec.ts:88:1 › 编辑原摄影帖子为其他内容后，同ID卡片不保留旧配图和文案
+[27/109] [installed-chrome] › e2e\creative-controls.spec.ts:3:1 › 工具栏真实下拉选项和待应用反馈保持筛选边界，Escape不修改选择
+[28/109] [installed-chrome] › e2e\creative-controls.spec.ts:38:1 › 原生select回退保留键盘筛选，减少动态时控件无位移动画
+[29/109] [installed-chrome] › e2e\creative-feedback.spec.ts:38:1 › Creative反馈沿真实请求呈现加载、空结果和发布成功，保留原ARIA语义
+[30/109] [installed-chrome] › e2e\creative-feedback.spec.ts:81:1 › 320px减少动态时错误重试保留键盘操作、44px热区和真实请求结果
+[31/109] [installed-chrome] › e2e\creative-feedback.spec.ts:124:1 › Creative反馈在公共主题外仍可采用，默认Feedback外观不会被覆盖
+[32/109] [installed-chrome] › e2e\creative-feedback.spec.ts:156:1 › 圆环重试按压只缩动作标记，减少动态与键盘重试保留真实行为
+[33/109] [installed-chrome] › e2e\creative-layout.spec.ts:3:1 › 首页流程区仅链接到现有页面，发布与探索真实可操作且不复制帖子
+[34/109] [installed-chrome] › e2e\creative-layout.spec.ts:30:1 › 真实3D翻转中途详情入口保持在纸面上方且可点击
+[35/109] [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：375px首页与探索均加载两个真实种子的对应图像
+[36/109] [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：320px首页与探索均加载两个真实种子的对应图像
+[37/109] [installed-chrome] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片
+[38/109] [installed-chrome] › e2e\creative-themes.spec.ts:84:1 › 主题配图：同一新ID从摄影编辑为语言再到编程，首页和探索都不残留旧主题
+[39/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 1440px 无横向溢出且真实入口可用
+[40/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 1440px 无横向溢出且真实入口可用
+[41/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 1280px 无横向溢出且真实入口可用
+[42/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 1280px 无横向溢出且真实入口可用
+[43/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 768px 无横向溢出且真实入口可用
+[44/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 768px 无横向溢出且真实入口可用
+[45/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 375px 无横向溢出且真实入口可用
+[46/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 375px 无横向溢出且真实入口可用
+[47/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 / 在 320px 无横向溢出且真实入口可用
+[48/109] [installed-chrome] › e2e\creative.spec.ts:5:5 › Creative样板 /explore 在 320px 无横向溢出且真实入口可用
+[49/109] [installed-chrome] › e2e\creative.spec.ts:29:1 › Creative翻转可由键盘双向触发，详情入口始终可见
+[50/109] [installed-chrome] › e2e\creative.spec.ts:46:1 › Creative reduced-motion下取消3D过渡但翻转与筛选可用
+[51/109] [installed-chrome] › e2e\creative.spec.ts:63:1 › Creative触屏翻转可返回，首页CTA真实导航
+[52/109] [installed-chrome] › e2e\creative.spec.ts:83:1 › 两张实卡独立翻转且不重复索引，背面可直接进入真实详情
+[53/109] [installed-chrome] › e2e\fulfillment.spec.ts:53:3 › offer：实际需求者从预约列表完成互助并在个人中心回看评价
+[54/109] [installed-chrome] › e2e\fulfillment.spec.ts:53:3 › need：实际需求者从预约列表完成互助并在个人中心回看评价
+[55/109] [installed-chrome] › e2e\fulfillment.spec.ts:107:1 › 已评价预约直接显示原评价，缺少的预约显示找不到
+[56/109] [installed-chrome] › e2e\fulfillment.spec.ts:120:1 › 帖子读取失败可就地重试，预约信息和履约权限保持可用
+[57/109] [installed-chrome] › e2e\fulfillment.spec.ts:192:1 › 帖子下架后隐藏旧标题并保留预约，权限失败不提供重试
+[58/109] [installed-chrome] › e2e\fulfillment.spec.ts:207:1 › 评价校验拦截空值，网络错误保留草稿并允许重试一次
+[59/109] [installed-chrome] › e2e\fulfillment.spec.ts:268:1 › 列表筛选为空，切换身份后忽略前一个身份的延迟响应
+[60/109] [installed-chrome] › e2e\fulfillment.spec.ts:328:1 › 切换到无权限的身份后移除先前成功读取的预约详情
+[61/109] [installed-chrome] › e2e\listings.spec.ts:94:3 › A：真实发布 offer 后可在探索、详情和我的发布找到
+[62/109] [installed-chrome] › e2e\listings.spec.ts:94:3 › A：真实发布 need 后可在探索、详情和我的发布找到
+[63/109] [installed-chrome] › e2e\listings.spec.ts:122:1 › A：关键词、供需类型和精确分类可组合筛选，支持空结果及清空
+[64/109] [installed-chrome] › e2e\listings.spec.ts:147:1 › A：作者编辑、取消编辑、下架和重新上架均改变真实共享数据
+[65/109] [installed-chrome] › e2e\listings.spec.ts:196:1 › A：切换身份更新作者权限与我的发布，他人不能查看下架详情
+[66/109] [installed-chrome] › e2e\listings.spec.ts:233:1 › A：不存在的帖子可反馈与重试，未知页面保留公共404
+[67/109] [installed-chrome] › e2e\listings.spec.ts:243:1 › A：空白字段阻止提交并聚焦错误摘要，输入不丢失
+[68/109] [installed-chrome] › e2e\listings.spec.ts:264:1 › A：发布网络失败保留已填内容，可原表单重试成功
+[69/109] [installed-chrome] › e2e\listings.spec.ts:278:1 › A：编辑PATCH失败保留内容与原数据，原表单重试后保存
+[70/109] [installed-chrome] › e2e\listings.spec.ts:299:1 › A：下架PATCH失败保持已上架状态，重试后正确下架
+[71/109] [installed-chrome] › e2e\listings.spec.ts:313:1 › A：探索GET失败可以重试恢复真实列表
+[72/109] [installed-chrome] › e2e\listings.spec.ts:322:1 › A：评价GET失败不阻断帖子详情，可单独重试评价
+[73/109] [installed-chrome] › e2e\listings.spec.ts:335:1 › A：旧身份迟到的列表响应不会覆盖当前身份结果
+[74/109] [installed-chrome] › e2e\listings.spec.ts:348:1 › A：慢发布期间禁用表单并阻止重复提交，真实仓库仅新增一条
+[75/109] [installed-chrome] › e2e\listings.spec.ts:371:1 › A：切换身份后旧发布响应不能导航或清除新身份草稿
+[76/109] [installed-chrome] › e2e\listings.spec.ts:386:1 › A：切换身份后迟到的编辑响应不能恢复作者操作或成功提示
+[77/109] [installed-chrome] › e2e\listings.spec.ts:401:1 › A：窄屏可用键盘完成发布且页面无横向溢出
+[78/109] [installed-chrome] › e2e\local-fonts.spec.ts:3:1 › 字体服务不可用时页面与深层刷新正常，Creative保留本地品牌字体且不请求外部字体
+[79/109] [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 / 在 375px 常显两行，入口与身份选择不重叠
+[80/109] [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 /publish 在 375px 常显两行，入口与身份选择不重叠
+[81/109] [installed-chrome] › e2e\navigation.spec.ts:44:3 › 移动主导航 375px 可用Tab和Enter跨主题往返，无隐藏入口
+[82/109] [installed-chrome] › e2e\navigation.spec.ts:73:3 › 移动主导航 375px 触屏访问与详情回退后仍可操作
+[83/109] [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 / 在 320px 常显两行，入口与身份选择不重叠
+[84/109] [installed-chrome] › e2e\navigation.spec.ts:7:5 › 移动主导航 /publish 在 320px 常显两行，入口与身份选择不重叠
+[85/109] [installed-chrome] › e2e\navigation.spec.ts:44:3 › 移动主导航 320px 可用Tab和Enter跨主题往返，无隐藏入口
+[86/109] [installed-chrome] › e2e\navigation.spec.ts:73:3 › 移动主导航 320px 触屏访问与详情回退后仍可操作
+[87/109] [installed-chrome] › e2e\navigation.spec.ts:104:3 › 桌面主导航 1440px 保持原横向排列
+[88/109] [installed-chrome] › e2e\navigation.spec.ts:104:3 › 桌面主导航 1280px 保持原横向排列
+[89/109] [installed-chrome] › e2e\smoke.spec.ts:4:1 › 骨架：首页及主要路由可打开
+[90/109] [installed-chrome] › e2e\smoke.spec.ts:14:1 › 骨架：可切换演示身份
+[91/109] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/publish
+[92/109] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/listings/listing-photo
+[93/109] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/bookings
+[94/109] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/bookings/accepted-offer
+[95/109] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/profile
+[96/109] [installed-chrome] › e2e\smoke.spec.ts:29:3 › 公共路由可直接访问与刷新：/missing-page
+[97/109] [installed-chrome] › e2e\smoke.spec.ts:37:1 › 生产预览：MSW可写、站内导航保留数据、刷新恢复种子
+[98/109] [installed-chrome] › e2e\smoke.spec.ts:72:1 › 公共组合接缝：A详情挂载B申请、C详情挂载B响应
+[99/109] [installed-chrome] › e2e\smoke.spec.ts:131:3 › 业务流程 A：发布 → 申请 → 接受 → 确认完成 → 评价与历史
+[100/109] [installed-chrome] › e2e\smoke.spec.ts:131:3 › 业务流程 B：发布 → 申请 → 接受 → 确认完成 → 评价与历史
+[101/109] [installed-chrome] › e2e\smoke.spec.ts:186:1 › 业务冲突：提供者已有重叠预约时保持待处理并显示反馈
+[102/109] [installed-chrome] › e2e\smoke.spec.ts:203:3 › 预约接缝：拒绝预约后详情更新为已拒绝
+[103/109] [installed-chrome] › e2e\smoke.spec.ts:203:3 › 预约接缝：取消预约后详情更新为已取消
+[104/109] [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 共享海报选择轻量格式并保留原图回退、尺寸与透明度布局
+[105/109] [installed-chrome] › e2e\static-assets.spec.ts:28:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker
+[106/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:18:1 › CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock
+[107/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:68:1 › 冷暖缓存下整页 goto、reload 与深链均保留 Worker 并返回真实 Mock JSON
+[108/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:102:1 › 稳定 Worker 不改变 SPA 数据保留与整页刷新恢复种子的契约
+[109/109] [installed-chrome] › e2e\worker-lifecycle.spec.ts:143:1 › 已有官方旧 Worker 注册可迁移到稳定 Worker，深链与再次刷新正常
+  109 passed (43.1s)
+[WebServer] (node:13316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:49220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:30112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
