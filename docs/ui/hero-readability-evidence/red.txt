@@ -1,0 +1,42 @@
+
+[WebServer] (node:38340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:59832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+
+(node:34584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] [installed-chrome] › e2e\hero-readability.spec.ts:3:1 › 首页主文案与展示标题保持阅读间距，放大文字后仍不遮挡入口或下一区块
+  1) [installed-chrome] › e2e\hero-readability.spec.ts:3:1 › 首页主文案与展示标题保持阅读间距，放大文字后仍不遮挡入口或下一区块 ─────
+
+    Error: 1920px enlarged=false
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 24
+    Received:    -11.5
+
+      18 |       const market = (await page.locator('.home-market').boundingBox())!;
+      19 |       // Anton 的字形超出紧行高盒子，额外保留 24px，不能只比较元素是否相交。
+    > 20 |       expect(copy.y - title.y - title.height, `${width}px enlarged=${enlarged}`).toBeGreaterThanOrEqual(24);
+         |                                                                                  ^
+      21 |       expect(copy.y + copy.height).toBeLessThanOrEqual(hero.y + hero.height);
+      22 |       expect(hero.y + hero.height).toBeLessThanOrEqual(market.y);
+      23 |       for (const link of await page.locator('.creative-home-actions a').all()) {
+        at D:\SkillSwap Campus\e2e\hero-readability.spec.ts:20:82
+
+    Error Context: artifacts\creative-edition\hero-readability-2026-12-10\red-browser\hero-readability-首页主文案与展示标题保持阅读间距，放大文字后仍不遮挡入口或下一区块-installed-chrome\error-context.md
+
+
+  1 failed
+    [installed-chrome] › e2e\hero-readability.spec.ts:3:1 › 首页主文案与展示标题保持阅读间距，放大文字后仍不遮挡入口或下一区块 ──────

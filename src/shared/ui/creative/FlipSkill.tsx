@@ -82,15 +82,8 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
                     <i />
                   </span>
                 )}
-                {art !== 'type' && (
-                  <span className="creative-flip-stamp" aria-hidden="true">
-                    CAMPUS
-                    <br />
-                    SKILL EXCHANGE
-                  </span>
-                )}
                 <span className="creative-flip-front-bottom">
-                  {art === 'type' ? listing.category : `编辑配图 / ${listing.category}`}
+                  <span>{art !== 'type' && '编辑配图'}</span>
                   <span className="creative-flip-cue" aria-hidden="true">
                     翻面了解 <span className="creative-flip-cue-icon">↻</span>
                   </span>
@@ -98,7 +91,6 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
               </span>
               <span className="creative-flip-back" aria-hidden={!flipped}>
                 {faceHeading}
-                <span className="creative-flip-back-label">THE OTHER SIDE / 互助说明</span>
                 <span className="creative-flip-description" id={descriptionId}>
                   {listing.description}
                 </span>
@@ -117,7 +109,6 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
       <div className="creative-flip-footer">
         <span>
           <strong>{author}</strong>
-          <small>点击 / 触屏 / Enter 翻面</small>
         </span>
         <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
           查看详情 <span aria-hidden="true">↗</span>

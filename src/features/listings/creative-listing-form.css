@@ -33,14 +33,6 @@
   border-radius: 50%;
   font: 18px/1 var(--font-display);
 }
-.creative-form-kicker,
-.creative-form-kind-note > span {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-}
 .creative-form-legend strong {
   display: block;
   margin-top: 5px;
@@ -49,7 +41,7 @@
 }
 .creative-form-kind {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-column: 1 / -1;
   align-items: center;
   gap: 20px;
@@ -58,25 +50,26 @@
   background: #eee6d9;
   color: var(--creative-ink);
 }
-.creative-form-kind-note p {
-  margin: 8px 0 0;
-  color: #615747;
-  font-size: 13px;
-  line-height: 1.6;
-}
 .creative-form-kind-value {
   margin: 0;
   padding-left: 14px;
   border-left: 2px solid var(--creative-orange);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.8;
 }
 .creative-listing-form .listings-field {
   gap: 9px;
   color: var(--creative-ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
+}
+.creative-form-kind-hint {
+  margin: 0;
+  color: #615747;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 .creative-listing-form .listings-field label {
   line-height: 1.5;
@@ -179,14 +172,6 @@
   background: #eee8dd;
   color: #756a59;
   cursor: wait;
-}
-.creative-listing-form .creative-form-footnote {
-  margin: 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--creative-orange);
-  color: #6b604e;
-  font-size: 12px;
-  line-height: 1.7;
 }
 @media (max-width: 650px) {
   .creative-preview .creative-listing-form {

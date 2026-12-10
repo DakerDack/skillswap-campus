@@ -115,17 +115,10 @@ export function ListingForm({
             01
           </span>
           <span>
-            <span className="creative-form-kicker" aria-hidden="true">
-              THE EXCHANGE NOTE
-            </span>
             <strong>{initial ? '编辑帖子内容' : '填写帖子内容'}</strong>
           </span>
         </legend>
         <div className="creative-form-kind">
-          <div className="creative-form-kind-note">
-            <span aria-hidden="true">TYPE OF EXCHANGE</span>
-            <p>{initial ? '这份帖子的互助方向' : '先确定这次互助的方向。'}</p>
-          </div>
           {initial ? (
             <p className="creative-form-kind-value">
               帖子类型：{values.kind === 'offer' ? '提供技能' : '寻求帮助'}（发布后不可更改）
@@ -135,6 +128,7 @@ export function ListingForm({
               <label htmlFor={`${id}-kind`}>帖子类型</label>
               <select
                 id={`${id}-kind`}
+                aria-describedby={`${id}-kind-hint`}
                 value={values.kind}
                 onChange={(event) =>
                   setValues({ ...values, kind: event.target.value as ListingKind })
@@ -143,6 +137,9 @@ export function ListingForm({
                 <option value="offer">提供技能</option>
                 <option value="need">寻求帮助</option>
               </select>
+              <p className="creative-form-kind-hint" id={`${id}-kind-hint`}>
+                发布后不可更改
+              </p>
             </div>
           )}
         </div>
@@ -202,9 +199,6 @@ export function ListingForm({
           )}
         </div>
       </fieldset>
-      <p className="listings-lead creative-form-footnote">
-        演示数据在当前标签页内共享，刷新后恢复初始数据。
-      </p>
     </form>
   );
 }

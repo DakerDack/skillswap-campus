@@ -105,12 +105,10 @@ function ListingsResults({
         <div className="creative-explore-content">
           <div className="creative-results-caption">
             <div className="creative-results-summary">
-              <span>ON THE BOARD</span>
               <p>
                 共 <strong>{result.data.length}</strong> 条上架帖子
               </p>
             </div>
-            <span>翻到另一面，了解彼此的需要 ↻</span>
           </div>
           <div className="creative-feature-grid" data-count={featured.length}>
             {featured.map((listing, index) => (
@@ -138,7 +136,7 @@ function ListingsResults({
                       <h3>{listing.title}</h3>
                       <p>{listing.description}</p>
                       <span>
-                        {listing.category} / {nickname(listing.ownerId)} · 已上架
+                        {listing.category} / {nickname(listing.ownerId)}
                       </span>
                     </div>
                     <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
@@ -183,22 +181,12 @@ export function ExplorePage() {
     <section className="listings creative-explore" aria-label="探索技能">
       <header className="listings-heading">
         <div>
-          <span className="creative-explore-kicker">THE CAMPUS MARKET / 校园技能集市</span>
           <h2 className="creative-explore-title" aria-label="探索技能">
             <span>EXPLORE</span>
             <em>SKILLS.</em>
           </h2>
-          <p className="listings-lead">探索技能，寻找需求。你的下一次互助，从这里开始。</p>
         </div>
         <div className="creative-explore-note">
-          <span className="creative-explore-star" aria-hidden="true">
-            ✳
-          </span>
-          <p>
-            EVERY SKILL
-            <br />
-            HAS ANOTHER SIDE.
-          </p>
           <Link className="creative-action is-publish" to="/publish">
             <span className="creative-action-label">发布技能或需求</span>
             <span className="creative-action-icon" aria-hidden="true">
@@ -208,13 +196,6 @@ export function ExplorePage() {
         </div>
       </header>
       <form className="listings-filters" aria-label="筛选帖子" onSubmit={apply}>
-        <div className="creative-filter-heading">
-          <div>
-            <span>FIND YOUR NEXT EXCHANGE</span>
-            <h3>筛选供需</h3>
-          </div>
-          <p>按关键词、供需类型或分类查找</p>
-        </div>
         <div className="creative-filter-controls">
           <label className="listings-field creative-filter-search">
             关键词
@@ -283,7 +264,6 @@ export function ExplorePage() {
             {filters.category && <span>分类 / {filters.category}</span>}
             {filters.query && <span>关键词 / {filters.query}</span>}
           </div>
-          {pending && <span className="creative-filter-pending-note">点击应用，更新下方结果</span>}
         </div>
       </form>
       <ListingsResults
@@ -310,9 +290,6 @@ export function PublishPage() {
             POST A <em>POSSIBILITY.</em>
           </p>
           <h2>发布技能或需求</h2>
-          <p className="listings-lead">
-            写清你能提供什么，或需要怎样的帮助。当前身份：{nickname(activeUserId)}
-          </p>
         </div>
         <Link className="creative-detail-link" to="/explore">
           返回探索 <span aria-hidden="true">↗</span>
@@ -330,24 +307,6 @@ export function PublishPage() {
             }
           />
         </div>
-        <aside className="creative-publish-guide" aria-label="填写提示">
-          <span className="creative-listing-eyebrow">A GOOD PLACE TO START</span>
-          <h3>把事情，说具体。</h3>
-          <ol>
-            <li>
-              <h4>先写清想做的事</h4>
-              <p>标题写明你能分享的技能，或想解决的问题，让同学一眼看懂。</p>
-            </li>
-            <li>
-              <h4>再给出一点线索</h4>
-              <p>分类简洁准确。详细说明适合谁、已有基础，以及希望获得怎样的帮助。</p>
-            </li>
-            <li>
-              <h4>发布之后，仍可调整</h4>
-              <p>你可以编辑内容、上架或下架。帖子类型发布后不可更改。</p>
-            </li>
-          </ol>
-        </aside>
       </div>
     </section>
   );
@@ -578,9 +537,6 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
             )}
             <section className="listing-reviews creative-listing-reviews" aria-label="帖子评价">
               <header className="creative-listing-reviews-heading">
-                <span className="creative-listing-section-label" aria-hidden="true">
-                  02 / FROM THE CAMPUS
-                </span>
                 <h3>同学评价</h3>
               </header>
               {!reviews ? (
@@ -624,7 +580,6 @@ export function MyListingsPanel() {
             YOUR <em>BOARD.</em>
           </p>
           <h2>我的发布</h2>
-          <p className="listings-lead">{nickname(activeUserId)}的技能与求助，包含已下架帖子。</p>
         </div>
         <Link className="creative-action is-primary" to="/publish">
           <span className="creative-action-label">发布技能或需求</span>

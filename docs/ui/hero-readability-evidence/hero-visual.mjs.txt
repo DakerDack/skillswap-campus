@@ -1,0 +1,40 @@
+import { chromium } from 'playwright';
+import { expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+const root = process.env.SKILLSWAP_RELEASE_URL || 'http://127.0.0.1:4194';
+const stage = process.argv[2] || 'local';
+const out = 'artifacts/creative-edition/hero-readability-2026-12-10';
+const browser = await chromium.launch({ channel: 'chrome', args: ['--no-proxy-server'] });
+const records = [], errors = [];
+try {
+  for (const width of [1920, 1440, 1280, 768, 375, 320]) {
+    const page = await browser.newPage({ viewport: { width, height: 1000 }, isMobile: width <= 375, hasTouch: width <= 375 });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    await page.goto(root);
+    await page.getByRole('article', { name: '校园摄影入门指导', exact: true }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    await page.waitForLoadState('networkidle');
+    const title = await page.locator('.creative-home-title').boundingBox();
+    const copy = await page.locator('.creative-home-copy').boundingBox();
+    const hero = await page.locator('.creative-home-hero').boundingBox();
+    const gap = copy.y - title.y - title.height;
+    expect(gap).toBeGreaterThanOrEqual(24);
+    expect(copy.y + copy.height).toBeLessThanOrEqual(hero.y + hero.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.screenshot({ path: `${out}/${stage}-home-${width}.png`, fullPage: true });
+    await page.locator('.creative-home-hero').screenshot({ path: `${out}/${stage}-hero-${width}.png` });
+    if (width >= 1280) {
+      const swap = await page.locator('.creative-home-title > span:last-child').boundingBox();
+      await page.screenshot({ path: `${out}/${stage}-copy-detail-${width}.png`, clip: { x: hero.x, y: swap.y, width: copy.width, height: copy.y + copy.height - swap.y + 8 } });
+    }
+    records.push({ width, title, copy, hero, gap });
+    await page.close();
+  }
+  expect(errors).toEqual([]);
+} finally {
+  await browser.close();
+  await fs.writeFile(`${out}/${stage}-visual.json`, JSON.stringify({ root, records, errors }, null, 2));
+}
+console.log(JSON.stringify({ root, records: records.map(({width,gap}) => ({width,gap})), errors }, null, 2));

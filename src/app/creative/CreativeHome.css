@@ -5,8 +5,11 @@
 
 .creative-home-hero {
   position: relative;
-  min-height: 640px;
-  height: clamp(640px, 48vw, 670px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: clamp(640px, 48vw, 670px);
   isolation: isolate;
 }
 
@@ -23,6 +26,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 21px;
+  min-height: 15px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -76,10 +80,8 @@
 }
 
 .creative-home-copy {
-  position: absolute;
+  position: relative;
   z-index: 8;
-  left: 0;
-  bottom: 23px;
   width: 43%;
   min-width: 0;
 }
@@ -90,15 +92,6 @@
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: -0.035em;
-}
-
-.creative-home-description > span {
-  display: block;
-  margin-top: 8px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  line-height: 1.5;
 }
 
 .creative-home-actions {
@@ -152,19 +145,6 @@
 .home-market a:focus-visible {
   outline: 3px solid var(--creative-ink, #151515);
   outline-offset: 5px;
-}
-
-.creative-home-footnote {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin: 12px 0 0;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-.creative-home-footnote > span {
-  color: #66615a;
 }
 
 .creative-home-collage {
@@ -294,12 +274,6 @@
   line-height: 1;
 }
 
-.creative-home-coding-photo figcaption > span:last-child {
-  font-family: inherit;
-  font-size: 8px;
-  letter-spacing: 0.06em;
-}
-
 .creative-home-camera {
   position: absolute;
   z-index: 5;
@@ -401,7 +375,6 @@
 @media (max-width: 1050px) {
   .creative-home-hero {
     min-height: 600px;
-    height: 600px;
   }
   .creative-home-title-block {
     width: 67%;
@@ -415,14 +388,10 @@
     letter-spacing: 0.05em;
   }
   .creative-home-copy {
-    bottom: 24px;
     width: 49%;
   }
   .creative-home-description > p {
     font-size: 19px;
-  }
-  .creative-home-description > span {
-    font-size: 8px;
   }
   .creative-home-actions {
     gap: 10px;
@@ -472,6 +441,7 @@
     flex-direction: column;
     min-height: 0;
     height: auto;
+    gap: 0;
     padding-bottom: 5px;
   }
   .creative-home-title-block {
@@ -515,10 +485,6 @@
     min-height: 52px;
     padding: 11px 15px;
     font-size: 15px;
-  }
-  .creative-home-footnote {
-    margin-top: 12px;
-    font-size: 10px;
   }
   .creative-home-collage {
     position: relative;
@@ -567,9 +533,6 @@
     height: 22px;
     font-size: 10px;
   }
-  .creative-home-coding-photo figcaption > span:last-child {
-    font-size: 5px;
-  }
   .creative-home-camera {
     left: 47%;
     bottom: 7%;
@@ -600,9 +563,6 @@
   }
   .creative-home-hand-note {
     font-size: 12px;
-  }
-  .creative-home-coding-photo figcaption > span:last-child {
-    display: none;
   }
 }
 
@@ -651,13 +611,6 @@
 .home-market-title-copy {
   grid-column: span 8;
   min-width: 0;
-}
-.home-market-eyebrow {
-  margin: 0 0 9px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
 }
 .home-market-heading h2,
 .home-steps-heading h2 {
@@ -713,16 +666,6 @@
   margin: 0;
   transform: none;
 }
-.home-market-caption {
-  display: flex;
-  align-items: center;
-  min-height: 24px;
-  margin: 0;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-}
 .home-market .creative-flip .creative-flip-stage {
   height: 360px;
 }
@@ -763,14 +706,6 @@
   line-height: 1.4;
   letter-spacing: -0.035em;
 }
-.home-steps-list p {
-  max-width: 27em;
-  margin: 0 0 14px;
-  color: #514c45;
-  font-size: 15px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
 .home-steps-link {
   display: inline-flex;
   align-items: center;
@@ -790,13 +725,6 @@
 .home-steps-link:focus-visible {
   outline: 3px solid var(--creative-ink, #151515);
   outline-offset: 5px;
-}
-.home-steps-boundary {
-  grid-column: 1 / -1;
-  margin: 12px 0 0;
-  color: #66615a;
-  font-size: 12px;
-  line-height: 1.7;
 }
 @media (max-width: 1050px) {
   .home-market,
@@ -838,10 +766,6 @@
     padding-top: 0;
     font-size: 12px;
   }
-  .home-market-edition br,
-  .home-steps-edition br {
-    display: none;
-  }
   .home-market-title-copy,
   .home-steps-heading h2 {
     grid-column: 1 / -1;
@@ -860,10 +784,6 @@
   }
   .home-market-card {
     grid-column: 1 / -1;
-  }
-  .home-market-caption {
-    min-height: 22px;
-    font-size: 9px;
   }
   .home-market .creative-flip .creative-flip-stage {
     height: 330px;
@@ -893,20 +813,11 @@
     margin: 0;
     font-size: 22px;
   }
-  .home-steps-list p {
-    grid-column: 2;
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.65;
-  }
   .home-steps-link {
     grid-column: 2;
     justify-self: start;
     margin-top: 0;
     font-size: 13px;
     gap: 14px;
-  }
-  .home-steps-boundary {
-    margin-top: 10px;
   }
 }
