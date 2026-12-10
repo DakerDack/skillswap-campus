@@ -1,0 +1,31 @@
+
+
+
+
+Running 9 tests using 2 workers
+
+
+
+[1/9] [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：375px首页与探索均加载两个真实种子的对应图像
+[2/9] [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：320px首页与探索均加载两个真实种子的对应图像
+[3/9] [installed-chrome] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片
+[4/9] [installed-chrome] › e2e\creative-themes.spec.ts:84:1 › 主题配图：同一新ID从摄影编辑为语言再到编程，首页和探索都不残留旧主题
+[5/9] [installed-chrome] › e2e\static-assets.spec.ts:4:1 › 静态图片和字体直接加载，只有同源 API 经过 Mock Worker
+[6/9] [installed-chrome] › e2e\worker-lifecycle.spec.ts:18:1 › CLIENT_CLOSED 后 registration 可更新，空闲 bypass，刷新重新启用真实 Mock
+[7/9] [installed-chrome] › e2e\worker-lifecycle.spec.ts:68:1 › 冷暖缓存下整页 goto、reload 与深链均保留 Worker 并返回真实 Mock JSON
+[8/9] [installed-chrome] › e2e\worker-lifecycle.spec.ts:102:1 › 稳定 Worker 不改变 SPA 数据保留与整页刷新恢复种子的契约
+[9/9] [installed-chrome] › e2e\worker-lifecycle.spec.ts:143:1 › 已有官方旧 Worker 注册可迁移到稳定 Worker，深链与再次刷新正常
+  9 passed (13.1s)
+[WebServer] (node:45624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:46060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:45020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

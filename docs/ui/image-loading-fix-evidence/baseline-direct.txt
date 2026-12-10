@@ -1,0 +1,16 @@
+
+Running 3 tests using 1 worker
+
+
+[1/3] [chromium] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片
+
+[2/3] [chromium] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片
+
+[3/3] [chromium] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片
+  3 passed (18.1s)
+(node:20392) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
