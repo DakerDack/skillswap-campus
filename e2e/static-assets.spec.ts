@@ -1,6 +1,24 @@
 import { expect } from '@playwright/test';
 import { test } from './online-fixtures';
 
+test('共享海报由文档预加载持有，发布页也完成真实图片请求', async ({ page }) => {
+  await page.goto('/publish');
+  for (const file of ['camera-cutout.png', 'coding-desk.png']) {
+    const path = `/creative/round-2/${file}`;
+    const preload = page.locator(`head link[rel="preload"][as="image"][href="${path}"]`);
+    await expect(preload).toHaveCount(1);
+    await expect
+      .poll(() =>
+        page.evaluate((path) => {
+          return performance
+            .getEntriesByName(new URL(path, location.href).href)
+            .some((entry) => (entry as PerformanceResourceTiming).initiatorType === 'link');
+        }, path),
+      )
+      .toBe(true);
+  }
+});
+
 test('静态图片和字体直接加载，只有同源 API 经过 Mock Worker', async ({ page }) => {
   await page.goto('/publish');
   await expect(page.getByRole('form', { name: '帖子表单' })).toBeVisible();
