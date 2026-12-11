@@ -11,8 +11,8 @@
 
 ```powershell
 npm.cmd run check
-$env:PLAYWRIGHT_JSON_OUTPUT_NAME='artifacts/creative-edition/explore-experience-2026-12-11/full-final-results.json'
-npx.cmd playwright test --config node_modules/.cache/image-fix-local.config.mjs --output=artifacts/creative-edition/explore-experience-2026-12-11/full-final-browser --reporter=line,json
+$env:PLAYWRIGHT_JSON_OUTPUT_NAME='D:/SkillSwap Campus/artifacts/creative-edition/explore-experience-2026-12-11/regression-final-results.json'
+npx.cmd playwright test --config node_modules/.cache/image-fix-local.config.mjs --output=artifacts/creative-edition/explore-experience-2026-12-11/regression-final-browser --reporter=line,json
 npx.cmd playwright test --config node_modules/.cache/image-fix-local.config.mjs e2e/explore-experience.spec.ts --grep 筛选网址 --repeat-each=15 --reporter=line
 node node_modules/.cache/explore-visual.mjs final
 node node_modules/.cache/explore-details.mjs final

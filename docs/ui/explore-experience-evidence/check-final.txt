@@ -27,8 +27,8 @@ All matched files use Prettier code style!
 
  Test Files  7 passed (7)
       Tests  89 passed (89)
-   Start at  15:50:24
-   Duration  711ms (import 62%, worker 14%, tests 13%, transform 10%)
+   Start at  15:57:35
+   Duration  750ms (import 65%, worker 15%, tests 13%, transform 7%)
 
  % Coverage report from v8
 --------------|---------|----------|---------|---------|-------------------
@@ -57,9 +57,9 @@ transforming...
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.63 kB │ gzip:   0.39 kB
-dist/assets/index-C4wW1kfz.css   77.03 kB │ gzip:  14.58 kB
-dist/assets/index-DN2M0BUZ.js   561.42 kB │ gzip: 182.69 kB
-✓ built in 1.14s
+dist/assets/index-B966BrHv.css   77.03 kB │ gzip:  14.58 kB
+dist/assets/index-DgGfpSNB.js   561.42 kB │ gzip: 182.69 kB
+✓ built in 1.18s
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
