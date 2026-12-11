@@ -1,3 +1,4 @@
+import { fillCategory } from './category-helpers';
 import { expect, test } from '@playwright/test';
 
 test('A延伸页面在320/375px入口可触达，个人发布与C历史各自独立', async ({ page }) => {
@@ -91,7 +92,7 @@ test('320px原生类型选择与圆形提交支持键盘发布need', async ({ pa
   await page.keyboard.press('Enter');
   await expect(kind).toHaveValue('need');
   await form.getByLabel(/^标题/).fill('窄屏键盘口语互助');
-  await form.getByLabel(/^分类/).fill('语言');
+  await fillCategory(form, '语言');
   const description = form.getByLabel(/^详细说明/);
   await description.fill('通过真实表单检查窄屏键盘操作。');
   await description.press('Tab');

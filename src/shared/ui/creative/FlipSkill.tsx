@@ -1,28 +1,22 @@
-import { useId, useState } from 'react';
+import { useId, useState, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 import type { Listing } from '../../contracts';
 import { DEMO_USERS } from '../../mocks/seed';
 import { PosterImage } from './PosterImage';
+import { listingArtwork } from './artwork';
+export { listingArtwork } from './artwork';
 import './FlipSkill.css';
 
-export function listingArtwork(listing: Listing) {
-  const category = listing.category.trim().toLowerCase();
-  // 自由分类不猜测；题名须与类别相符才用具象配图，编辑后不沿用旧主题。
-  if (
-    ['摄影', 'photography'].includes(category) &&
-    /摄影|拍摄|相机|构图|镜头|photo/i.test(listing.title)
-  )
-    return 'photo';
-  if (
-    ['编程', 'coding', 'programming'].includes(category) &&
-    /编程|代码|程序|python|java|typescript|c\+\+|c#|coding/i.test(listing.title)
-  )
-    return 'code';
-  return 'type';
-}
-
 /** 翻转的是一条真实帖子；图片仅是编辑配图，不是上传字段。 */
-export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: number }) {
+export function FlipSkill({
+  listing,
+  index = 1,
+  detailLinkProps,
+}: {
+  listing: Listing;
+  index?: number;
+  detailLinkProps?: Pick<ComponentProps<typeof Link>, 'id' | 'state' | 'onClick'>;
+}) {
   const [flipped, setFlipped] = useState(false);
   const descriptionId = useId();
   const art = listingArtwork(listing);
@@ -65,7 +59,10 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
             <span className="creative-flip-plane">
               <span className="creative-flip-front" aria-hidden={flipped}>
                 {faceHeading}
-                <span className="creative-flip-display" aria-hidden="true">
+                <span
+                  className={`creative-flip-display${!['photo', 'code', 'type'].includes(art) ? ' creative-flip-theme-display' : ''}`}
+                  aria-hidden="true"
+                >
                   {art === 'photo'
                     ? 'A NEW\nFOCUS.'
                     : art === 'code'
@@ -76,6 +73,8 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
                   <PosterImage art="photo" className="creative-flip-camera" />
                 ) : art === 'code' ? (
                   <PosterImage art="code" className="creative-flip-code" />
+                ) : art !== 'type' ? (
+                  <PosterImage art={art} className="creative-flip-theme-image" />
                 ) : (
                   <span className="creative-flip-generic" aria-hidden="true">
                     <i />
@@ -110,7 +109,7 @@ export function FlipSkill({ listing, index = 1 }: { listing: Listing; index?: nu
         <span>
           <strong>{author}</strong>
         </span>
-        <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
+        <Link {...detailLinkProps} className="creative-detail-link" to={`/listings/${listing.id}`}>
           查看详情 <span aria-hidden="true">↗</span>
         </Link>
       </div>

@@ -111,7 +111,7 @@
   background: #fffaf1;
   box-shadow: 0 0 0 3px #f5793b26;
 }
-.creative-listing-form .listings-field :is(input, textarea)[aria-invalid='true'] {
+.creative-listing-form .listings-field :is(input, select, textarea)[aria-invalid='true'] {
   border-color: #a03627;
   background: #fff5ee;
 }

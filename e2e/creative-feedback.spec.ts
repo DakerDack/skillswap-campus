@@ -1,3 +1,4 @@
+import { fillCategory } from './category-helpers';
 import { expect, test, type Page } from '@playwright/test';
 
 type FeedbackControlWindow = Window & {
@@ -67,7 +68,7 @@ test('Creative反馈沿真实请求呈现加载、空结果和发布成功，保
     .click();
   const form = page.getByRole('form', { name: '帖子表单' });
   await form.getByLabel(/^标题/).fill('反馈状态的真实互助');
-  await form.getByLabel(/^分类/).fill('学习');
+  await fillCategory(form, '学习');
   await form.getByLabel(/^详细说明/).fill('通过现有 API 发布，确认成功反馈来自真实保存。');
   await form.getByRole('button', { name: '发布帖子', exact: true }).click();
   await expect(
@@ -85,7 +86,7 @@ test('320px减少动态时错误重试保留键盘操作、44px热区和真实�
   await page.goto('/publish');
   const form = page.getByRole('form', { name: '帖子表单' });
   await form.getByLabel(/^标题/).fill('键盘重试只创建一条');
-  await form.getByLabel(/^分类/).fill('学习');
+  await fillCategory(form, '学习');
   await form.getByLabel(/^详细说明/).fill('第一次请求失败，保留输入后由重试按钮提交。');
   await form.getByRole('button', { name: '发布帖子', exact: true }).click();
   const error = form.locator('.creative-feedback > .feedback-message--error');

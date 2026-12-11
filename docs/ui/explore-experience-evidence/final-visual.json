@@ -1,0 +1,46 @@
+{
+  "root": "http://127.0.0.1:4194",
+  "records": [
+    {
+      "width": 1440,
+      "count": 20,
+      "musicCount": 2,
+      "flip": true,
+      "detailReturn": true,
+      "url": "http://127.0.0.1:4194/explore?category=%E9%9F%B3%E4%B9%90"
+    },
+    {
+      "width": 1280,
+      "count": 20,
+      "musicCount": 2,
+      "flip": true,
+      "detailReturn": true,
+      "url": "http://127.0.0.1:4194/explore?category=%E9%9F%B3%E4%B9%90"
+    },
+    {
+      "width": 768,
+      "count": 20,
+      "musicCount": 2,
+      "flip": true,
+      "detailReturn": true,
+      "url": "http://127.0.0.1:4194/explore?category=%E9%9F%B3%E4%B9%90"
+    },
+    {
+      "width": 375,
+      "count": 20,
+      "musicCount": 2,
+      "flip": true,
+      "detailReturn": true,
+      "url": "http://127.0.0.1:4194/explore?category=%E9%9F%B3%E4%B9%90"
+    },
+    {
+      "width": 320,
+      "count": 20,
+      "musicCount": 2,
+      "flip": true,
+      "detailReturn": true,
+      "url": "http://127.0.0.1:4194/explore?category=%E9%9F%B3%E4%B9%90"
+    }
+  ],
+  "errors": []
+}
