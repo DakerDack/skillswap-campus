@@ -50,7 +50,7 @@ test('Creative反馈沿真实请求呈现加载、空结果和发布成功，保
     if (!release) throw new Error('Expected the real listing response to be held');
     release();
   });
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await expect(loading).toHaveCount(0);
 
   const filters = page.getByRole('form', { name: '筛选帖子' });

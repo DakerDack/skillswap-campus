@@ -102,23 +102,24 @@ test('主题配图：同一新ID从摄影编辑为语言再到编程，首页和
   const id: string = created.data.id;
   expect(['listing-photo', 'listing-python']).not.toContain(id);
 
-  // 通过真实API下架原种子，保证首页的两个展示位置可以呈现这条新ID。
-  const hidden = await page.evaluate(async () => {
+  // 通过真实API下架全部预置帖子，保证首页的两个展示位置可以呈现这条新ID。
+  const hidden = await page.evaluate(async (createdId) => {
+    const listings = await (
+      await fetch('/api/listings', { headers: { 'X-Demo-User': 'demo-a' } })
+    ).json();
     const results = [];
-    for (const [listingId, actorId] of [
-      ['listing-photo', 'demo-a'],
-      ['listing-python', 'demo-b'],
-    ]) {
-      const response = await fetch(`/api/listings/${listingId}`, {
+    for (const listing of listings.data) {
+      if (listing.id === createdId) continue;
+      const response = await fetch(`/api/listings/${listing.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'X-Demo-User': actorId },
+        headers: { 'Content-Type': 'application/json', 'X-Demo-User': listing.ownerId },
         body: JSON.stringify({ active: false }),
       });
       results.push(await response.json());
     }
     return results;
-  });
-  expect(hidden.map((result) => result.ok)).toEqual([true, true]);
+  }, id);
+  expect(hidden.map((result) => result.ok)).toEqual(Array(20).fill(true));
 
   let currentTitle = '摄影构图交流';
   for (const entry of [

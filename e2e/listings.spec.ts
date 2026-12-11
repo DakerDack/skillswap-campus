@@ -122,7 +122,7 @@ for (const [kind, label, title] of [
 test('A：关键词、供需类型和精确分类可组合筛选，支持空结果及清空', async ({ page }) => {
   await page.goto('/explore');
   const filters = page.getByRole('form', { name: '筛选帖子' });
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await filters.getByLabel('关键词', { exact: true }).fill('pYtHoN');
   await filters.getByLabel('关键词', { exact: true }).press('Enter');
   await expect(page.getByRole('article')).toHaveCount(1);
@@ -138,7 +138,7 @@ test('A：关键词、供需类型和精确分类可组合筛选，支持空结�
   await expect(page.getByRole('article')).toHaveCount(0);
   await expect(page.getByRole('main')).toContainText('没有符合条件的帖子');
   await filters.getByRole('button', { name: '清空筛选' }).click();
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await expect(filters.getByLabel('关键词', { exact: true })).toHaveValue('');
   await expect(filters.getByLabel('分类', { exact: true })).toHaveValue('');
   await expect(filters.getByLabel('供需类型', { exact: true })).toHaveValue('');
@@ -154,7 +154,7 @@ test('A：作者编辑、取消编辑、下架和重新上架均改变真实共�
   await form(page).getByRole('button', { name: '取消编辑' }).click();
   await expect(page.getByRole('heading', { name: '校园摄影入门指导', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '编辑帖子', exact: true }).click();
-  await expect(form(page).getByRole('combobox')).toHaveCount(0);
+  await expect(form(page).getByRole('combobox', { name: '帖子类型', exact: true })).toHaveCount(0);
   await expect(form(page)).toContainText('发布后不可更改');
   await fillListing(page, '  摄影周末互助  ', ' 影像 ', ' 更新后的互助安排。 ');
   await form(page).getByRole('button', { name: '保存修改' }).click();
@@ -258,7 +258,7 @@ test('A：空白字段阻止提交并聚焦错误摘要，输入不丢失', asyn
       })
     ).json(),
   );
-  expect(listings.data).toHaveLength(2);
+  expect(listings.data).toHaveLength(20);
 });
 
 test('A：发布网络失败保留已填内容，可原表单重试成功', async ({ page }) => {
@@ -315,7 +315,7 @@ test('A：探索GET失败可以重试恢复真实列表', async ({ page }) => {
   await page.goto('/explore');
   await expect(page.getByRole('alert')).toContainText('请求失败');
   await page.getByRole('button', { name: '重试', exact: true }).click();
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 

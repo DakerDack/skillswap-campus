@@ -14,7 +14,7 @@ test('A延伸页面在320/375px入口可触达，个人发布与C历史各自独
         ).toBeVisible();
       if (path === '/profile') {
         const own = page.getByRole('region', { name: '我的发布' });
-        await expect(own.getByRole('article')).toHaveCount(1);
+        await expect(own.getByRole('article')).toHaveCount(10);
         await expect(page.getByRole('region', { name: '互助历史' })).toHaveCount(1);
         await expect(own.getByRole('region', { name: '互助历史' })).toHaveCount(0);
       }
@@ -67,7 +67,7 @@ test('编辑取消保留API原值并返焦，非作者详情仍挂载唯一B申�
   const before = await readListing();
   await page.getByRole('button', { name: '编辑帖子', exact: true }).click();
   const form = page.getByRole('form', { name: '帖子表单' });
-  await expect(form.getByRole('combobox')).toHaveCount(0);
+  await expect(form.getByRole('combobox', { name: '帖子类型', exact: true })).toHaveCount(0);
   await form.getByLabel(/^标题/).fill('尚未保存的修改');
   await form.getByRole('button', { name: '取消编辑', exact: true }).focus();
   await page.keyboard.press('Enter');

@@ -11,6 +11,7 @@ import { useApi, useSession } from '../../shared/session';
 import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
+import { CategoryInput } from './CategoryInput';
 import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
 import { PosterImage } from '../../shared/ui/creative/PosterImage';
 import './listings.css';
@@ -222,9 +223,9 @@ export function ExplorePage() {
           </div>
           <label className="listings-field creative-filter-category">
             分类
-            <input
+            <CategoryInput
               type="text"
-              placeholder="例如：摄影（精确匹配）"
+              placeholder="选择或输入分类（精确匹配）"
               value={draft.category}
               onChange={(event) => setDraft({ ...draft, category: event.target.value })}
             />

@@ -27,7 +27,7 @@ async function revisit(page: Page) {
 
 test('真实新增多类别供需只出现一次，筛选后不补入无关记录', async ({ page }) => {
   await page.goto('/explore');
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   const inputs = [
     ['offer', '音乐节奏训练', '音乐'],
     ['need', '英语口语互助', '语言'],
@@ -37,8 +37,8 @@ test('真实新增多类别供需只出现一次，筛选后不补入无关记�
   const ids = [];
   for (const [kind, title, category] of inputs) ids.push(await create(page, kind, title, category));
   await revisit(page);
-  await expect(page.getByRole('article')).toHaveCount(6);
-  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(4);
+  await expect(page.getByRole('article')).toHaveCount(24);
+  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(22);
   for (const [index, [, title]] of inputs.entries()) {
     const record = page.getByRole('article', { name: title, exact: true });
     await expect(record).toHaveCount(1);
@@ -49,8 +49,8 @@ test('真实新增多类别供需只出现一次，筛选后不补入无关记�
   }
   await page.getByRole('form', { name: '筛选帖子' }).getByLabel('供需类型').selectOption('offer');
   await page.getByRole('button', { name: '应用筛选' }).click();
-  await expect(page.getByRole('article')).toHaveCount(3);
-  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(1);
+  await expect(page.getByRole('article')).toHaveCount(12);
+  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(10);
   for (const record of await page.getByRole('article').all())
     await expect(record).toContainText('提供技能');
   await page
@@ -62,7 +62,7 @@ test('真实新增多类别供需只出现一次，筛选后不补入无关记�
 
 test('同一种类型也可自然排布两实卡与剩余列表，单条和空结果不造填充', async ({ page }) => {
   await page.goto('/explore');
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await create(page, 'offer', '吉他和弦练习', '音乐');
   await create(page, 'offer', '学术英语表达', '语言');
   await revisit(page);
@@ -70,14 +70,14 @@ test('同一种类型也可自然排布两实卡与剩余列表，单条和空�
   await filters.getByLabel('供需类型').selectOption('offer');
   await page.getByRole('button', { name: '应用筛选' }).click();
   await expect(page.locator('.creative-feature-grid').getByRole('article')).toHaveCount(2);
-  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(1);
+  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(10);
+  await filters.getByLabel('关键词').fill('吉他和弦练习');
+  await page.getByRole('button', { name: '应用筛选' }).click();
+  await expect(page.getByRole('article')).toHaveCount(1);
   await expect(page.getByRole('article', { name: '吉他和弦练习' })).toHaveAttribute(
     'data-art',
     'type',
   );
-  await filters.getByLabel('关键词').fill('吉他');
-  await page.getByRole('button', { name: '应用筛选' }).click();
-  await expect(page.getByRole('article')).toHaveCount(1);
   await expect(page.getByRole('region', { name: '更多供需' })).toHaveCount(0);
   await filters.getByLabel('关键词').fill('不存在的内容');
   await page.getByRole('button', { name: '应用筛选' }).click();
