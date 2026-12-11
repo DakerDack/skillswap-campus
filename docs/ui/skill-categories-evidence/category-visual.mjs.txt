@@ -1,0 +1,55 @@
+import { chromium } from 'playwright';
+import { expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+const root = process.env.SKILLSWAP_RELEASE_URL || 'http://127.0.0.1:4194';
+const stage = process.argv[2] || 'local';
+const out = 'artifacts/creative-edition/skill-categories-2026-12-11';
+const browser = await chromium.launch({ channel: 'chrome', args: ['--no-proxy-server'] });
+const records = [], errors = [];
+try {
+  for (const width of [1440, 1280, 768, 375, 320]) {
+    const context = await browser.newContext({ viewport: {width, height: 1000}, hasTouch: width <= 375, isMobile: width <= 375 });
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(root + '/explore');
+    await expect(page.getByRole('article')).toHaveCount(20);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if ([1440,375].includes(width)) await page.screenshot({path: `${out}/${stage}-explore-${width}.png`,fullPage:true});
+    const form = page.getByRole('form', { name: '筛选帖子' });
+    const category = form.getByLabel('分类', { exact: true });
+    if (width === 1440) {
+      await category.pressSequentially('音', {delay:100});
+      await page.waitForTimeout(300);
+      await category.press('ArrowDown');
+      await category.press('ArrowDown');
+      await category.press('Enter');
+      records.push({width, keyboardSuggestion: await category.inputValue()});
+    }
+    await category.fill('音乐');
+    await form.getByRole('button', { name: '应用筛选' }).click();
+    await expect(page.getByRole('article')).toHaveCount(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if ([1440,375].includes(width)) await page.screenshot({path: `${out}/${stage}-music-${width}.png`,fullPage:true});
+    const card = page.getByRole('article', { name: '吉他基础和弦与节奏', exact: true });
+    const flip = card.getByRole('button', {name:/翻转卡片/});
+    if (width <= 375) await flip.tap();
+    else { await flip.focus(); await page.keyboard.press('Enter'); }
+    await expect(card.getByRole('button', {name:/返回正面/})).toHaveAttribute('aria-pressed','true');
+    await card.locator('.creative-flip-plane').evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)));
+    await expect(card.getByRole('link', {name:'查看详情'})).toBeVisible();
+    if ([1440,375].includes(width)) await card.screenshot({path: `${out}/${stage}-music-back-${width}.png`,animations:'disabled'});
+    await card.getByRole('link', {name:'查看详情'}).click();
+    await expect(page.getByRole('heading', {name:'吉他基础和弦与节奏',exact:true})).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    records.push({width, category:'音乐', count:2, flip:true, detail:true});
+    await context.close();
+  }
+  expect(errors).toEqual([]);
+} finally {
+  await browser.close();
+  await fs.writeFile(`${out}/${stage}-visual.json`, JSON.stringify({root,records,errors},null,2));
+}
+console.log(JSON.stringify({root,records,errors},null,2));

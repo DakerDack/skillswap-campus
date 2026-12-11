@@ -19,7 +19,7 @@ for (const width of [1440, 1280, 768, 375, 320]) {
           page.locator('.creative-home-actions').getByRole('link', { name: '发布需求' }),
         ).toHaveAttribute('href', '/publish');
       } else {
-        await expect(page.getByRole('article')).toHaveCount(2);
+        await expect(page.getByRole('article')).toHaveCount(20);
         await expect(page.getByRole('form', { name: '筛选帖子' })).toBeVisible();
       }
     });
@@ -97,8 +97,8 @@ test('两张实卡独立翻转且不重复索引，背面可直接进入真实�
     '希望有人指导基础语法和第一个小项目。',
   );
   await expect(code.locator('.creative-flip-back')).toContainText('发布者 / 演示用户乙');
-  await expect(page.getByRole('region', { name: '更多供需' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: '查看详情' })).toHaveCount(2);
+  await expect(page.getByRole('region', { name: '更多供需' }).getByRole('article')).toHaveCount(18);
+  await expect(page.getByRole('link', { name: '查看详情' })).toHaveCount(20);
   await code.getByRole('link', { name: '查看详情' }).click();
   await expect(page).toHaveURL(/\/listings\/listing-python$/);
   await expect(

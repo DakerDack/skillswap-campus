@@ -7,7 +7,7 @@ test('C方案按压只缩圆钮，文字与按钮不跳动，减少动态保留�
       await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' });
       for (const publish of [false, true]) {
         await page.goto('/explore');
-        await expect(page.getByRole('article')).toHaveCount(2);
+        await expect(page.getByRole('article')).toHaveCount(20);
         const button = publish
           ? page.getByRole('link', { name: '发布技能或需求' })
           : page.getByRole('button', { name: '应用筛选', exact: true });
@@ -44,7 +44,7 @@ test('C方案按压只缩圆钮，文字与按钮不跳动，减少动态保留�
           await expect(page.getByRole('form', { name: '筛选帖子' }).getByRole('status')).toHaveText(
             /筛选已应用/,
           );
-          await expect(page.getByRole('article')).toHaveCount(2);
+          await expect(page.getByRole('article')).toHaveCount(20);
         }
       }
     }

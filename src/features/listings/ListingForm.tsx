@@ -3,6 +3,7 @@ import type { ApiResult, CreateListingInput, Listing, ListingKind } from '../../
 import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { validateListing, type ListingErrors } from './form';
 import './creative-listing-form.css';
+import { CategoryInput } from './CategoryInput';
 
 export function ListingForm({
   initial,
@@ -163,14 +164,10 @@ export function ListingForm({
                   rows={6}
                   placeholder="写清你能提供的帮助或想解决的问题，以及适合的互助方式。"
                 />
+              ) : field === 'category' ? (
+                <CategoryInput {...props} type="text" placeholder="选择分类或输入自定义分类" />
               ) : (
-                <input
-                  {...props}
-                  type="text"
-                  placeholder={
-                    field === 'title' ? '给这次互助起一个清楚的标题' : '例如：摄影、编程、语言'
-                  }
-                />
+                <input {...props} type="text" placeholder="给这次互助起一个清楚的标题" />
               )}
               {errors[field] && (
                 <p className="listing-field-error" id={`${id}-${field}-error`}>
