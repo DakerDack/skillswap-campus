@@ -21,18 +21,20 @@
 
 MSW 在 beforeunload 向 Worker 发送 CLIENT_CLOSED，此时旧文档仍可执行异步回调。新增 `e2e/unload-api.spec.ts` 延迟预约响应和新文档提交。原版本复现帖子与预约各一次外发尝试。现在在文档离开时取消共用请求信号，旧文档新发起的读取也会立即取消。未修改 Worker 文件、空闲绕过规则和原验收拦截器。刷新与 Worker 生命周期用例连续三轮 15/15。Chrome 从探索跳到发布再后退，实测 pageshow.persisted 为 true、身份仍为乙，恢复后预约通过 Worker 返回 200。另行直接打开 SVG 作为跳转目标时，浏览器默认请求 favicon.ico 返回 404，真实业务页面指定了 SVG 图标，未复现该请求。
 
+修复版 `d0f70a8` 固定预览的 17 个资源与本地相符，deployment 和 journeys 16/16，专项 11/11。另将原失败场景重复五次均通过。随后检查[手机全页](../ui/campus-flow-evidence/creative-375.png)，发现四字分类末字单独换行。改按卡片宽度排成两字一行或四字一行，五档宽度实测两组字各自同排、标题与图片边界分离。独立视觉检查直接核验 WebP 响应，避免仅凭浏览器性能时间线漏项判错。
+
 ## 验证记录
 
 - `npm run check` 涵盖 TypeScript、ESLint、Prettier、Vitest、覆盖率与 Vite 构建。89 项通过。覆盖率仅含原 API 与 Mock 范围，行 97.48%，分支 98.29%。
-- `npx playwright test --config node_modules/.cache/image-fix-local.config.mjs --output=artifacts/creative-edition/campus-flow-2026-12-13/lifetime-browser --reporter=line,json` 在生产构建运行全套 126 项，含原 115 项与新增 11 项，零跳过、失败和不稳定项。该本地配置沿用仓库测试集，使用系统 Chrome、4187 端口和两个 worker，重试为零。标准 Chromium 环境可用 `npm run test:e2e`。
+- `npx playwright test --config node_modules/.cache/image-fix-local.config.mjs --output=artifacts/creative-edition/campus-flow-2026-12-13/poster-final-browser --reporter=line,json` 在生产构建运行全套 126 项，含原 115 项与新增 11 项，零跳过、失败和不稳定项。该本地配置沿用仓库测试集，使用系统 Chrome、4187 端口和两个 worker，重试为零。标准 Chromium 环境可用 `npm run test:e2e`。
 - [浏览器计数、每次性能样本与首轮请求明细](../ui/campus-flow-evidence/measurements.json)。375×812、DPR 2、4 倍 CPU 减速、下行 10 Mbps、上行 4 Mbps、延迟 40 ms。两版各用 5 个独立 Chrome 上下文冷启动，等待字体、非懒加载图片和网络稳定后采样，再触屏翻转一张卡。页面静态传输包含 HTML，排除 API 和窗口看不到的 Worker 注册流量。
 
 | 首页中位数              |      基线 |      本轮 |
 | ----------------------- | --------: | --------: |
-| 静态传输字节            | 4,940,113 | 1,432,758 |
-| JS 传输字节             |   182,985 |   174,178 |
-| 首屏 CSS 解码字节       |    77,034 |    46,520 |
-| LCP                     |  1,392 ms |    976 ms |
+| 静态传输字节            | 4,940,113 | 1,432,793 |
+| JS 传输字节             |   182,985 |   174,177 |
+| 首屏 CSS 解码字节       |    77,034 |    46,696 |
+| LCP                     |  1,392 ms |  1,048 ms |
 | CLS                     |         0 |         0 |
 | 一次翻转的 Event Timing |     32 ms |     24 ms |
 

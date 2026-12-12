@@ -1,7 +1,7 @@
 {
   "stats": {
-    "startTime": "2026-12-12T17:16:23.799Z",
-    "duration": 50120.016,
+    "startTime": "2026-12-12T17:31:06.638Z",
+    "duration": 50687.279,
     "expected": 126,
     "skipped": 0,
     "unexpected": 0,
@@ -9,6 +9,7 @@
   },
   "screenshots": [
     "creative-1280",
+    "creative-375",
     "template-375",
     "detail-375",
     "time-375",
@@ -16,7 +17,7 @@
     "reply-320",
     "explore-375"
   ],
-  "viewports": [1440, 1280, 768, 375, 320],
+  "viewports": [375, 320, 768, 1280, 1440],
   "views": 42,
   "errors": [],
   "baseline": {
@@ -168,10 +169,10 @@
     ]
   },
   "candidate": {
-    "stage": "after-refresh",
-    "entry": "/assets/index-BeiEjZ2k.js",
-    "entryHash": "f82ee315151201b185ea4a5107123bc7e101437e4e8a02893b1ee7a767187c24",
-    "measuredAt": "2026-12-12T17:19:54.061Z",
+    "stage": "after-poster",
+    "entry": "/assets/index-DT1BBesL.js",
+    "entryHash": "0cb61fc00b3c36ba89e5f9215c4ec28828f75e360b8b0f42ef10b4f54b0064b1",
+    "measuredAt": "2026-12-12T17:34:45.717Z",
     "chrome": "158.0.8127.108",
     "viewport": {
       "width": 375,
@@ -188,62 +189,62 @@
     "cpuSlowdown": 4,
     "method": "5 empty Chrome contexts on loopback Vite preview. Main-document PerformanceResourceTiming plus navigation, /api/* excluded, registration worker traffic outside window not captured. Startup ends 500ms after networkidle, non-lazy image decode and fonts ready, before scrolling. LCP is last buffered candidate at that point; CLS is worst unsignaled session window. Tap is maximum Event Timing duration with nonzero interactionId on a single real touch flip, 16ms observation minimum, not field INP. Incomplete tap samples do not get a median.",
     "median": {
-      "staticTransferBytes": 1432758,
-      "staticEncodedBodyBytes": 1429758,
-      "jsTransferBytes": 174178,
+      "staticTransferBytes": 1432793,
+      "staticEncodedBodyBytes": 1429793,
+      "jsTransferBytes": 174177,
       "jsDecodedBytes": 524009,
-      "cssDecodedBytes": 46520,
-      "lcpMs": 976,
+      "cssDecodedBytes": 46696,
+      "lcpMs": 1048,
       "cls": 0,
       "tapEventMs": 24
     },
     "runs": [
       {
-        "staticTransferBytes": 1432758,
-        "staticEncodedBodyBytes": 1429758,
-        "jsTransferBytes": 174178,
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
         "jsDecodedBytes": 524009,
-        "cssDecodedBytes": 46520,
-        "lcpMs": 980,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 1104,
         "cls": 0,
-        "tapEventMs": 48
+        "tapEventMs": 40
       },
       {
-        "staticTransferBytes": 1432758,
-        "staticEncodedBodyBytes": 1429758,
-        "jsTransferBytes": 174178,
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
         "jsDecodedBytes": 524009,
-        "cssDecodedBytes": 46520,
+        "cssDecodedBytes": 46696,
         "lcpMs": 972,
         "cls": 0,
         "tapEventMs": 24
       },
       {
-        "staticTransferBytes": 1432758,
-        "staticEncodedBodyBytes": 1429758,
-        "jsTransferBytes": 174178,
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
         "jsDecodedBytes": 524009,
-        "cssDecodedBytes": 46520,
-        "lcpMs": 976,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 1048,
+        "cls": 0,
+        "tapEventMs": 32
+      },
+      {
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
+        "jsDecodedBytes": 524009,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 1052,
         "cls": 0,
         "tapEventMs": 24
       },
       {
-        "staticTransferBytes": 1432758,
-        "staticEncodedBodyBytes": 1429758,
-        "jsTransferBytes": 174178,
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
         "jsDecodedBytes": 524009,
-        "cssDecodedBytes": 46520,
-        "lcpMs": 968,
-        "cls": 0,
-        "tapEventMs": 24
-      },
-      {
-        "staticTransferBytes": 1432758,
-        "staticEncodedBodyBytes": 1429758,
-        "jsTransferBytes": 174178,
-        "jsDecodedBytes": 524009,
-        "cssDecodedBytes": 46520,
+        "cssDecodedBytes": 46696,
         "lcpMs": 984,
         "cls": 0,
         "tapEventMs": 24
@@ -255,19 +256,19 @@
         "transfer": 1101,
         "encoded": 801,
         "decoded": 801,
-        "ms": 424
+        "ms": 457
       },
       {
         "path": "/creative/anton.ttf",
         "transfer": 171112,
         "encoded": 170812,
         "decoded": 170812,
-        "ms": 349
+        "ms": 345
       },
       {
-        "path": "/assets/index-BeiEjZ2k.js",
-        "transfer": 76080,
-        "encoded": 75780,
+        "path": "/assets/index-DT1BBesL.js",
+        "transfer": 76079,
+        "encoded": 75779,
         "decoded": 226235,
         "ms": 253
       },
@@ -276,49 +277,49 @@
         "transfer": 98098,
         "encoded": 97798,
         "decoded": 297774,
-        "ms": 285
+        "ms": 284
       },
       {
-        "path": "/assets/index-CuB1Zi0p.css",
-        "transfer": 9346,
-        "encoded": 9046,
-        "decoded": 46520,
-        "ms": 80
+        "path": "/assets/index-DNR1Zfvo.css",
+        "transfer": 9382,
+        "encoded": 9082,
+        "decoded": 46696,
+        "ms": 83
       },
       {
         "path": "/favicon.svg",
         "transfer": 509,
         "encoded": 209,
         "decoded": 209,
-        "ms": 58
+        "ms": 62
       },
       {
         "path": "/creative/round-2/campus-student-cutout.webp",
         "transfer": 307942,
         "encoded": 307642,
         "decoded": 307642,
-        "ms": 786
+        "ms": 780
       },
       {
         "path": "/creative/round-2/coding-desk.webp",
         "transfer": 183790,
         "encoded": 183490,
         "decoded": 183490,
-        "ms": 583
+        "ms": 579
       },
       {
         "path": "/creative/round-2/camera-cutout.webp",
         "transfer": 481848,
         "encoded": 481548,
         "decoded": 481548,
-        "ms": 940
+        "ms": 934
       },
       {
         "path": "/creative/round-2/paper-texture.webp",
         "transfer": 102932,
         "encoded": 102632,
         "decoded": 102632,
-        "ms": 390
+        "ms": 379
       }
     ]
   },

@@ -64,6 +64,25 @@ test('场景海报兼顾供需和分类，余下帖子不重复，列表滚动�
   await expect(posters).toHaveCount(2);
   await expect(posters.first()).toContainText('校园摄影入门指导');
   await expect(posters.last()).toContainText('求助 Figma 原型入门');
+  const label = posters.last().locator('.creative-flip-theme-display');
+  const picture = posters.last().locator('.creative-flip-theme-image');
+  for (const width of [320, 375, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const lines = await label.evaluate(async (node) => {
+      await document.fonts.ready;
+      const range = document.createRange();
+      const text = node.firstChild!;
+      return Array.from(node.textContent!, (_, i) => {
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        return range.getBoundingClientRect().top;
+      });
+    });
+    expect(lines[0]).toBe(lines[1]);
+    expect(lines[2]).toBe(lines[3]);
+    const box = (await label.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual((await picture.boundingBox())!.x);
+  }
   const links = page.getByRole('article').getByRole('link', { name: '查看详情' });
   await expect(links).toHaveCount(6);
   const destinations = await links.evaluateAll((nodes) =>
