@@ -1,8 +1,8 @@
 {
   "stats": {
-    "startTime": "2026-12-12T17:02:24.136Z",
-    "duration": 50346.647,
-    "expected": 125,
+    "startTime": "2026-12-12T17:16:23.799Z",
+    "duration": 50120.016,
+    "expected": 126,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
@@ -168,10 +168,10 @@
     ]
   },
   "candidate": {
-    "stage": "after-final",
-    "entry": "/assets/index-DNMUYDqL.js",
-    "entryHash": "e09afa8c4de091b55967138077f1efac089e7c83710defd948c4abd31f89c398",
-    "measuredAt": "2026-12-12T17:04:03.177Z",
+    "stage": "after-refresh",
+    "entry": "/assets/index-BeiEjZ2k.js",
+    "entryHash": "f82ee315151201b185ea4a5107123bc7e101437e4e8a02893b1ee7a767187c24",
+    "measuredAt": "2026-12-12T17:19:54.061Z",
     "chrome": "158.0.8127.108",
     "viewport": {
       "width": 375,
@@ -188,63 +188,63 @@
     "cpuSlowdown": 4,
     "method": "5 empty Chrome contexts on loopback Vite preview. Main-document PerformanceResourceTiming plus navigation, /api/* excluded, registration worker traffic outside window not captured. Startup ends 500ms after networkidle, non-lazy image decode and fonts ready, before scrolling. LCP is last buffered candidate at that point; CLS is worst unsignaled session window. Tap is maximum Event Timing duration with nonzero interactionId on a single real touch flip, 16ms observation minimum, not field INP. Incomplete tap samples do not get a median.",
     "median": {
-      "staticTransferBytes": 1432601,
-      "staticEncodedBodyBytes": 1429601,
-      "jsTransferBytes": 174021,
-      "jsDecodedBytes": 523710,
+      "staticTransferBytes": 1432758,
+      "staticEncodedBodyBytes": 1429758,
+      "jsTransferBytes": 174178,
+      "jsDecodedBytes": 524009,
       "cssDecodedBytes": 46520,
-      "lcpMs": 996,
+      "lcpMs": 976,
       "cls": 0,
       "tapEventMs": 24
     },
     "runs": [
       {
-        "staticTransferBytes": 1432601,
-        "staticEncodedBodyBytes": 1429601,
-        "jsTransferBytes": 174021,
-        "jsDecodedBytes": 523710,
+        "staticTransferBytes": 1432758,
+        "staticEncodedBodyBytes": 1429758,
+        "jsTransferBytes": 174178,
+        "jsDecodedBytes": 524009,
         "cssDecodedBytes": 46520,
-        "lcpMs": 1032,
+        "lcpMs": 980,
         "cls": 0,
-        "tapEventMs": 40
+        "tapEventMs": 48
       },
       {
-        "staticTransferBytes": 1432601,
-        "staticEncodedBodyBytes": 1429601,
-        "jsTransferBytes": 174021,
-        "jsDecodedBytes": 523710,
+        "staticTransferBytes": 1432758,
+        "staticEncodedBodyBytes": 1429758,
+        "jsTransferBytes": 174178,
+        "jsDecodedBytes": 524009,
         "cssDecodedBytes": 46520,
-        "lcpMs": 964,
+        "lcpMs": 972,
         "cls": 0,
         "tapEventMs": 24
       },
       {
-        "staticTransferBytes": 1432601,
-        "staticEncodedBodyBytes": 1429601,
-        "jsTransferBytes": 174021,
-        "jsDecodedBytes": 523710,
+        "staticTransferBytes": 1432758,
+        "staticEncodedBodyBytes": 1429758,
+        "jsTransferBytes": 174178,
+        "jsDecodedBytes": 524009,
         "cssDecodedBytes": 46520,
-        "lcpMs": 996,
+        "lcpMs": 976,
         "cls": 0,
-        "tapEventMs": 32
+        "tapEventMs": 24
       },
       {
-        "staticTransferBytes": 1432601,
-        "staticEncodedBodyBytes": 1429601,
-        "jsTransferBytes": 174021,
-        "jsDecodedBytes": 523710,
+        "staticTransferBytes": 1432758,
+        "staticEncodedBodyBytes": 1429758,
+        "jsTransferBytes": 174178,
+        "jsDecodedBytes": 524009,
         "cssDecodedBytes": 46520,
         "lcpMs": 968,
         "cls": 0,
         "tapEventMs": 24
       },
       {
-        "staticTransferBytes": 1432601,
-        "staticEncodedBodyBytes": 1429601,
-        "jsTransferBytes": 174021,
-        "jsDecodedBytes": 523710,
+        "staticTransferBytes": 1432758,
+        "staticEncodedBodyBytes": 1429758,
+        "jsTransferBytes": 174178,
+        "jsDecodedBytes": 524009,
         "cssDecodedBytes": 46520,
-        "lcpMs": 1088,
+        "lcpMs": 984,
         "cls": 0,
         "tapEventMs": 24
       }
@@ -255,70 +255,80 @@
         "transfer": 1101,
         "encoded": 801,
         "decoded": 801,
-        "ms": 442
+        "ms": 424
       },
       {
         "path": "/creative/anton.ttf",
         "transfer": 171112,
         "encoded": 170812,
         "decoded": 170812,
-        "ms": 338
+        "ms": 349
       },
       {
-        "path": "/assets/index-DNMUYDqL.js",
-        "transfer": 75923,
-        "encoded": 75623,
-        "decoded": 225936,
-        "ms": 259
+        "path": "/assets/index-BeiEjZ2k.js",
+        "transfer": 76080,
+        "encoded": 75780,
+        "decoded": 226235,
+        "ms": 253
       },
       {
         "path": "/assets/mock-worker-BGHSVcDQ.js",
         "transfer": 98098,
         "encoded": 97798,
         "decoded": 297774,
-        "ms": 291
+        "ms": 285
       },
       {
         "path": "/assets/index-CuB1Zi0p.css",
         "transfer": 9346,
         "encoded": 9046,
         "decoded": 46520,
-        "ms": 89
+        "ms": 80
       },
       {
         "path": "/favicon.svg",
         "transfer": 509,
         "encoded": 209,
         "decoded": 209,
-        "ms": 61
+        "ms": 58
       },
       {
         "path": "/creative/round-2/campus-student-cutout.webp",
         "transfer": 307942,
         "encoded": 307642,
         "decoded": 307642,
-        "ms": 794
+        "ms": 786
       },
       {
         "path": "/creative/round-2/coding-desk.webp",
         "transfer": 183790,
         "encoded": 183490,
         "decoded": 183490,
-        "ms": 594
+        "ms": 583
       },
       {
         "path": "/creative/round-2/camera-cutout.webp",
         "transfer": 481848,
         "encoded": 481548,
         "decoded": 481548,
-        "ms": 932
+        "ms": 940
       },
       {
         "path": "/creative/round-2/paper-texture.webp",
         "transfer": 102932,
         "encoded": 102632,
         "decoded": 102632,
-        "ms": 392
+        "ms": 390
+      }
+    ]
+  },
+  "history": {
+    "restored": true,
+    "errors": [],
+    "result": [
+      {
+        "worker": 1106,
+        "status": 200
       }
     ]
   }

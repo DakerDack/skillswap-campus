@@ -72,6 +72,7 @@ V1.1 硬约束是每次 60 分钟、接受时检查同一提供者冲突。以�
 - `/explore?scene=study|creative|practice|life` 在已应用的 `kind`、`category`、`q` 查询结果中按分类取子集。缺省或未知值显示全部匹配结果。自定义分类可在全部场景查找。场景不作为 API 参数，也不写进帖子。
 - `/bookings?task=reply|confirm|review` 由公共壳复用 C 的预约读取逻辑。待回应取 PENDING 的 receiver，待确认取 ACCEPTED 的 consumer，待评价取 COMPLETED 的 consumer 且成功读取评价后未找到本预约的记录。读取失败展示重试。缺省或未知值仍打开 C 原预约列表。所有操作仍经原详情页执行。
 - 上述参数仅保存视图。详情中“返回预约列表”打开全部预约，浏览器后退回原视图。按需加载页面及预约插槽，仍先启动 Worker。资源失败保留导航，刷新会恢复初始演示数据。
+- 浏览器端的共享 API 在 Mock 启动后为当前文档启用请求。整页离开时同步取消旧文档请求，防止延迟到达的响应或分包继续请求已停用的 Mock。从浏览器前进后退缓存恢复时先重连 Worker。站内切换不取消文档，接口、身份、权限与数据存储边界保持不变。
 - /listings/:id：公共路由把 B 的 BookingRequest 注入 A 的 ListingDetailPage.bookingRequest 插槽。
 - /bookings/:id：公共路由通过 bookingActions(onChanged) 渲染函数注入 B 的 BookingActions。C 已将自身 reload 函数传入插槽；B mutation 成功调用后，C 重新读取预约，避免父详情停留在旧状态；失败不调用成功回调。正式集成测试覆盖接受、拒绝、取消后的状态同步及冲突失败后保留原状态。
 - /profile：公共壳组合 A 的 MyListingsPanel 与 C 的 BookingHistoryPanel。首页、导航、404、身份与公共外观由公共壳负责。

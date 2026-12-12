@@ -15,19 +15,25 @@
 2. 拆包后旧按钮样式晚于品牌样式加载，探索页出现蓝边。移除这两个按钮的旧类和失去使用方的规则，检查悬停颜色、边线、按压与减少动态。页面资源加载失败时保留导航，明确告知刷新影响。用 Chromium 网络拦截实际阻断页面分包，确认能切换页面并手动恢复。
 3. 全页截屏不会自动触发屏幕外的懒加载。逐一滚至缩略图、等候解码再回顶截图，验证六条链接均唯一。检查 1440、1280、768、375、320px 共 42 个页面状态，无横向溢出、页面异常、控制台错误及失败请求。故障注入在独立用例中执行。
 
+## 预览站触发的刷新修复
+
+首个提交 `5348ba3` 的 17 个预览文件与本地一致，新交互 10/10，线上 deployment 与 journeys 首轮 15/16。两条业务闭环均完成，失败项是预约详情直接刷新。轨迹显示刷新导航在 17:08:52.891 UTC 开始，旧页面的预约操作分包约在 17:08:53.033 返回。2 ms 后发出的 `GET /api/bookings/accepted-offer` 被线上验收拦截器阻断。
+
+MSW 在 beforeunload 向 Worker 发送 CLIENT_CLOSED，此时旧文档仍可执行异步回调。新增 `e2e/unload-api.spec.ts` 延迟预约响应和新文档提交。原版本复现帖子与预约各一次外发尝试。现在在文档离开时取消共用请求信号，旧文档新发起的读取也会立即取消。未修改 Worker 文件、空闲绕过规则和原验收拦截器。刷新与 Worker 生命周期用例连续三轮 15/15。Chrome 从探索跳到发布再后退，实测 pageshow.persisted 为 true、身份仍为乙，恢复后预约通过 Worker 返回 200。另行直接打开 SVG 作为跳转目标时，浏览器默认请求 favicon.ico 返回 404，真实业务页面指定了 SVG 图标，未复现该请求。
+
 ## 验证记录
 
-- `npm run check` 涵盖 TypeScript、ESLint、Prettier、Vitest、覆盖率与 Vite 构建。89 项通过。覆盖率仅含原 API 与 Mock 范围，行 98.97%，分支 98.29%。
-- `npx playwright test --config node_modules/.cache/image-fix-local.config.mjs --output=artifacts/creative-edition/campus-flow-2026-12-13/final-browser --reporter=line,json` 在生产构建运行全套 125 项，含原 115 项与新增 10 项，零跳过、失败和不稳定项。该本地配置沿用仓库测试集，使用系统 Chrome、4187 端口和两个 worker，重试为零。标准 Chromium 环境可用 `npm run test:e2e`。
+- `npm run check` 涵盖 TypeScript、ESLint、Prettier、Vitest、覆盖率与 Vite 构建。89 项通过。覆盖率仅含原 API 与 Mock 范围，行 97.48%，分支 98.29%。
+- `npx playwright test --config node_modules/.cache/image-fix-local.config.mjs --output=artifacts/creative-edition/campus-flow-2026-12-13/lifetime-browser --reporter=line,json` 在生产构建运行全套 126 项，含原 115 项与新增 11 项，零跳过、失败和不稳定项。该本地配置沿用仓库测试集，使用系统 Chrome、4187 端口和两个 worker，重试为零。标准 Chromium 环境可用 `npm run test:e2e`。
 - [浏览器计数、每次性能样本与首轮请求明细](../ui/campus-flow-evidence/measurements.json)。375×812、DPR 2、4 倍 CPU 减速、下行 10 Mbps、上行 4 Mbps、延迟 40 ms。两版各用 5 个独立 Chrome 上下文冷启动，等待字体、非懒加载图片和网络稳定后采样，再触屏翻转一张卡。页面静态传输包含 HTML，排除 API 和窗口看不到的 Worker 注册流量。
 
 | 首页中位数              |      基线 |      本轮 |
 | ----------------------- | --------: | --------: |
-| 静态传输字节            | 4,940,113 | 1,432,601 |
-| JS 传输字节             |   182,985 |   174,021 |
+| 静态传输字节            | 4,940,113 | 1,432,758 |
+| JS 传输字节             |   182,985 |   174,178 |
 | 首屏 CSS 解码字节       |    77,034 |    46,520 |
-| LCP                     |  1,392 ms |    996 ms |
+| LCP                     |  1,392 ms |    976 ms |
 | CLS                     |         0 |         0 |
 | 一次翻转的 Event Timing |     32 ms |     24 ms |
 
-保留人物、纸纹原 PNG，以 WebP 优先交付。提前请求 Anton 字体。MSW 独立分包并仍在渲染前启动，业务页面和预约插槽按需加载。单次触控事件不代表真实用户 INP，限速模拟也不能替代真机或线上人群统计。未改动 B/C 业务文件、状态、角色或 API，真实认证、数据库及服务端权限仍在课程范围之外。
+保留人物、纸纹原 PNG，以 WebP 优先交付。提前请求 Anton 字体。MSW 独立分包并仍在渲染前启动，业务页面和预约插槽按需加载。单次触控事件不代表真实用户 INP，限速模拟也不能替代真机或线上人群统计。未改动 B/C 业务文件、状态、角色或 API 契约，真实认证、数据库及服务端权限仍在课程范围之外。
