@@ -140,7 +140,7 @@
   position: absolute;
   inset: 0;
   content: '';
-  background: url('/creative/round-2/paper-texture.png') center/520px;
+  background: var(--creative-paper-image, url('/creative/round-2/paper-texture.png')) center/520px;
   opacity: 0.14;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -297,7 +297,7 @@
   inset: 0;
   z-index: -1;
   content: '';
-  background: url('/creative/round-2/paper-texture.png') center/600px;
+  background: var(--creative-paper-image, url('/creative/round-2/paper-texture.png')) center/600px;
   opacity: 0.12;
   pointer-events: none;
 }

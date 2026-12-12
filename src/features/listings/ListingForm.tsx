@@ -4,6 +4,7 @@ import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { validateListing, type ListingErrors } from './form';
 import './creative-listing-form.css';
 import { CategoryInput } from './CategoryInput';
+import { DescriptionTemplate } from './DescriptionTemplate';
 
 export function ListingForm({
   initial,
@@ -35,6 +36,7 @@ export function ListingForm({
   const mounted = useRef(true);
   const summary = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
+  const description = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -161,6 +163,7 @@ export function ListingForm({
               {field === 'description' ? (
                 <textarea
                   {...props}
+                  ref={description}
                   rows={6}
                   placeholder="写清你能提供的帮助或想解决的问题，以及适合的互助方式。"
                 />
@@ -194,6 +197,14 @@ export function ListingForm({
               <span className="creative-action-label">取消编辑</span>
             </button>
           )}
+          <DescriptionTemplate
+            kind={values.kind}
+            description={values.description}
+            onInsert={(text) => {
+              change('description', text);
+              description.current?.focus();
+            }}
+          />
         </div>
       </fieldset>
     </form>

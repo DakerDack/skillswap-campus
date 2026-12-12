@@ -165,6 +165,36 @@
   border-top: 1px solid #cbbfae;
 }
 
+.creative-listing-feedback {
+  scroll-margin-bottom: 14px;
+}
+
+.creative-listing-sheet .creative-feedback > .feedback-message--success {
+  align-items: center;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.creative-listing-sheet .feedback-message--success::before {
+  width: 20px;
+  height: 20px;
+  border-width: 3px;
+}
+
+.creative-listing-sheet .feedback-message--success .creative-feedback-heading,
+.creative-booking-jump {
+  display: none;
+}
+
+.creative-booking-slot {
+  display: flow-root;
+  min-width: 0;
+}
+
 .creative-listing-art {
   position: relative;
   grid-column: span 4;
@@ -223,9 +253,9 @@
 .creative-listing-art .creative-listing-theme-image {
   position: absolute;
   left: 2%;
-  bottom: 24px;
+  bottom: 44px;
   width: 100%;
-  height: 68%;
+  height: 62%;
   object-fit: contain;
   transform: rotate(-4deg);
 }
@@ -373,6 +403,43 @@
 }
 
 @media (max-width: 700px) {
+  /* 仅在插槽显示真实表单时提供快捷入口。提交后、读取失败和键盘输入中保持隐藏。 */
+  .creative-booking-slot:has(form input[type='datetime-local']):not(:has(form:focus-within))
+    .creative-booking-jump {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px max(5%, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom))
+      max(5%, env(safe-area-inset-left));
+    background: var(--creative-paper);
+    border-top: 1px solid var(--creative-ink);
+  }
+
+  .creative-booking-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .creative-booking-jump .creative-action {
+    width: min(62%, 260px);
+    font-size: 15px;
+  }
+
+  .creative-preview
+    .creative-booking-jump
+    .creative-action:hover:not(:active)
+    .creative-action-icon {
+    transform: none;
+  }
+
   .creative-listing-page {
     gap: 26px;
     padding-top: 24px;
@@ -386,6 +453,48 @@
 
   .creative-listing-page .creative-listing-kicker {
     margin-bottom: 16px;
+  }
+
+  .creative-listing-detail-page {
+    gap: 18px;
+    padding-top: 20px;
+  }
+
+  .creative-listing-detail-page > .listings-heading {
+    gap: 12px;
+    padding-bottom: 18px;
+  }
+
+  .creative-listing-detail-page .creative-listing-kicker {
+    margin-bottom: 8px;
+    font-size: clamp(34px, 11vw, 48px);
+  }
+
+  .creative-listing-sheet {
+    gap: 16px;
+  }
+
+  .creative-listing-sheet .listing-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .creative-listing-description {
+    gap: 8px;
+  }
+
+  .creative-listing-section-label {
+    font-size: 13px;
+  }
+
+  .creative-listing-sheet > .listings-actions {
+    padding-top: 16px;
+  }
+
+  .creative-listing-sheet .creative-action,
+  .creative-booking-jump .creative-action {
+    -webkit-tap-highlight-color: transparent;
   }
 
   .creative-publish-form,

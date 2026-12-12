@@ -157,7 +157,7 @@
 .creative-home-paper-scrap,
 .creative-home-hand-note,
 .creative-home-photo-label {
-  background-image: url('/creative/round-2/paper-texture.png');
+  background-image: var(--creative-paper-image);
   background-size: 600px;
   background-blend-mode: multiply;
 }
@@ -227,6 +227,7 @@
 }
 
 .creative-home-photo {
+  display: block;
   width: 100%;
   height: 100%;
   margin: 0;

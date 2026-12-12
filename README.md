@@ -4,9 +4,13 @@
 
 **在线演示：[SkillSwap Campus · Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。** 用户已确认该站点为正式部署，后续部署由用户本人负责。
 
-当前 main 已通过 [PR #24](https://github.com/DakerDack/skillswap-campus/pull/24) 发布预约区 Creative 收尾，提交 `7070c37`；PR #23 已合入，不再是待处理草稿。上轮生产两条业务流程在桌面/手机各 16 项通过，全量为 106/107，主题图片加载时延问题保留真实失败记录。
+[PR #31](https://github.com/DakerDack/skillswap-campus/pull/31) 已将分类选择、筛选返回和分类海报合入 `develop`。本分支继续完善[校园场景、发布提纲、移动预约与待办](docs/development/A-campus-flow-2026-12-13.md)。预览与正式站分开验收。
 
-当前在独立分支修复静态资源加载：Worker 只处理同源 API，图片/字体回归浏览器原生路径；原主题断言和素材保持，本机 89 单元、108 浏览器通过。[修正与网络对照](docs/development/A-static-image-loading-2026-12-10.md)区分候选检查、旧生产和代理故障；新版本须经过 CI、部署及真实线上验收后再记为已发布。
+## 早期发布记录
+
+[PR #24](https://github.com/DakerDack/skillswap-campus/pull/24) 发布预约区 Creative 收尾，提交 `7070c37`；PR #23 已合入，不再是待处理草稿。上轮生产两条业务流程在桌面/手机各 16 项通过，全量为 106/107，主题图片加载时延问题保留真实失败记录。
+
+当时在独立分支修复静态资源加载，Worker 只处理同源 API，图片/字体回归浏览器原生路径。原主题断言和素材保持，本机 89 单元、108 浏览器通过。[修正与网络对照](docs/development/A-static-image-loading-2026-12-10.md)区分候选检查、旧生产和代理故障。
 上一版 `1529acf` 的完整线上 102 项通过与代理首轮 101/102、纹理请求取消记录按原版本保留，不冒充新版全量线上已重跑。[12 月 7 日验收](docs/PRODUCTION_ACCEPTANCE.md)和 [公共基线验证](docs/VALIDATION.md)均为历史证据；A 贡献见 [索引](docs/development/A-contribution-evidence.md)。定稿、反思及演练继续后置。
 
 ## 产品范围

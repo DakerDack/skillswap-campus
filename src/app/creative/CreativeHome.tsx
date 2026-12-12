@@ -13,7 +13,8 @@ function CampusCollage() {
       <div className="creative-home-orange-paper" />
       <div className="creative-home-paper-scrap" />
       <div className="creative-home-portrait">
-        <figure className="creative-home-photo">
+        <picture className="creative-home-photo">
+          <source srcSet="/creative/round-2/campus-student-cutout.webp" type="image/webp" />
           <img
             src="/creative/round-2/campus-student-cutout.png"
             alt=""
@@ -21,7 +22,7 @@ function CampusCollage() {
             height="1254"
             fetchPriority="high"
           />
-        </figure>
+        </picture>
       </div>
       <figure className="creative-home-coding-photo">
         <PosterImage art="code" />
