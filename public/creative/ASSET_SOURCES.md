@@ -1,5 +1,7 @@
 # Creative Edition 素材来源
 
+2026-12-11 新增八类技能的原创编辑配图；完整提示词、原始 PNG 校验与 WebP/缩略图交付方式见 [category-themes/SOURCE.md](category-themes/SOURCE.md)。原摄影、编程及首页素材保持原样。
+
 记录日期：2026-12-03。此目录只包含项目使用的字体、原创生成照片及其来源记录；四张设计参考图没有复制到这里。
 
 ## Anton Display 字体

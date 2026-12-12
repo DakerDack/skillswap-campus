@@ -1,0 +1,26 @@
+{
+  "localBrowser": {
+    "startTime": "2026-12-11T07:57:42.623Z",
+    "duration": 44893.447,
+    "expected": 115,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "firstFullBrowser": {
+    "startTime": "2026-12-11T07:34:38.141Z",
+    "duration": 44806.302,
+    "expected": 114,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "red": {
+    "startTime": "2026-12-11T07:22:28.066Z",
+    "duration": 17687.583,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

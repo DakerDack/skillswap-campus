@@ -165,7 +165,7 @@ export function ListingForm({
                   placeholder="写清你能提供的帮助或想解决的问题，以及适合的互助方式。"
                 />
               ) : field === 'category' ? (
-                <CategoryInput {...props} type="text" placeholder="选择分类或输入自定义分类" />
+                <CategoryInput {...props} onChange={(value) => change('category', value)} />
               ) : (
                 <input {...props} type="text" placeholder="给这次互助起一个清楚的标题" />
               )}

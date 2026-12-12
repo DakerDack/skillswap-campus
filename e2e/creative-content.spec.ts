@@ -1,3 +1,4 @@
+import { fillCategory } from './category-helpers';
 import { expect, test, type Page } from '@playwright/test';
 
 const nav = (page: Page, name: string) =>
@@ -76,7 +77,7 @@ test('同一种类型也可自然排布两实卡与剩余列表，单条和空�
   await expect(page.getByRole('article')).toHaveCount(1);
   await expect(page.getByRole('article', { name: '吉他和弦练习' })).toHaveAttribute(
     'data-art',
-    'type',
+    'music',
   );
   await expect(page.getByRole('region', { name: '更多供需' })).toHaveCount(0);
   await filters.getByLabel('关键词').fill('不存在的内容');
@@ -90,7 +91,7 @@ test('编辑原摄影帖子为其他内容后，同ID卡片不保留旧配图和
   await page.getByRole('button', { name: '编辑帖子', exact: true }).click();
   const form = page.getByRole('form', { name: '帖子表单' });
   await form.getByLabel(/^标题/).fill('英语口语互助');
-  await form.getByLabel(/^分类/).fill('语言');
+  await fillCategory(form, '语言');
   await form.getByLabel(/^详细说明/).fill('从日常对话开始练习。');
   await form.getByRole('button', { name: '保存修改' }).click();
   await expect(page.getByRole('heading', { name: '英语口语互助', exact: true })).toBeVisible();

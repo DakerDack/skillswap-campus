@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type {
   ApiResult,
   Listing,
@@ -12,6 +12,7 @@ import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
 import { CategoryInput } from './CategoryInput';
+import { explorePositions, readExploreFilters } from './exploreNavigation';
 import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
 import { PosterImage } from '../../shared/ui/creative/PosterImage';
 import './listings.css';
@@ -54,10 +55,16 @@ function ListingsResults({
   filters = {},
   own = false,
   editorial = false,
+  origin,
+  onOpen,
+  onReady,
 }: {
   filters?: ListingFilters;
   own?: boolean;
   editorial?: boolean;
+  origin?: { key: string; search: string; applied: boolean };
+  onOpen?: (listingId: string) => void;
+  onReady?: () => void;
 }) {
   const api = useApi();
   const { kind, category, query, ownerId } = filters;
@@ -73,6 +80,16 @@ function ListingsResults({
       current = false;
     };
   }, [api, kind, category, query, ownerId, attempt]);
+  useEffect(() => {
+    if (!editorial || !result?.ok || !onReady) return;
+    const frame = requestAnimationFrame(onReady);
+    return () => cancelAnimationFrame(frame);
+  }, [editorial, result, onReady]);
+  const linkProps = (listingId: string) => ({
+    id: `explore-link-${listingId}`,
+    state: origin ? { fromExplore: origin } : undefined,
+    onClick: () => onOpen?.(listingId),
+  });
   if (!result) return <CreativeFeedback kind="loading">正在加载…</CreativeFeedback>;
   if (!result.ok)
     return (
@@ -113,7 +130,12 @@ function ListingsResults({
           </div>
           <div className="creative-feature-grid" data-count={featured.length}>
             {featured.map((listing, index) => (
-              <FlipSkill key={listing.id} listing={listing} index={index + 1} />
+              <FlipSkill
+                key={listing.id}
+                listing={listing}
+                index={index + 1}
+                detailLinkProps={linkProps(listing.id)}
+              />
             ))}
           </div>
           {remaining.length > 0 && (
@@ -133,6 +155,21 @@ function ListingsResults({
                     <span className="creative-index-kind" data-kind={listing.kind}>
                       {kindLabel(listing.kind)}
                     </span>
+                    <span className="creative-index-thumb" aria-hidden="true">
+                      {listingArtwork(listing) === 'type' ? (
+                        <span>{listing.category}</span>
+                      ) : (
+                        <PosterImage
+                          art={
+                            listingArtwork(listing) as Exclude<
+                              ReturnType<typeof listingArtwork>,
+                              'type'
+                            >
+                          }
+                          thumbnail
+                        />
+                      )}
+                    </span>
                     <div className="creative-index-copy">
                       <h3>{listing.title}</h3>
                       <p>{listing.description}</p>
@@ -140,7 +177,11 @@ function ListingsResults({
                         {listing.category} / {nickname(listing.ownerId)}
                       </span>
                     </div>
-                    <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
+                    <Link
+                      {...linkProps(listing.id)}
+                      className="creative-detail-link"
+                      to={`/listings/${listing.id}`}
+                    >
                       查看详情 <span aria-hidden="true">↗</span>
                     </Link>
                   </article>
@@ -162,21 +203,56 @@ function ListingsResults({
 
 export function ExplorePage() {
   const { activeUserId } = useSession();
-  const [draft, setDraft] = useState({ kind: '', category: '', query: '' });
-  const [filters, setFilters] = useState<ListingFilters>({});
-  const [hasApplied, setHasApplied] = useState(false);
+  const location = useLocation();
+  const [, setSearchParams] = useSearchParams();
+  const filters = readExploreFilters(location.search);
+  const initialDraft = {
+    kind: filters.kind ?? '',
+    category: filters.category ?? '',
+    query: filters.query ?? '',
+  };
+  const [draftEdit, setDraftEdit] = useState<{
+    key: string;
+    values: { kind: string; category: string; query: string };
+    pendingSearch?: string;
+  }>({ key: location.key, values: initialDraft });
+  if (draftEdit.key !== location.key) {
+    // 自己应用/清空后的导航不覆盖随后立即发生的输入；后退等外部导航从网址恢复。
+    setDraftEdit({
+      key: location.key,
+      values: draftEdit.pendingSearch === location.search ? draftEdit.values : initialDraft,
+    });
+  }
+  const draft = draftEdit.values;
+  const setDraft = (values: typeof draftEdit.values) =>
+    setDraftEdit((previous) => ({ ...previous, values }));
+  const hasApplied = Boolean(location.search || location.state?.exploreApplied);
+  const restoredKey = useRef('');
+  const restorePosition = useCallback(() => {
+    if (restoredKey.current === location.key) return;
+    const saved = explorePositions.get(location.state?.restoreExploreKey ?? location.key);
+    if (!saved) return;
+    const link = document.getElementById(`explore-link-${saved.listingId}`);
+    if (!link) return;
+    restoredKey.current = location.key;
+    link.focus({ preventScroll: true });
+    window.scrollTo(0, saved.scrollY);
+  }, [location.key, location.state]);
   const pending =
     draft.kind !== (filters.kind ?? '') ||
     draft.category.trim() !== (filters.category ?? '') ||
     draft.query.trim() !== (filters.query ?? '');
   function apply(event: FormEvent) {
     event.preventDefault();
-    setFilters({
-      kind: draft.kind ? (draft.kind as ListingKind) : undefined,
-      category: draft.category.trim() || undefined,
-      query: draft.query.trim() || undefined,
-    });
-    setHasApplied(true);
+    const params = new URLSearchParams();
+    if (draft.kind) params.set('kind', draft.kind);
+    if (draft.category.trim()) params.set('category', draft.category.trim());
+    if (draft.query.trim()) params.set('q', draft.query.trim());
+    setDraftEdit((previous) => ({
+      ...previous,
+      pendingSearch: params.size ? `?${params}` : '',
+    }));
+    setSearchParams(params, { state: { exploreApplied: true } });
   }
   return (
     <section className="listings creative-explore" aria-label="探索技能">
@@ -221,15 +297,16 @@ export function ExplorePage() {
               <option value="need">寻求帮助</option>
             </select>
           </div>
-          <label className="listings-field creative-filter-category">
-            分类
+          <div className="listings-field creative-filter-category">
+            <label htmlFor="listings-category-filter">分类</label>
             <CategoryInput
-              type="text"
-              placeholder="选择或输入分类（精确匹配）"
+              key={location.key}
+              id="listings-category-filter"
+              emptyLabel="全部分类"
               value={draft.category}
-              onChange={(event) => setDraft({ ...draft, category: event.target.value })}
+              onChange={(category) => setDraft({ ...draft, category })}
             />
-          </label>
+          </div>
           <div className="listings-actions creative-filter-actions">
             <button className="listings-button creative-action is-primary" type="submit">
               <span className="creative-action-label">应用筛选</span>
@@ -241,9 +318,12 @@ export function ExplorePage() {
               className="listings-button creative-action is-secondary"
               type="button"
               onClick={() => {
-                setDraft({ kind: '', category: '', query: '' });
-                setFilters({});
-                setHasApplied(false);
+                setDraftEdit((previous) => ({
+                  ...previous,
+                  values: { kind: '', category: '', query: '' },
+                  pendingSearch: '',
+                }));
+                setSearchParams({}, { state: { exploreApplied: false } });
               }}
             >
               <span className="creative-reset-icon" aria-hidden="true">
@@ -271,6 +351,11 @@ export function ExplorePage() {
         key={`${activeUserId}:${JSON.stringify(filters)}`}
         filters={filters}
         editorial
+        origin={{ key: location.key, search: location.search, applied: hasApplied }}
+        onOpen={(listingId) =>
+          explorePositions.set(location.key, { listingId, scrollY: window.scrollY })
+        }
+        onReady={restorePosition}
       />
     </section>
   );
@@ -399,7 +484,14 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
           </p>
           <h2>技能信息详情</h2>
         </div>
-        <Link className="creative-detail-link" to="/explore">
+        <Link
+          className="creative-detail-link"
+          to={{ pathname: '/explore', search: location.state?.fromExplore?.search ?? '' }}
+          state={{
+            restoreExploreKey: location.state?.fromExplore?.key,
+            exploreApplied: location.state?.fromExplore?.applied,
+          }}
+        >
           返回探索 <span aria-hidden="true">↗</span>
         </Link>
       </header>
@@ -497,6 +589,13 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                       WORLD.
                     </span>
                     <PosterImage art="code" />
+                  </>
+                ) : artwork !== 'type' ? (
+                  <>
+                    <span className="creative-listing-art-title" aria-hidden="true">
+                      {listing.category}
+                    </span>
+                    <PosterImage art={artwork} className="creative-listing-theme-image" />
                   </>
                 ) : (
                   <div className="creative-listing-type-art" aria-hidden="true">

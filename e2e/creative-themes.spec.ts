@@ -1,3 +1,4 @@
+import { fillCategory } from './category-helpers';
 import { expect, test, type Page } from '@playwright/test';
 
 type Artwork = 'photo' | 'code' | 'type';
@@ -39,7 +40,7 @@ async function expectArtwork(page: Page, title: string, id: string, art: Artwork
 async function fillPost(page: Page, title: string, category: string) {
   const form = page.getByRole('form', { name: '帖子表单' });
   await form.getByLabel(/^标题/).fill(title);
-  await form.getByLabel(/^分类/).fill(category);
+  await fillCategory(form, category);
   await form.getByLabel(/^详细说明/).fill('一起练习，分享学习方法。');
   return form;
 }
@@ -74,7 +75,7 @@ test('主题配图：真实UI发布的新摄影和编程ID经筛选后使用对�
     await navigation(page, '探索技能').click();
     const filters = page.getByRole('form', { name: '筛选帖子' });
     await filters.getByLabel('关键词', { exact: true }).fill(entry.title);
-    await filters.getByLabel('分类', { exact: true }).fill(entry.category);
+    await fillCategory(filters, entry.category);
     await filters.getByRole('button', { name: '应用筛选', exact: true }).click();
     await expect(page.getByRole('article')).toHaveCount(1);
     await expectArtwork(page, entry.title, id, entry.art);

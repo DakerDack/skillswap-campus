@@ -1,0 +1,6 @@
+{
+  "pngSha256Verified": 8,
+  "thumbnailDimensionsVerified": 8,
+  "fullWebPBytes": 3583382,
+  "eightThumbnailWebPBytes": 198476
+}
