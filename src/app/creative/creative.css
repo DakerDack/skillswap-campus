@@ -9,9 +9,18 @@
   --creative-orange: #f5793b;
   --creative-ink: #151515;
   --creative-paper: #f8f5ef;
+  --creative-paper-image: url('/creative/round-2/paper-texture.png');
   --creative-muted: #ded8cf;
   --creative-sage: #97b6ac;
   --font-display: Anton, Impact, 'Arial Narrow', sans-serif;
+}
+@supports (background-image: image-set('paper.webp' type('image/webp'))) {
+  :root {
+    --creative-paper-image: image-set(
+      '/creative/round-2/paper-texture.webp' type('image/webp'),
+      '/creative/round-2/paper-texture.png' type('image/png')
+    );
+  }
 }
 .creative-preview {
   position: relative;

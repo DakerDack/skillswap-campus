@@ -1,7 +1,6 @@
+import { Component, lazy, Suspense, type ReactNode } from 'react';
 import { Link, NavLink, Route, Routes, matchPath, useLocation, useParams } from 'react-router-dom';
-import { ExplorePage, PublishPage, ListingDetailPage, MyListingsPanel } from '../features/listings';
-import { BookingRequest, BookingActions } from '../features/booking';
-import { BookingsPage, BookingDetailPage, BookingHistoryPanel } from '../features/fulfillment';
+import { CreativeFeedback } from '../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../shared/mocks/seed';
 import { useSession } from '../shared/session';
 import { CreativeHome } from './creative/CreativeHome';
@@ -9,6 +8,52 @@ import './creative/creative.css';
 import './creative/CreativeNavigation.css';
 import './creative/CreativeProfile.css';
 import './creative/CreativeWorkflow.css';
+
+const listings = () => import('../features/listings');
+const ExplorePage = lazy(async () => ({ default: (await listings()).ExplorePage }));
+const PublishPage = lazy(async () => ({ default: (await listings()).PublishPage }));
+const ListingDetailPage = lazy(async () => ({ default: (await listings()).ListingDetailPage }));
+const MyListingsPanel = lazy(async () => ({ default: (await listings()).MyListingsPanel }));
+const BookingViews = lazy(() => import('./creative/BookingViews'));
+const BookingRequest = lazy(async () => ({
+  default: (await import('../features/booking')).BookingRequest,
+}));
+const BookingActions = lazy(async () => ({
+  default: (await import('../features/booking')).BookingActions,
+}));
+const BookingDetailPage = lazy(async () => ({
+  default: (await import('../features/fulfillment')).BookingDetailPage,
+}));
+const BookingHistoryPanel = lazy(async () => ({
+  default: (await import('../features/fulfillment')).BookingHistoryPanel,
+}));
+
+class RouteBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <CreativeFeedback kind="error">
+        当前页面无法显示。可以先访问其他页面，刷新会恢复初始演示数据。
+        <button
+          className="creative-action is-secondary"
+          type="button"
+          onClick={() => window.location.reload()}
+        >
+          <span className="creative-action-label">刷新页面</span>
+          <span className="creative-reset-icon" aria-hidden="true">
+            ↻
+          </span>
+        </button>
+      </CreativeFeedback>
+    );
+  }
+}
 
 type PlaceholderProps = { title: string; description: string; owner?: string };
 
@@ -90,24 +135,28 @@ export function App() {
         </label>
       </header>
       <main className={bookingPage ? 'main creative-workflow-main' : 'main'}>
-        <Routes>
-          <Route path="/" element={<CreativeHome />} />
-          <Route path="/explore" element={<ExplorePage />} />
-          <Route path="/publish" element={<PublishPage />} />
-          <Route path="/listings/:id" element={<ListingRoute />} />
-          <Route path="/bookings" element={<BookingsPage />} />
-          <Route path="/bookings/:id" element={<BookingRoute />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route
-            path="*"
-            element={
-              <Placeholder
-                title="404 · 页面不存在"
-                description="此路径不存在，请使用顶部导航访问已定义的页面。"
+        <RouteBoundary key={pathname}>
+          <Suspense fallback={<CreativeFeedback kind="loading">正在加载页面…</CreativeFeedback>}>
+            <Routes>
+              <Route path="/" element={<CreativeHome />} />
+              <Route path="/explore" element={<ExplorePage />} />
+              <Route path="/publish" element={<PublishPage />} />
+              <Route path="/listings/:id" element={<ListingRoute />} />
+              <Route path="/bookings" element={<BookingViews />} />
+              <Route path="/bookings/:id" element={<BookingRoute />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route
+                path="*"
+                element={
+                  <Placeholder
+                    title="404 · 页面不存在"
+                    description="此路径不存在，请使用顶部导航访问已定义的页面。"
+                  />
+                }
               />
-            }
-          />
-        </Routes>
+            </Routes>
+          </Suspense>
+        </RouteBoundary>
       </main>
       <footer className="site-footer">
         {creative ? (
@@ -143,14 +192,26 @@ export function App() {
 
 function ListingRoute() {
   const { id = '' } = useParams();
-  return <ListingDetailPage bookingRequest={<BookingRequest listingId={id} />} />;
+  return (
+    <ListingDetailPage
+      bookingRequest={
+        <Suspense fallback={<CreativeFeedback kind="loading">正在加载预约表单…</CreativeFeedback>}>
+          <BookingRequest listingId={id} />
+        </Suspense>
+      }
+    />
+  );
 }
 
 function BookingRoute() {
   const { id = '' } = useParams();
   return (
     <BookingDetailPage
-      bookingActions={(onChanged) => <BookingActions bookingId={id} onChanged={onChanged} />}
+      bookingActions={(onChanged) => (
+        <Suspense fallback={<CreativeFeedback kind="loading">正在加载预约操作…</CreativeFeedback>}>
+          <BookingActions bookingId={id} onChanged={onChanged} />
+        </Suspense>
+      )}
     />
   );
 }

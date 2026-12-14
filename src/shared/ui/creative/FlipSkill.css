@@ -26,6 +26,7 @@
 .creative-flip-card {
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
 }
 .creative-flip-card::before,
 .creative-flip-card::after {
@@ -140,7 +141,7 @@
   position: absolute;
   inset: 0;
   content: '';
-  background: url('/creative/round-2/paper-texture.png') center/520px;
+  background: var(--creative-paper-image, url('/creative/round-2/paper-texture.png')) center/520px;
   opacity: 0.14;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -169,20 +170,26 @@
   position: absolute;
   right: -2%;
   bottom: 36px;
-  width: 72%;
+  width: 65%;
   height: 62%;
   object-fit: contain;
   transform: rotate(-4deg);
   pointer-events: none;
 }
-.creative-flip-theme-display {
+.creative-flip-front .creative-flip-theme-display {
   z-index: 1;
   top: 150px;
-  max-width: 48%;
-  font-size: clamp(30px, 3.6vw, 48px);
+  max-width: 2.05em;
+  font-size: clamp(30px, 11.5cqw, 48px);
   line-height: 1.1;
   font-weight: 800;
   overflow-wrap: anywhere;
+}
+@container (min-width: 490px) {
+  .creative-flip-front .creative-flip-theme-display {
+    max-width: 4.05em;
+    font-size: min(7cqw, 48px);
+  }
 }
 .creative-flip[data-kind='need']:not([data-art='photo']):not([data-art='code'])
   .creative-flip-front {
@@ -297,7 +304,7 @@
   inset: 0;
   z-index: -1;
   content: '';
-  background: url('/creative/round-2/paper-texture.png') center/600px;
+  background: var(--creative-paper-image, url('/creative/round-2/paper-texture.png')) center/600px;
   opacity: 0.12;
   pointer-events: none;
 }
