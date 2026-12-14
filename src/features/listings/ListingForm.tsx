@@ -3,6 +3,8 @@ import type { ApiResult, CreateListingInput, Listing, ListingKind } from '../../
 import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { validateListing, type ListingErrors } from './form';
 import './creative-listing-form.css';
+import { CategoryInput } from './CategoryInput';
+import { DescriptionTemplate } from './DescriptionTemplate';
 
 export function ListingForm({
   initial,
@@ -34,6 +36,7 @@ export function ListingForm({
   const mounted = useRef(true);
   const summary = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
+  const description = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -115,17 +118,10 @@ export function ListingForm({
             01
           </span>
           <span>
-            <span className="creative-form-kicker" aria-hidden="true">
-              THE EXCHANGE NOTE
-            </span>
             <strong>{initial ? '编辑帖子内容' : '填写帖子内容'}</strong>
           </span>
         </legend>
         <div className="creative-form-kind">
-          <div className="creative-form-kind-note">
-            <span aria-hidden="true">TYPE OF EXCHANGE</span>
-            <p>{initial ? '这份帖子的互助方向' : '先确定这次互助的方向。'}</p>
-          </div>
           {initial ? (
             <p className="creative-form-kind-value">
               帖子类型：{values.kind === 'offer' ? '提供技能' : '寻求帮助'}（发布后不可更改）
@@ -135,6 +131,7 @@ export function ListingForm({
               <label htmlFor={`${id}-kind`}>帖子类型</label>
               <select
                 id={`${id}-kind`}
+                aria-describedby={`${id}-kind-hint`}
                 value={values.kind}
                 onChange={(event) =>
                   setValues({ ...values, kind: event.target.value as ListingKind })
@@ -143,6 +140,9 @@ export function ListingForm({
                 <option value="offer">提供技能</option>
                 <option value="need">寻求帮助</option>
               </select>
+              <p className="creative-form-kind-hint" id={`${id}-kind-hint`}>
+                发布后不可更改
+              </p>
             </div>
           )}
         </div>
@@ -163,17 +163,14 @@ export function ListingForm({
               {field === 'description' ? (
                 <textarea
                   {...props}
+                  ref={description}
                   rows={6}
                   placeholder="写清你能提供的帮助或想解决的问题，以及适合的互助方式。"
                 />
+              ) : field === 'category' ? (
+                <CategoryInput {...props} onChange={(value) => change('category', value)} />
               ) : (
-                <input
-                  {...props}
-                  type="text"
-                  placeholder={
-                    field === 'title' ? '给这次互助起一个清楚的标题' : '例如：摄影、编程、语言'
-                  }
-                />
+                <input {...props} type="text" placeholder="给这次互助起一个清楚的标题" />
               )}
               {errors[field] && (
                 <p className="listing-field-error" id={`${id}-${field}-error`}>
@@ -200,11 +197,16 @@ export function ListingForm({
               <span className="creative-action-label">取消编辑</span>
             </button>
           )}
+          <DescriptionTemplate
+            kind={values.kind}
+            description={values.description}
+            onInsert={(text) => {
+              change('description', text);
+              description.current?.focus();
+            }}
+          />
         </div>
       </fieldset>
-      <p className="listings-lead creative-form-footnote">
-        演示数据在当前标签页内共享，刷新后恢复初始数据。
-      </p>
     </form>
   );
 }

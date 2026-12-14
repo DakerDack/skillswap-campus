@@ -10,7 +10,7 @@
   gap: 12px;
   height: 32px;
   margin-bottom: 10px;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -26,6 +26,7 @@
 .creative-flip-card {
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
 }
 .creative-flip-card::before,
 .creative-flip-card::after {
@@ -140,7 +141,7 @@
   position: absolute;
   inset: 0;
   content: '';
-  background: url('/creative/round-2/paper-texture.png') center/520px;
+  background: var(--creative-paper-image, url('/creative/round-2/paper-texture.png')) center/520px;
   opacity: 0.14;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -165,17 +166,49 @@
   transform: rotate(-5deg);
   pointer-events: none;
 }
-.creative-flip-stamp {
+.creative-flip-theme-image {
   position: absolute;
-  right: 24px;
-  top: 136px;
-  padding: 4px 0 4px 8px;
-  border-left: 1px solid currentColor;
-  font-size: 8px;
-  line-height: 1.4;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  opacity: 0.7;
+  right: -2%;
+  bottom: 36px;
+  width: 65%;
+  height: 62%;
+  object-fit: contain;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+.creative-flip-front .creative-flip-theme-display {
+  z-index: 1;
+  top: 150px;
+  max-width: 2.05em;
+  font-size: clamp(30px, 11.5cqw, 48px);
+  line-height: 1.1;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 490px) {
+  .creative-flip-front .creative-flip-theme-display {
+    max-width: 4.05em;
+    font-size: min(7cqw, 48px);
+  }
+}
+.creative-flip[data-kind='need']:not([data-art='photo']):not([data-art='code'])
+  .creative-flip-front {
+  background: var(--creative-ink);
+  color: var(--creative-paper);
+}
+.creative-flip[data-kind='need']:not([data-art='photo']):not([data-art='code'])
+  .creative-flip-front
+  :is(.creative-flip-heading, .creative-flip-display) {
+  color: var(--creative-paper);
+}
+.creative-flip[data-kind='need']:not([data-art='photo']):not([data-art='code'])
+  .creative-flip-front-bottom {
+  background: var(--creative-ink);
+  border-color: #ffffff55;
+}
+.creative-flip[data-kind='need']:not([data-art='photo']):not([data-art='code']) .creative-flip-cue {
+  --flip-dial-fill: var(--creative-paper);
+  --flip-dial-ink: var(--creative-ink);
 }
 .creative-flip-front-bottom {
   position: absolute;
@@ -215,7 +248,7 @@
   gap: 8px;
   min-height: 38px;
   padding: 0;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -271,17 +304,9 @@
   inset: 0;
   z-index: -1;
   content: '';
-  background: url('/creative/round-2/paper-texture.png') center/600px;
+  background: var(--creative-paper-image, url('/creative/round-2/paper-texture.png')) center/600px;
   opacity: 0.12;
   pointer-events: none;
-}
-.creative-flip-back-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #c4baab;
 }
 .creative-flip-description {
   display: block;
@@ -323,7 +348,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  min-height: 80px;
+  min-height: 64px;
   padding: 14px 0 6px;
 }
 .creative-flip-footer > span {
@@ -333,13 +358,8 @@
   overflow-wrap: anywhere;
 }
 .creative-flip-footer strong {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
-}
-.creative-flip-footer small {
-  font-size: 11px;
-  line-height: 1.5;
-  color: #625b51;
 }
 .creative-flip-footer a {
   display: inline-grid;
@@ -513,11 +533,6 @@
     left: 20px;
     top: 148px;
     font-size: 42px;
-  }
-  .creative-flip-stamp {
-    top: 132px;
-    font-size: 7px;
-    right: 15px;
   }
   .creative-flip-back {
     padding: 124px 20px 10px;

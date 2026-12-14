@@ -39,7 +39,9 @@ describe('共享 HTTP API：供需与身份', () => {
     expect(
       value(await api.listListings({ kind: 'need', category: '编程', query: 'PYTHON' })),
     ).toMatchObject([{ id: 'listing-python' }]);
-    expect(value(await api.listListings({ ownerId: 'demo-a' }))).toHaveLength(1);
+    const own = value(await api.listListings({ ownerId: 'demo-a' }));
+    expect(own).toHaveLength(10);
+    expect(own.every((listing) => listing.ownerId === 'demo-a')).toBe(true);
     expect(value(await api.getListing('listing-photo')).ownerId).toBe('demo-a');
     error(await api.getListing('missing'), 'NOT_FOUND');
   });

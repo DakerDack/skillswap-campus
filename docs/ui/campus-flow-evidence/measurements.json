@@ -1,0 +1,336 @@
+{
+  "stats": {
+    "startTime": "2026-12-12T17:31:06.638Z",
+    "duration": 50687.279,
+    "expected": 126,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "screenshots": [
+    "creative-1280",
+    "creative-375",
+    "template-375",
+    "detail-375",
+    "time-375",
+    "confirm-1440",
+    "reply-320",
+    "explore-375"
+  ],
+  "viewports": [375, 320, 768, 1280, 1440],
+  "views": 42,
+  "errors": [],
+  "baseline": {
+    "stage": "before",
+    "entry": "/assets/index-DgGfpSNB.js",
+    "entryHash": "9f16b27cd53b8b0f951bd38f86611242941504dce9011872c3c0a8198d731232",
+    "measuredAt": "2026-12-12T16:39:32.103Z",
+    "chrome": "158.0.8127.108",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "deviceScaleFactor": 2,
+    "network": {
+      "offline": false,
+      "latency": 40,
+      "downloadThroughput": 1250000,
+      "uploadThroughput": 500000,
+      "connectionType": "cellular4g"
+    },
+    "cpuSlowdown": 4,
+    "method": "5 empty Chrome contexts on loopback Vite preview. Main-document PerformanceResourceTiming plus navigation, /api/* excluded, registration worker traffic outside window not captured. Startup ends 500ms after networkidle, non-lazy image decode and fonts ready, before scrolling. LCP is last buffered candidate at that point; CLS is worst unsignaled session window. Tap is maximum Event Timing duration with nonzero interactionId on a single real touch flip, 16ms observation minimum, not field INP. Incomplete tap samples do not get a median.",
+    "median": {
+      "staticTransferBytes": 4940113,
+      "staticEncodedBodyBytes": 4937413,
+      "jsTransferBytes": 182985,
+      "jsDecodedBytes": 561418,
+      "cssDecodedBytes": 77034,
+      "lcpMs": 1392,
+      "cls": 0,
+      "tapEventMs": 32
+    },
+    "runs": [
+      {
+        "staticTransferBytes": 4940113,
+        "staticEncodedBodyBytes": 4937413,
+        "jsTransferBytes": 182985,
+        "jsDecodedBytes": 561418,
+        "cssDecodedBytes": 77034,
+        "lcpMs": 1448,
+        "cls": 0,
+        "tapEventMs": 48
+      },
+      {
+        "staticTransferBytes": 4940113,
+        "staticEncodedBodyBytes": 4937413,
+        "jsTransferBytes": 182985,
+        "jsDecodedBytes": 561418,
+        "cssDecodedBytes": 77034,
+        "lcpMs": 1392,
+        "cls": 0,
+        "tapEventMs": 24
+      },
+      {
+        "staticTransferBytes": 4940113,
+        "staticEncodedBodyBytes": 4937413,
+        "jsTransferBytes": 182985,
+        "jsDecodedBytes": 561418,
+        "cssDecodedBytes": 77034,
+        "lcpMs": 1368,
+        "cls": 0,
+        "tapEventMs": 32
+      },
+      {
+        "staticTransferBytes": 4940113,
+        "staticEncodedBodyBytes": 4937413,
+        "jsTransferBytes": 182985,
+        "jsDecodedBytes": 561418,
+        "cssDecodedBytes": 77034,
+        "lcpMs": 1392,
+        "cls": 0,
+        "tapEventMs": 24
+      },
+      {
+        "staticTransferBytes": 4940113,
+        "staticEncodedBodyBytes": 4937413,
+        "jsTransferBytes": 182985,
+        "jsDecodedBytes": 561418,
+        "cssDecodedBytes": 77034,
+        "lcpMs": 1388,
+        "cls": 0,
+        "tapEventMs": 40
+      }
+    ],
+    "firstLoad": [
+      {
+        "path": "/",
+        "transfer": 927,
+        "encoded": 627,
+        "decoded": 627,
+        "ms": 467
+      },
+      {
+        "path": "/assets/index-DgGfpSNB.js",
+        "transfer": 182985,
+        "encoded": 182685,
+        "decoded": 561418,
+        "ms": 231
+      },
+      {
+        "path": "/assets/index-B966BrHv.css",
+        "transfer": 14878,
+        "encoded": 14578,
+        "decoded": 77034,
+        "ms": 89
+      },
+      {
+        "path": "/favicon.svg",
+        "transfer": 509,
+        "encoded": 209,
+        "decoded": 209,
+        "ms": 66
+      },
+      {
+        "path": "/creative/round-2/campus-student-cutout.png",
+        "transfer": 1704536,
+        "encoded": 1704236,
+        "decoded": 1704236,
+        "ms": 3485
+      },
+      {
+        "path": "/creative/round-2/coding-desk.webp",
+        "transfer": 183790,
+        "encoded": 183490,
+        "decoded": 183490,
+        "ms": 763
+      },
+      {
+        "path": "/creative/round-2/camera-cutout.webp",
+        "transfer": 481848,
+        "encoded": 481548,
+        "decoded": 481548,
+        "ms": 1495
+      },
+      {
+        "path": "/creative/round-2/paper-texture.png",
+        "transfer": 2199528,
+        "encoded": 2199228,
+        "decoded": 2199228,
+        "ms": 3861
+      },
+      {
+        "path": "/creative/anton.ttf",
+        "transfer": 171112,
+        "encoded": 170812,
+        "decoded": 170812,
+        "ms": 747
+      }
+    ]
+  },
+  "candidate": {
+    "stage": "after-poster",
+    "entry": "/assets/index-DT1BBesL.js",
+    "entryHash": "0cb61fc00b3c36ba89e5f9215c4ec28828f75e360b8b0f42ef10b4f54b0064b1",
+    "measuredAt": "2026-12-12T17:34:45.717Z",
+    "chrome": "158.0.8127.108",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "deviceScaleFactor": 2,
+    "network": {
+      "offline": false,
+      "latency": 40,
+      "downloadThroughput": 1250000,
+      "uploadThroughput": 500000,
+      "connectionType": "cellular4g"
+    },
+    "cpuSlowdown": 4,
+    "method": "5 empty Chrome contexts on loopback Vite preview. Main-document PerformanceResourceTiming plus navigation, /api/* excluded, registration worker traffic outside window not captured. Startup ends 500ms after networkidle, non-lazy image decode and fonts ready, before scrolling. LCP is last buffered candidate at that point; CLS is worst unsignaled session window. Tap is maximum Event Timing duration with nonzero interactionId on a single real touch flip, 16ms observation minimum, not field INP. Incomplete tap samples do not get a median.",
+    "median": {
+      "staticTransferBytes": 1432793,
+      "staticEncodedBodyBytes": 1429793,
+      "jsTransferBytes": 174177,
+      "jsDecodedBytes": 524009,
+      "cssDecodedBytes": 46696,
+      "lcpMs": 1048,
+      "cls": 0,
+      "tapEventMs": 24
+    },
+    "runs": [
+      {
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
+        "jsDecodedBytes": 524009,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 1104,
+        "cls": 0,
+        "tapEventMs": 40
+      },
+      {
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
+        "jsDecodedBytes": 524009,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 972,
+        "cls": 0,
+        "tapEventMs": 24
+      },
+      {
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
+        "jsDecodedBytes": 524009,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 1048,
+        "cls": 0,
+        "tapEventMs": 32
+      },
+      {
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
+        "jsDecodedBytes": 524009,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 1052,
+        "cls": 0,
+        "tapEventMs": 24
+      },
+      {
+        "staticTransferBytes": 1432793,
+        "staticEncodedBodyBytes": 1429793,
+        "jsTransferBytes": 174177,
+        "jsDecodedBytes": 524009,
+        "cssDecodedBytes": 46696,
+        "lcpMs": 984,
+        "cls": 0,
+        "tapEventMs": 24
+      }
+    ],
+    "firstLoad": [
+      {
+        "path": "/",
+        "transfer": 1101,
+        "encoded": 801,
+        "decoded": 801,
+        "ms": 457
+      },
+      {
+        "path": "/creative/anton.ttf",
+        "transfer": 171112,
+        "encoded": 170812,
+        "decoded": 170812,
+        "ms": 345
+      },
+      {
+        "path": "/assets/index-DT1BBesL.js",
+        "transfer": 76079,
+        "encoded": 75779,
+        "decoded": 226235,
+        "ms": 253
+      },
+      {
+        "path": "/assets/mock-worker-BGHSVcDQ.js",
+        "transfer": 98098,
+        "encoded": 97798,
+        "decoded": 297774,
+        "ms": 284
+      },
+      {
+        "path": "/assets/index-DNR1Zfvo.css",
+        "transfer": 9382,
+        "encoded": 9082,
+        "decoded": 46696,
+        "ms": 83
+      },
+      {
+        "path": "/favicon.svg",
+        "transfer": 509,
+        "encoded": 209,
+        "decoded": 209,
+        "ms": 62
+      },
+      {
+        "path": "/creative/round-2/campus-student-cutout.webp",
+        "transfer": 307942,
+        "encoded": 307642,
+        "decoded": 307642,
+        "ms": 780
+      },
+      {
+        "path": "/creative/round-2/coding-desk.webp",
+        "transfer": 183790,
+        "encoded": 183490,
+        "decoded": 183490,
+        "ms": 579
+      },
+      {
+        "path": "/creative/round-2/camera-cutout.webp",
+        "transfer": 481848,
+        "encoded": 481548,
+        "decoded": 481548,
+        "ms": 934
+      },
+      {
+        "path": "/creative/round-2/paper-texture.webp",
+        "transfer": 102932,
+        "encoded": 102632,
+        "decoded": 102632,
+        "ms": 379
+      }
+    ]
+  },
+  "history": {
+    "restored": true,
+    "errors": [],
+    "result": [
+      {
+        "worker": 1106,
+        "status": 200
+      }
+    ]
+  }
+}

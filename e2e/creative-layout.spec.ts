@@ -17,7 +17,7 @@ test('首页流程区仅链接到现有页面，发布与探索真实可操作�
       await expect(page.getByRole('form', { name: '帖子表单' })).toBeVisible();
     if (destination === '/explore') {
       await expect(page.getByRole('form', { name: '筛选帖子' })).toBeVisible();
-      await expect(page.getByRole('article')).toHaveCount(2);
+      await expect(page.getByRole('article')).toHaveCount(20);
     }
     await page
       .getByRole('navigation', { name: '主导航' })

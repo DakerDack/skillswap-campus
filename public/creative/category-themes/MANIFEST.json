@@ -1,0 +1,82 @@
+[
+  {
+    "name": "craft",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 2751764,
+    "webpBytes": 557206,
+    "thumbBytes": 28712,
+    "sha256": "f8573013b1a394debca7917d0c84aa8c5559ad71d1b4fc63f46eb7b1bd398af7"
+  },
+  {
+    "name": "design",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 2435588,
+    "webpBytes": 409852,
+    "thumbBytes": 18002,
+    "sha256": "7e8ebe0041cd1dcc0dc395d68dd82ea8126c98036d90546565faab95d81b5d67"
+  },
+  {
+    "name": "language",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 2536350,
+    "webpBytes": 435508,
+    "thumbBytes": 24592,
+    "sha256": "7d3f8c555e3766ad2373aa7cb845fea6c2bea433d32b989c8c759d06a3bbbf43"
+  },
+  {
+    "name": "life",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 3010976,
+    "webpBytes": 568698,
+    "thumbBytes": 26138,
+    "sha256": "f58ec47d732ba8abdbb7b33768c57117c4652483f12ee1e980c129c388480366"
+  },
+  {
+    "name": "music",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 2244020,
+    "webpBytes": 374024,
+    "thumbBytes": 21428,
+    "sha256": "74cc1003b1a9cb0f0f2a0810dff0fc9257d306a4e77a7644fc5bc8e26186e1ff"
+  },
+  {
+    "name": "office",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 1921997,
+    "webpBytes": 267692,
+    "thumbBytes": 20152,
+    "sha256": "0ddf4e034e6893fdac337fa1dd0b6fa39b38e2f01d31b3e2fc9c42690a4690cd"
+  },
+  {
+    "name": "sports",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 2598253,
+    "webpBytes": 608448,
+    "thumbBytes": 39364,
+    "sha256": "4d1c908afbca61c3f7550afd96c03b83c68aac183d7a032c4fce695caad3c0ac"
+  },
+  {
+    "name": "study",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [0, 254],
+    "pngBytes": 2305761,
+    "webpBytes": 361954,
+    "thumbBytes": 20088,
+    "sha256": "23bee786c09eecffad729596ecd53b933d12dc0e972a0a39c675bbbe50c0c96a"
+  }
+]

@@ -1,3 +1,4 @@
+import { fillCategory } from './category-helpers';
 import { expect, type Page } from '@playwright/test';
 import { test } from './online-fixtures';
 
@@ -135,7 +136,7 @@ for (const { name, kind, title, publisher, requester, comment } of [
     const form = page.getByRole('form', { name: '帖子表单' });
     await form.getByLabel('帖子类型', { exact: true }).selectOption(kind);
     await form.getByLabel(/^标题/).fill(title);
-    await form.getByLabel(/^分类/).fill('校园学习');
+    await fillCategory(form, '校园学习');
     await form.getByLabel(/^详细说明/).fill('希望在校园里开展一次一小时的实际练习。');
     await form.getByRole('button', { name: '发布帖子' }).click();
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();

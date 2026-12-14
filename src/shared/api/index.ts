@@ -1,5 +1,14 @@
 import { API_ERROR_CODES, type ApiResult, type SkillSwapApi, type UserId } from '../contracts';
 
+let pageRequests: AbortController | undefined;
+
+/** MSW 在 beforeunload 关闭当前客户端。旧文档仍可能收到响应或加载完分包。 */
+export function enablePageRequests() {
+  const controller = new AbortController();
+  pageRequests = controller;
+  window.addEventListener('beforeunload', () => controller.abort(), { once: true });
+}
+
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -26,6 +35,7 @@ export function createApi(getActorId: () => UserId): SkillSwapApi {
       const origin = typeof window === 'undefined' ? 'http://localhost' : window.location.origin;
       const response = await fetch(`${origin}/api${path}`, {
         method,
+        signal: pageRequests?.signal,
         headers: { 'X-Demo-User': getActorId(), 'Content-Type': 'application/json' },
         body: body === undefined ? undefined : JSON.stringify(body),
       });

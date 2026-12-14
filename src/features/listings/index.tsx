@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import type {
   ApiResult,
   Listing,
@@ -11,6 +11,10 @@ import { useApi, useSession } from '../../shared/session';
 import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
+import { ListingBooking } from './ListingBooking';
+import { CategoryInput } from './CategoryInput';
+import { CampusScenes, readScene } from './CampusScenes';
+import { explorePositions, readExploreFilters } from './exploreNavigation';
 import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
 import { PosterImage } from '../../shared/ui/creative/PosterImage';
 import './listings.css';
@@ -53,10 +57,18 @@ function ListingsResults({
   filters = {},
   own = false,
   editorial = false,
+  chooseScene,
+  origin,
+  onOpen,
+  onReady,
 }: {
   filters?: ListingFilters;
   own?: boolean;
   editorial?: boolean;
+  chooseScene?: (key: string) => void;
+  origin?: { key: string; search: string; applied: boolean };
+  onOpen?: (listingId: string) => void;
+  onReady?: () => void;
 }) {
   const api = useApi();
   const { kind, category, query, ownerId } = filters;
@@ -72,6 +84,16 @@ function ListingsResults({
       current = false;
     };
   }, [api, kind, category, query, ownerId, attempt]);
+  useEffect(() => {
+    if (!editorial || !result?.ok || !onReady) return;
+    const frame = requestAnimationFrame(onReady);
+    return () => cancelAnimationFrame(frame);
+  }, [editorial, result, onReady]);
+  const linkProps = (listingId: string) => ({
+    id: `explore-link-${listingId}`,
+    state: origin ? { fromExplore: origin } : undefined,
+    onClick: () => onOpen?.(listingId),
+  });
   if (!result) return <CreativeFeedback kind="loading">正在加载…</CreativeFeedback>;
   if (!result.ok)
     return (
@@ -79,21 +101,39 @@ function ListingsResults({
         {result.error.message}
       </CreativeFeedback>
     );
-  if (!result.data.length)
-    return (
-      <CreativeFeedback kind="empty">
-        {own ? '你还没有发布帖子。' : '没有符合条件的帖子，试试调整筛选条件。'}
-      </CreativeFeedback>
-    );
-  // 沿用当前筛选结果的顺序，优先各呈现一条供给/求助；每条只属于一个区域。
-  const featured = result.data.slice(0, 2);
-  if (featured.length === 2 && featured[0].kind === featured[1].kind) {
-    const otherKind = result.data.find((listing) => listing.kind !== featured[0].kind);
-    if (otherKind) featured[1] = otherKind;
-  }
-  const remaining = result.data.filter(
-    (listing) => !featured.some((item) => item.id === listing.id),
+  const scene = readScene(origin?.search ?? '');
+  const listings = scene
+    ? result.data.filter((listing) => scene.categories.includes(listing.category))
+    : result.data;
+  const sceneNav = chooseScene && (
+    <CampusScenes listings={result.data} active={scene} onChoose={chooseScene} />
   );
+  if (!listings.length)
+    return (
+      <>
+        {sceneNav}
+        <CreativeFeedback kind="empty">
+          {own
+            ? '你还没有发布帖子。'
+            : scene
+              ? `「${scene.label}」没有符合条件的帖子，试试其他场景。`
+              : '没有符合条件的帖子，试试调整筛选条件。'}
+        </CreativeFeedback>
+      </>
+    );
+  // 优先各呈现一条供给/求助。场景内尽量让两张海报展示不同分类。
+  const featured = listings.slice(0, 2);
+  if (featured.length === 2) {
+    const [first, second] = featured;
+    const opposite = listings.find((item) => item.kind !== first.kind);
+    const preferred = opposite ?? second;
+    featured[1] = scene
+      ? (listings.find(
+          (item) => item.kind === preferred.kind && item.category !== first.category,
+        ) ?? preferred)
+      : preferred;
+  }
+  const remaining = listings.filter((listing) => !featured.some((item) => item.id === listing.id));
   return (
     <>
       {!editorial && (
@@ -103,18 +143,22 @@ function ListingsResults({
       )}
       {editorial ? (
         <div className="creative-explore-content">
+          {sceneNav}
           <div className="creative-results-caption">
             <div className="creative-results-summary">
-              <span>ON THE BOARD</span>
-              <p>
-                共 <strong>{result.data.length}</strong> 条上架帖子
+              <p aria-live="polite" aria-atomic="true">
+                {scene && <b>{scene.label} / </b>}共 <strong>{listings.length}</strong> 条上架帖子
               </p>
             </div>
-            <span>翻到另一面，了解彼此的需要 ↻</span>
           </div>
           <div className="creative-feature-grid" data-count={featured.length}>
             {featured.map((listing, index) => (
-              <FlipSkill key={listing.id} listing={listing} index={index + 1} />
+              <FlipSkill
+                key={listing.id}
+                listing={listing}
+                index={index + 1}
+                detailLinkProps={linkProps(listing.id)}
+              />
             ))}
           </div>
           {remaining.length > 0 && (
@@ -126,26 +170,40 @@ function ListingsResults({
                 <span>其余 {remaining.length} 条供需</span>
               </header>
               <div className="creative-results-list">
-                {remaining.map((listing, index) => (
-                  <article key={listing.id} aria-label={listing.title}>
-                    <span className="creative-index-number">
-                      {String(index + featured.length + 1).padStart(2, '0')}
-                    </span>
-                    <span className="creative-index-kind" data-kind={listing.kind}>
-                      {kindLabel(listing.kind)}
-                    </span>
-                    <div className="creative-index-copy">
-                      <h3>{listing.title}</h3>
-                      <p>{listing.description}</p>
-                      <span>
-                        {listing.category} / {nickname(listing.ownerId)} · 已上架
+                {remaining.map((listing, index) => {
+                  const art = listingArtwork(listing);
+                  return (
+                    <article key={listing.id} aria-label={listing.title}>
+                      <span className="creative-index-number">
+                        {String(index + featured.length + 1).padStart(2, '0')}
                       </span>
-                    </div>
-                    <Link className="creative-detail-link" to={`/listings/${listing.id}`}>
-                      查看详情 <span aria-hidden="true">↗</span>
-                    </Link>
-                  </article>
-                ))}
+                      <span className="creative-index-kind" data-kind={listing.kind}>
+                        {kindLabel(listing.kind)}
+                      </span>
+                      <span className="creative-index-thumb" aria-hidden="true">
+                        {art === 'type' ? (
+                          <span>{listing.category}</span>
+                        ) : (
+                          <PosterImage art={art} thumbnail />
+                        )}
+                      </span>
+                      <div className="creative-index-copy">
+                        <h3>{listing.title}</h3>
+                        <p>{listing.description}</p>
+                        <span>
+                          {listing.category} / {nickname(listing.ownerId)}
+                        </span>
+                      </div>
+                      <Link
+                        {...linkProps(listing.id)}
+                        className="creative-detail-link"
+                        to={`/listings/${listing.id}`}
+                      >
+                        查看详情 <span aria-hidden="true">↗</span>
+                      </Link>
+                    </article>
+                  );
+                })}
               </div>
             </section>
           )}
@@ -163,44 +221,87 @@ function ListingsResults({
 
 export function ExplorePage() {
   const { activeUserId } = useSession();
-  const [draft, setDraft] = useState({ kind: '', category: '', query: '' });
-  const [filters, setFilters] = useState<ListingFilters>({});
-  const [hasApplied, setHasApplied] = useState(false);
+  const location = useLocation();
+  const [, setSearchParams] = useSearchParams();
+  const filters = readExploreFilters(location.search);
+  const scene = readScene(location.search);
+  const initialDraft = {
+    kind: filters.kind ?? '',
+    category: filters.category ?? '',
+    query: filters.query ?? '',
+  };
+  const [draftEdit, setDraftEdit] = useState<{
+    key: string;
+    values: { kind: string; category: string; query: string };
+    pendingSearch?: string;
+  }>({ key: location.key, values: initialDraft });
+  if (draftEdit.key !== location.key) {
+    // 自己应用/清空后的导航不覆盖随后立即发生的输入；后退等外部导航从网址恢复。
+    setDraftEdit({
+      key: location.key,
+      values: draftEdit.pendingSearch === location.search ? draftEdit.values : initialDraft,
+    });
+  }
+  const draft = draftEdit.values;
+  const setDraft = (values: typeof draftEdit.values) =>
+    setDraftEdit((previous) => ({ ...previous, values }));
+  const hasApplied = Boolean(
+    filters.kind || filters.category || filters.query || location.state?.exploreApplied,
+  );
+  const restoredKey = useRef('');
+  const restorePosition = useCallback(() => {
+    if (restoredKey.current === location.key) return;
+    const saved = explorePositions.get(location.state?.restoreExploreKey ?? location.key);
+    if (!saved) return;
+    const link = document.getElementById(`explore-link-${saved.listingId}`);
+    if (!link) return;
+    restoredKey.current = location.key;
+    link.focus({ preventScroll: true });
+    window.scrollTo(0, saved.scrollY);
+  }, [location.key, location.state]);
   const pending =
     draft.kind !== (filters.kind ?? '') ||
     draft.category.trim() !== (filters.category ?? '') ||
     draft.query.trim() !== (filters.query ?? '');
+  function updateSearch(params: URLSearchParams, exploreApplied: boolean) {
+    setDraftEdit((previous) => ({
+      ...previous,
+      pendingSearch: params.size ? `?${params}` : '',
+    }));
+    setSearchParams(params, { state: { exploreApplied } });
+  }
   function apply(event: FormEvent) {
     event.preventDefault();
-    setFilters({
-      kind: draft.kind ? (draft.kind as ListingKind) : undefined,
-      category: draft.category.trim() || undefined,
-      query: draft.query.trim() || undefined,
-    });
-    setHasApplied(true);
+    const params = new URLSearchParams();
+    if (draft.kind) params.set('kind', draft.kind);
+    if (draft.category.trim()) params.set('category', draft.category.trim());
+    if (draft.query.trim()) params.set('q', draft.query.trim());
+    if (scene && (!draft.category.trim() || scene.categories.includes(draft.category.trim()))) {
+      params.set('scene', scene.key);
+    }
+    updateSearch(params, true);
+  }
+  function chooseScene(key: string) {
+    if (key === (scene?.key ?? '')) return;
+    const params = new URLSearchParams(location.search);
+    if (key) params.set('scene', key);
+    else params.delete('scene');
+    updateSearch(params, hasApplied);
   }
   return (
     <section className="listings creative-explore" aria-label="探索技能">
       <header className="listings-heading">
         <div>
-          <span className="creative-explore-kicker">THE CAMPUS MARKET / 校园技能集市</span>
           <h2 className="creative-explore-title" aria-label="探索技能">
             <span>EXPLORE</span>
             <em>SKILLS.</em>
           </h2>
-          <p className="listings-lead">探索技能，寻找需求。你的下一次互助，从这里开始。</p>
         </div>
         <div className="creative-explore-note">
-          <span className="creative-explore-star" aria-hidden="true">
-            ✳
-          </span>
-          <p>
-            EVERY SKILL
-            <br />
-            HAS ANOTHER SIDE.
-          </p>
-          <Link className="creative-action is-publish" to="/publish">
-            <span className="creative-action-label">发布技能或需求</span>
+          <Link className="creative-action is-publish" to="/publish" aria-label="发布技能或需求">
+            <span className="creative-action-label">
+              发布<span>技能或需求</span>
+            </span>
             <span className="creative-action-icon" aria-hidden="true">
               ↗
             </span>
@@ -208,13 +309,6 @@ export function ExplorePage() {
         </div>
       </header>
       <form className="listings-filters" aria-label="筛选帖子" onSubmit={apply}>
-        <div className="creative-filter-heading">
-          <div>
-            <span>FIND YOUR NEXT EXCHANGE</span>
-            <h3>筛选供需</h3>
-          </div>
-          <p>按关键词、供需类型或分类查找</p>
-        </div>
         <div className="creative-filter-controls">
           <label className="listings-field creative-filter-search">
             关键词
@@ -239,29 +333,33 @@ export function ExplorePage() {
               <option value="need">寻求帮助</option>
             </select>
           </div>
-          <label className="listings-field creative-filter-category">
-            分类
-            <input
-              type="text"
-              placeholder="例如：摄影（精确匹配）"
+          <div className="listings-field creative-filter-category">
+            <label htmlFor="listings-category-filter">分类</label>
+            <CategoryInput
+              key={location.key}
+              id="listings-category-filter"
+              emptyLabel="全部分类"
               value={draft.category}
-              onChange={(event) => setDraft({ ...draft, category: event.target.value })}
+              onChange={(category) => setDraft({ ...draft, category })}
             />
-          </label>
+          </div>
           <div className="listings-actions creative-filter-actions">
-            <button className="listings-button creative-action is-primary" type="submit">
+            <button className="creative-action is-primary" type="submit">
               <span className="creative-action-label">应用筛选</span>
               <span className="creative-action-icon" aria-hidden="true">
                 ↗
               </span>
             </button>
             <button
-              className="listings-button creative-action is-secondary"
+              className="creative-action is-secondary"
               type="button"
               onClick={() => {
-                setDraft({ kind: '', category: '', query: '' });
-                setFilters({});
-                setHasApplied(false);
+                setDraftEdit((previous) => ({
+                  ...previous,
+                  values: { kind: '', category: '', query: '' },
+                  pendingSearch: '',
+                }));
+                setSearchParams({}, { state: { exploreApplied: false } });
               }}
             >
               <span className="creative-reset-icon" aria-hidden="true">
@@ -271,25 +369,34 @@ export function ExplorePage() {
             </button>
           </div>
         </div>
-        <div className="creative-filter-receipt" data-pending={pending}>
+        <div
+          className="creative-filter-receipt"
+          data-pending={pending}
+          data-idle={!pending && !hasApplied}
+        >
           <p role="status">
             <span className="creative-filter-signal" aria-hidden="true">
               {pending ? '○' : '✓'}
             </span>
-            {pending ? '条件待应用' : hasApplied ? '筛选已应用' : '浏览全部供需'}
+            {pending ? '条件待应用' : hasApplied ? '筛选已应用' : (scene?.label ?? '浏览全部供需')}
           </p>
           <div className="creative-filter-tags" role="group" aria-label="当前已应用条件">
-            <span>{filters.kind ? kindLabel(filters.kind) : '全部类型'}</span>
+            {filters.kind && <span>{kindLabel(filters.kind)}</span>}
             {filters.category && <span>分类 / {filters.category}</span>}
             {filters.query && <span>关键词 / {filters.query}</span>}
           </div>
-          {pending && <span className="creative-filter-pending-note">点击应用，更新下方结果</span>}
         </div>
       </form>
       <ListingsResults
         key={`${activeUserId}:${JSON.stringify(filters)}`}
         filters={filters}
         editorial
+        chooseScene={chooseScene}
+        origin={{ key: location.key, search: location.search, applied: hasApplied }}
+        onOpen={(listingId) =>
+          explorePositions.set(location.key, { listingId, scrollY: window.scrollY })
+        }
+        onReady={restorePosition}
       />
     </section>
   );
@@ -310,9 +417,6 @@ export function PublishPage() {
             POST A <em>POSSIBILITY.</em>
           </p>
           <h2>发布技能或需求</h2>
-          <p className="listings-lead">
-            写清你能提供什么，或需要怎样的帮助。当前身份：{nickname(activeUserId)}
-          </p>
         </div>
         <Link className="creative-detail-link" to="/explore">
           返回探索 <span aria-hidden="true">↗</span>
@@ -330,24 +434,6 @@ export function PublishPage() {
             }
           />
         </div>
-        <aside className="creative-publish-guide" aria-label="填写提示">
-          <span className="creative-listing-eyebrow">A GOOD PLACE TO START</span>
-          <h3>把事情，说具体。</h3>
-          <ol>
-            <li>
-              <h4>先写清想做的事</h4>
-              <p>标题写明你能分享的技能，或想解决的问题，让同学一眼看懂。</p>
-            </li>
-            <li>
-              <h4>再给出一点线索</h4>
-              <p>分类简洁准确。详细说明适合谁、已有基础，以及希望获得怎样的帮助。</p>
-            </li>
-            <li>
-              <h4>发布之后，仍可调整</h4>
-              <p>你可以编辑内容、上架或下架。帖子类型发布后不可更改。</p>
-            </li>
-          </ol>
-        </aside>
       </div>
     </section>
   );
@@ -356,6 +442,9 @@ export function PublishPage() {
 export function ListingDetailPage({ bookingRequest }: { bookingRequest: ReactNode }) {
   const { id = '' } = useParams();
   const { activeUserId } = useSession();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
   return <ListingDetail key={`${activeUserId}:${id}`} id={id} bookingRequest={bookingRequest} />;
 }
 
@@ -370,17 +459,21 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
   const [editing, setEditing] = useState(false);
   const [changing, setChanging] = useState(false);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState<string>(
+  const [notice, setNotice] = useState<{ message: string; published?: boolean } | undefined>(
     location.state?.actorId === activeUserId && typeof location.state?.listingMessage === 'string'
-      ? location.state.listingMessage
-      : '',
+      ? { message: location.state.listingMessage, published: true }
+      : undefined,
   );
   const busy = useRef(false);
   const mounted = useRef(true);
   const editButton = useRef<HTMLButtonElement>(null);
+  const actionFeedback = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!editing) editButton.current?.focus();
   }, [editing]);
+  useEffect(() => {
+    actionFeedback.current?.scrollIntoView({ block: 'nearest' });
+  }, [notice, error]);
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -413,14 +506,16 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
     busy.current = true;
     setChanging(true);
     setError('');
-    setNotice('');
+    setNotice(undefined);
     const response = await api.updateListing(listing.id, { active: !listing.active });
     busy.current = false;
     if (!mounted.current) return;
     setChanging(false);
     if (response.ok) {
       setResult(response);
-      setNotice(response.data.active ? '帖子已上架。' : '帖子已下架，已有预约不受影响。');
+      setNotice({
+        message: response.data.active ? '帖子已上架。' : '帖子已下架，已有预约不受影响。',
+      });
     } else setError(response.error.message);
   }
 
@@ -439,7 +534,14 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
           </p>
           <h2>技能信息详情</h2>
         </div>
-        <Link className="creative-detail-link" to="/explore">
+        <Link
+          className="creative-detail-link"
+          to={{ pathname: '/explore', search: location.state?.fromExplore?.search ?? '' }}
+          state={{
+            restoreExploreKey: location.state?.fromExplore?.key,
+            exploreApplied: location.state?.fromExplore?.applied,
+          }}
+        >
           返回探索 <span aria-hidden="true">↗</span>
         </Link>
       </header>
@@ -452,9 +554,11 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
       ) : (
         listing && (
           <>
-            {notice && <CreativeFeedback kind="success">{notice}</CreativeFeedback>}
             <div className="creative-listing-overview">
               <article className="listing-detail creative-listing-sheet">
+                {notice?.published && (
+                  <CreativeFeedback kind="success">{notice.message}</CreativeFeedback>
+                )}
                 <div className="listing-card-top">
                   <span className="listing-kind" data-kind={listing.kind}>
                     {kindLabel(listing.kind)}
@@ -489,7 +593,7 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                       disabled={changing}
                       onClick={() => {
                         setEditing(true);
-                        setNotice('');
+                        setNotice(undefined);
                         setError('');
                       }}
                     >
@@ -513,10 +617,16 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                     </button>
                   </div>
                 )}
-                {error && (
-                  <CreativeFeedback kind="error" onRetry={() => void toggle(listing)}>
-                    {error}
-                  </CreativeFeedback>
+                {(error || (notice && !notice.published)) && (
+                  <div ref={actionFeedback} className="creative-listing-feedback">
+                    {error ? (
+                      <CreativeFeedback kind="error" onRetry={() => void toggle(listing)}>
+                        {error}
+                      </CreativeFeedback>
+                    ) : (
+                      <CreativeFeedback kind="success">{notice?.message}</CreativeFeedback>
+                    )}
+                  </div>
                 )}
               </article>
               <figure className="creative-listing-art" data-art={artwork}>
@@ -537,6 +647,13 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                       WORLD.
                     </span>
                     <PosterImage art="code" />
+                  </>
+                ) : artwork !== 'type' ? (
+                  <>
+                    <span className="creative-listing-art-title" aria-hidden="true">
+                      {listing.category}
+                    </span>
+                    <PosterImage art={artwork} className="creative-listing-theme-image" />
                   </>
                 ) : (
                   <div className="creative-listing-type-art" aria-hidden="true">
@@ -559,18 +676,20 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                   onSaved={(saved) => {
                     setResult({ ok: true, data: saved });
                     setEditing(false);
-                    setNotice('修改已保存。');
+                    setNotice({ message: '修改已保存。' });
                   }}
                   onCancel={() => setEditing(false)}
                 />
               </div>
             )}
-            {!listing.active && (
+            {!listing.active && !notice && (
               <CreativeFeedback kind="empty">
                 帖子已下架，其他同学无法新建预约；已有预约不受影响。
               </CreativeFeedback>
             )}
-            {!own && listing.active && bookingRequest}
+            {!own && listing.active && (
+              <ListingBooking kind={listing.kind}>{bookingRequest}</ListingBooking>
+            )}
             {own && (
               <p className="listings-lead creative-listing-owner-note">
                 这是你的帖子，不能预约自己的帖子。
@@ -578,9 +697,6 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
             )}
             <section className="listing-reviews creative-listing-reviews" aria-label="帖子评价">
               <header className="creative-listing-reviews-heading">
-                <span className="creative-listing-section-label" aria-hidden="true">
-                  02 / FROM THE CAMPUS
-                </span>
                 <h3>同学评价</h3>
               </header>
               {!reviews ? (
@@ -624,7 +740,6 @@ export function MyListingsPanel() {
             YOUR <em>BOARD.</em>
           </p>
           <h2>我的发布</h2>
-          <p className="listings-lead">{nickname(activeUserId)}的技能与求助，包含已下架帖子。</p>
         </div>
         <Link className="creative-action is-primary" to="/publish">
           <span className="creative-action-label">发布技能或需求</span>

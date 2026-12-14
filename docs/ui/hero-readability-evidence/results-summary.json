@@ -1,0 +1,26 @@
+{
+  "red": {
+    "startTime": "2026-12-10T12:40:51.482Z",
+    "duration": 7831.268,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "green": {
+    "startTime": "2026-12-10T12:42:06.562Z",
+    "duration": 10528.409000000001,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "full": {
+    "startTime": "2026-12-10T12:44:03.266Z",
+    "duration": 43448.956000000006,
+    "expected": 110,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

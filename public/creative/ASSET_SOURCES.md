@@ -1,5 +1,7 @@
 # Creative Edition 素材来源
 
+2026-12-11 新增八类技能的原创编辑配图；完整提示词、原始 PNG 校验与 WebP/缩略图交付方式见 [category-themes/SOURCE.md](category-themes/SOURCE.md)。原摄影、编程及首页素材保持原样。
+
 记录日期：2026-12-03。此目录只包含项目使用的字体、原创生成照片及其来源记录；四张设计参考图没有复制到这里。
 
 ## Anton Display 字体
@@ -30,3 +32,7 @@
 ## 2026-12-10 海报交付副本
 
 `round-2/camera-cutout.webp`、`round-2/coding-desk.webp` 由相邻同名原始PNG以Pillow WebP quality=95、method=6、exact=True编码。原始PNG、其生成来源和元数据原样保留；副本不裁切、不改尺寸、构图或颜色意图，透明通道保持。编码是有损交付优化，不冒称新生成素材或像素无损；picture/source使用WebP，原PNG作为回退。具体体积及视觉核对见 docs/development/A-poster-preload-2026-12-10.md。
+
+## 2026-12-13 首页与纸纹交付副本
+
+`round-2/campus-student-cutout.webp` 与 `round-2/paper-texture.webp` 从相邻同名 PNG 通过 `cwebp -m 6 -exact` 分别以质量 94 和 88 编码。保留原图、尺寸及透明通道。人物用 picture，纸纹用 CSS image-set，均可回退原 PNG。编码为有损压缩。校园场景与预约视图使用项目内联 SVG，无外部图片请求。

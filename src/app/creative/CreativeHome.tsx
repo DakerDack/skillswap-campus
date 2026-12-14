@@ -13,7 +13,8 @@ function CampusCollage() {
       <div className="creative-home-orange-paper" />
       <div className="creative-home-paper-scrap" />
       <div className="creative-home-portrait">
-        <figure className="creative-home-photo">
+        <picture className="creative-home-photo">
+          <source srcSet="/creative/round-2/campus-student-cutout.webp" type="image/webp" />
           <img
             src="/creative/round-2/campus-student-cutout.png"
             alt=""
@@ -21,13 +22,12 @@ function CampusCollage() {
             height="1254"
             fetchPriority="high"
           />
-        </figure>
+        </picture>
       </div>
       <figure className="creative-home-coding-photo">
         <PosterImage art="code" />
         <figcaption>
           <span>CODE / CREATE</span>
-          <span>LEARN BY DOING ↗</span>
         </figcaption>
       </figure>
       <PosterImage art="photo" className="creative-home-camera" />
@@ -71,9 +71,8 @@ export function CreativeHome() {
     <div className="creative-home">
       <section className="creative-home-hero" aria-label="校园技能互助">
         <div className="creative-home-title-block">
-          <p className="creative-home-kicker">
+          <p className="creative-home-kicker" aria-hidden="true">
             <span />
-            CAMPUS SKILLS. SHARED POSSIBILITIES.
           </p>
           <div className="creative-home-title-wrap">
             <h1 className="creative-home-title" aria-label="让校园里的技能，成为彼此的帮助。">
@@ -104,7 +103,6 @@ export function CreativeHome() {
               <br />
               分享你会的，找到你想学的。
             </p>
-            <span>EXCHANGE WHAT YOU KNOW. GROW TOGETHER.</span>
           </div>
           <div className="creative-home-actions">
             <Link className="creative-home-link creative-home-link-primary" to="/explore">
@@ -114,21 +112,15 @@ export function CreativeHome() {
               发布需求<span aria-hidden="true">＋</span>
             </Link>
           </div>
-          <p className="creative-home-footnote">
-            不必什么都会。<span>从你擅长的一件事开始。</span>
-          </p>
         </div>
       </section>
 
       <section className="home-market" aria-labelledby="home-market-title">
         <header className="home-market-heading">
-          <span className="home-market-edition">
-            01 / <br />
-            THE CAMPUS <br />
-            BOARD
+          <span className="home-market-edition" aria-hidden="true">
+            01 /
           </span>
           <div className="home-market-title-copy">
-            <p className="home-market-eyebrow">FROM ONE STUDENT TO ANOTHER</p>
             <h2 id="home-market-title">
               有些事，<span>刚好可以一起学。</span>
             </h2>
@@ -151,11 +143,6 @@ export function CreativeHome() {
           ) : (
             listings.slice(0, 2).map((listing, index) => (
               <div className="home-market-card" key={listing.id}>
-                <span className="home-market-caption">
-                  {listing.kind === 'offer'
-                    ? 'SOMETHING TO SHARE / 我可以教你'
-                    : 'SOMETHING TO LEARN / 我想学一点'}
-                </span>
                 <FlipSkill listing={listing} index={index + 1} />
               </div>
             ))
@@ -165,10 +152,8 @@ export function CreativeHome() {
 
       <section className="home-steps" aria-labelledby="home-steps-title">
         <header className="home-steps-heading">
-          <span className="home-steps-edition">
-            02 / <br />
-            HOW IT <br />
-            WORKS
+          <span className="home-steps-edition" aria-hidden="true">
+            02 /
           </span>
           <h2 id="home-steps-title">把供需，连成一次互助。</h2>
         </header>
@@ -178,7 +163,6 @@ export function CreativeHome() {
               01
             </span>
             <h3>发布供需</h3>
-            <p>写下你能提供的技能，或希望得到的帮助。</p>
             <Link className="home-steps-link creative-detail-link" to="/publish">
               发布供需<span aria-hidden="true">↗</span>
             </Link>
@@ -188,7 +172,6 @@ export function CreativeHome() {
               02
             </span>
             <h3>预约互助</h3>
-            <p>探索供需帖子，进入详情查看预约入口。</p>
             <Link className="home-steps-link creative-detail-link" to="/explore">
               探索供需<span aria-hidden="true">↗</span>
             </Link>
@@ -198,15 +181,11 @@ export function CreativeHome() {
               03
             </span>
             <h3>完成评价</h3>
-            <p>互助结束后，由实际需求者在订单内确认完成并评价。</p>
             <Link className="home-steps-link creative-detail-link" to="/bookings">
               查看预约<span aria-hidden="true">↗</span>
             </Link>
           </li>
         </ol>
-        <p className="home-steps-boundary">
-          同一标签页内可体验发布、预约、完成与评价；刷新后恢复初始数据。
-        </p>
       </section>
     </div>
   );

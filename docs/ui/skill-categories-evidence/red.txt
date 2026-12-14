@@ -1,0 +1,51 @@
+
+[WebServer] (node:11820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+[WebServer] (node:36020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+
+(node:38768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] [installed-chrome] › e2e\skill-categories.spec.ts:3:1 › 十类校园技能各有供给与求助，分类和类型组合筛选准确且不重复
+  1) [installed-chrome] › e2e\skill-categories.spec.ts:3:1 › 十类校园技能各有供给与求助，分类和类型组合筛选准确且不重复 ─────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('article')
+    Expected: 20
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('article') with timeout 5000ms
+      - waiting for getByRole('article')
+        2 × locator resolved to 0 elements
+          - unexpected value "0"
+        11 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      3 | test('十类校园技能各有供给与求助，分类和类型组合筛选准确且不重复', async ({ page }) => {
+      4 |   await page.goto('/explore');
+    > 5 |   await expect(page.getByRole('article')).toHaveCount(20);
+        |                                           ^
+      6 |   const listings = await page.evaluate(async () =>
+      7 |     (await fetch('/api/listings', { headers: { 'X-Demo-User': 'demo-a' } })).json(),
+      8 |   );
+        at D:\SkillSwap Campus\e2e\skill-categories.spec.ts:5:43
+
+    Error Context: artifacts\creative-edition\skill-categories-2026-12-11\red-browser\skill-categories-十类校园技能各有供给与求助，分类和类型组合筛选准确且不重复-installed-chrome\error-context.md
+
+
+  1 failed
+    [installed-chrome] › e2e\skill-categories.spec.ts:3:1 › 十类校园技能各有供给与求助，分类和类型组合筛选准确且不重复 ──────────

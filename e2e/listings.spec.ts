@@ -1,3 +1,4 @@
+import { fillCategory } from './category-helpers';
 import { expect, test, type Page } from '@playwright/test';
 
 type FetchControlWindow = Window & {
@@ -18,7 +19,7 @@ async function fillListing(
   description = '同学之间互相帮助。',
 ) {
   await form(page).getByLabel(/^标题/).fill(title);
-  await form(page).getByLabel(/^分类/).fill(category);
+  await fillCategory(form(page), category);
   await form(page)
     .getByLabel(/^详细说明/)
     .fill(description);
@@ -122,23 +123,23 @@ for (const [kind, label, title] of [
 test('A：关键词、供需类型和精确分类可组合筛选，支持空结果及清空', async ({ page }) => {
   await page.goto('/explore');
   const filters = page.getByRole('form', { name: '筛选帖子' });
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await filters.getByLabel('关键词', { exact: true }).fill('pYtHoN');
   await filters.getByLabel('关键词', { exact: true }).press('Enter');
   await expect(page.getByRole('article')).toHaveCount(1);
   await expect(card(page, '希望学习 Python 入门')).toBeVisible();
   await filters.getByLabel('关键词', { exact: true }).fill('');
   await filters.getByLabel('供需类型', { exact: true }).selectOption({ label: '提供技能' });
-  await filters.getByLabel('分类', { exact: true }).fill('摄影');
+  await fillCategory(filters, '摄影');
   await filters.getByRole('button', { name: '应用筛选' }).click();
   await expect(card(page, '校园摄影入门指导')).toBeVisible();
   await expect(page.getByRole('article')).toHaveCount(1);
-  await filters.getByLabel('分类', { exact: true }).fill('摄');
+  await fillCategory(filters, '摄');
   await filters.getByRole('button', { name: '应用筛选' }).click();
   await expect(page.getByRole('article')).toHaveCount(0);
   await expect(page.getByRole('main')).toContainText('没有符合条件的帖子');
   await filters.getByRole('button', { name: '清空筛选' }).click();
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await expect(filters.getByLabel('关键词', { exact: true })).toHaveValue('');
   await expect(filters.getByLabel('分类', { exact: true })).toHaveValue('');
   await expect(filters.getByLabel('供需类型', { exact: true })).toHaveValue('');
@@ -154,7 +155,7 @@ test('A：作者编辑、取消编辑、下架和重新上架均改变真实共�
   await form(page).getByRole('button', { name: '取消编辑' }).click();
   await expect(page.getByRole('heading', { name: '校园摄影入门指导', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '编辑帖子', exact: true }).click();
-  await expect(form(page).getByRole('combobox')).toHaveCount(0);
+  await expect(form(page).getByRole('combobox', { name: '帖子类型', exact: true })).toHaveCount(0);
   await expect(form(page)).toContainText('发布后不可更改');
   await fillListing(page, '  摄影周末互助  ', ' 影像 ', ' 更新后的互助安排。 ');
   await form(page).getByRole('button', { name: '保存修改' }).click();
@@ -249,6 +250,8 @@ test('A：空白字段阻止提交并聚焦错误摘要，输入不丢失', asyn
   await expect(summary).toContainText('分类');
   await expect(summary).toContainText('详细说明');
   await expect(summary).toBeFocused();
+  await expect(form(page).getByLabel(/^分类/)).toHaveAttribute('aria-invalid', 'true');
+  await expect(form(page).getByLabel(/^分类/)).toHaveCSS('border-top-color', 'rgb(160, 54, 39)');
   await expect(form(page).getByLabel(/^标题/)).toHaveValue('   ');
   await expect(page).toHaveURL(/\/publish$/);
   const listings = await page.evaluate(async () =>
@@ -258,7 +261,7 @@ test('A：空白字段阻止提交并聚焦错误摘要，输入不丢失', asyn
       })
     ).json(),
   );
-  expect(listings.data).toHaveLength(2);
+  expect(listings.data).toHaveLength(20);
 });
 
 test('A：发布网络失败保留已填内容，可原表单重试成功', async ({ page }) => {
@@ -268,7 +271,9 @@ test('A：发布网络失败保留已填内容，可原表单重试成功', asyn
   await form(page).getByRole('button', { name: '发布帖子', exact: true }).click();
   await expect(form(page).getByRole('alert')).toContainText('请求失败');
   await expect(form(page).getByLabel(/^标题/)).toHaveValue('  失败后重试的互助  ');
-  await expect(form(page).getByLabel(/^分类/)).toHaveValue(' 学习 ');
+  await expect(form(page).getByRole('textbox', { name: '自定义分类', exact: true })).toHaveValue(
+    ' 学习 ',
+  );
   await expect(form(page).getByLabel(/^详细说明/)).toHaveValue(' 保留这段说明。 ');
   await form(page).getByRole('button', { name: '重试', exact: true }).click();
   await expect(page).toHaveURL(/\/listings\/[^/]+$/);
@@ -283,7 +288,9 @@ test('A：编辑PATCH失败保留内容与原数据，原表单重试后保存',
   await form(page).getByRole('button', { name: '保存修改', exact: true }).click();
   await expect(form(page).getByRole('alert')).toContainText('请求失败');
   await expect(form(page).getByLabel(/^标题/)).toHaveValue('  编辑失败后重试  ');
-  await expect(form(page).getByLabel(/^分类/)).toHaveValue(' 新分类 ');
+  await expect(form(page).getByRole('textbox', { name: '自定义分类', exact: true })).toHaveValue(
+    ' 新分类 ',
+  );
   await expect(form(page).getByLabel(/^详细说明/)).toHaveValue(' 保留未保存的说明。 ');
   expect((await listingData(page, 'listing-photo')).data.title).toBe('校园摄影入门指导');
   await form(page).getByRole('button', { name: '重试', exact: true }).click();
@@ -315,7 +322,7 @@ test('A：探索GET失败可以重试恢复真实列表', async ({ page }) => {
   await page.goto('/explore');
   await expect(page.getByRole('alert')).toContainText('请求失败');
   await page.getByRole('button', { name: '重试', exact: true }).click();
-  await expect(page.getByRole('article')).toHaveCount(2);
+  await expect(page.getByRole('article')).toHaveCount(20);
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
@@ -409,6 +416,10 @@ test('A：窄屏可用键盘完成发布且页面无横向溢出', async ({ page
   await page.keyboard.type('窄屏键盘互助');
   await page.keyboard.press('Tab');
   await expect(form(page).getByLabel(/^分类/)).toBeFocused();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('End');
+  await page.keyboard.press('Enter');
+  await expect(form(page).getByRole('textbox', { name: '自定义分类', exact: true })).toBeFocused();
   await page.keyboard.type('学习');
   await page.keyboard.press('Tab');
   await expect(form(page).getByLabel(/^详细说明/)).toBeFocused();

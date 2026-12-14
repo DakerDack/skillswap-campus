@@ -1,0 +1,28 @@
+
+[WebServer] (node:11900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer]
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:37292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 6 tests using 2 workers
+
+(node:43256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:42504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/6] [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：320px首页与探索均加载两个真实种子的对应图像
+[2/6] [installed-chrome] › e2e\creative-themes.spec.ts:48:3 › 主题配图：375px首页与探索均加载两个真实种子的对应图像
+[3/6] [installed-chrome] › e2e\creative-themes.spec.ts:59:1 › 主题配图：真实UI发布的新摄影和编程ID经筛选后使用对应图片
+[4/6] [installed-chrome] › e2e\creative-themes.spec.ts:84:1 › 主题配图：同一新ID从摄影编辑为语言再到编程，首页和探索都不残留旧主题
+[5/6] [installed-chrome] › e2e\skill-categories.spec.ts:3:1 › 十类校园技能各有供给与求助，分类和类型组合筛选准确且不重复
+[6/6] [installed-chrome] › e2e\skill-categories.spec.ts:64:3 › 手机分类 › 发布和编辑保留自定义分类，精确筛选及未知类别封面跟随最新数据
+  6 passed (10.3s)

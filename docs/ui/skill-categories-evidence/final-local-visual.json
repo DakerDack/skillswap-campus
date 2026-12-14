@@ -1,0 +1,45 @@
+{
+  "root": "http://127.0.0.1:4194",
+  "records": [
+    {
+      "width": 1440,
+      "keyboardSuggestion": "音"
+    },
+    {
+      "width": 1440,
+      "category": "音乐",
+      "count": 2,
+      "flip": true,
+      "detail": true
+    },
+    {
+      "width": 1280,
+      "category": "音乐",
+      "count": 2,
+      "flip": true,
+      "detail": true
+    },
+    {
+      "width": 768,
+      "category": "音乐",
+      "count": 2,
+      "flip": true,
+      "detail": true
+    },
+    {
+      "width": 375,
+      "category": "音乐",
+      "count": 2,
+      "flip": true,
+      "detail": true
+    },
+    {
+      "width": 320,
+      "category": "音乐",
+      "count": 2,
+      "flip": true,
+      "detail": true
+    }
+  ],
+  "errors": []
+}
