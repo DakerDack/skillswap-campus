@@ -17,14 +17,21 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run build",
+    "build:accounts": "tsc -b && vite build --mode accounts --outDir dist-accounts",
+    "db:local": "wrangler d1 execute skillswap-local --config wrangler.local.json --local --file=migrations/0001_accounts.sql",
+    "start:accounts": "wrangler pages dev dist-accounts --d1 DB=skillswap-local --ip 127.0.0.1 --compatibility-date=2025-08-01",
+    "dev:accounts": "npm run db:local -- --persist-to .wrangler/accounts && npm run build:accounts && npm run start:accounts -- --port 8793 --persist-to .wrangler/accounts",
+    "test:accounts": "playwright test --config account-tests/playwright.config.ts"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "7.18.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@eslint/js": "^9.20.0",
     "@playwright/test": "^1.51.0",
     "@types/node": "^22.13.0",
@@ -39,7 +46,8 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.24.0",
     "vite": "^6.1.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "wrangler": "^4.176.0"
   },
   "msw": {
     "workerDirectory": [
