@@ -163,3 +163,47 @@ test('访客不能写入，跨站提交被拒绝，重复失败受到限流', as
     expect(result.status()).toBe(i === 12 ? 429 : 403);
   }
 });
+test('示例迁移可重跑、按分类平衡，不接收预约并能预填同类发布', async ({ page }) => {
+  const name = uid();
+  await register(page, name);
+  const listings = await page.evaluate(
+    async (name) =>
+      (
+        await (
+          await fetch('/api/listings', { headers: { 'X-Account': encodeURIComponent(name) } })
+        ).json()
+      ).data as import('../src/shared/contracts').Listing[],
+    name,
+  );
+  const examples = listings.filter((item) => item.ownerId === 'SkillSwap 示例');
+  expect(examples).toHaveLength(60);
+  expect(new Set(examples.map((item) => item.title)).size).toBe(60);
+  const categories = new Set(examples.map((item) => item.category));
+  expect(categories.size).toBe(10);
+  for (const category of categories)
+    for (const kind of ['need', 'offer'])
+      expect(
+        examples.filter((item) => item.category === category && item.kind === kind),
+      ).toHaveLength(3);
+  const result = await page.evaluate(async (name) => {
+    const response = await fetch('/api/bookings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Account': encodeURIComponent(name) },
+      body: JSON.stringify({
+        listingId: 'listing-python',
+        scheduledAt: new Date(Date.now() + 86400000).toISOString(),
+      }),
+    });
+    return [response.status, (await response.json()).error?.code];
+  }, name);
+  expect(result).toEqual([409, 'INVALID_STATE']);
+  await page.goto('/listings/listing-python');
+  await expect(page.getByText('示例 · 不可预约')).toBeVisible();
+  await expect(page.getByRole('region', { name: '预约申请' })).toHaveCount(0);
+  await page.getByRole('link', { name: '发布同类帖子' }).click();
+  const form = page.getByRole('form', { name: '帖子表单' });
+  await expect(form.getByLabel('帖子类型', { exact: true })).toHaveValue('need');
+  await expect(form.getByLabel(/^分类/)).toHaveValue('编程');
+  await expect(form.getByLabel(/^标题/)).toHaveValue('');
+  await expect(form.getByLabel(/^详细说明/)).toHaveValue('');
+});
