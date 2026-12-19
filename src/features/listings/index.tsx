@@ -12,7 +12,8 @@ import { CreativeFeedback } from '../../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../../shared/mocks/seed';
 import { ListingForm } from './ListingForm';
 import { ListingBooking } from './ListingBooking';
-import { CategoryInput } from './CategoryInput';
+import { EXAMPLE_OWNER } from '../../shared/contracts';
+import { CategoryInput, LISTING_CATEGORIES } from './CategoryInput';
 import { CampusScenes, readScene } from './CampusScenes';
 import { explorePositions, readExploreFilters } from './exploreNavigation';
 import { FlipSkill, listingArtwork } from '../../shared/ui/creative/FlipSkill';
@@ -125,12 +126,13 @@ function ListingsResults({
   const featured = listings.slice(0, 2);
   if (featured.length === 2) {
     const [first, second] = featured;
-    const opposite = listings.find((item) => item.kind !== first.kind);
+    const candidates = listings.filter((item) => item.ownerId !== EXAMPLE_OWNER);
+    const pool = candidates.length >= 2 ? candidates : listings;
+    const opposite = pool.find((item) => item.kind !== first.kind);
     const preferred = opposite ?? second;
     featured[1] = scene
-      ? (listings.find(
-          (item) => item.kind === preferred.kind && item.category !== first.category,
-        ) ?? preferred)
+      ? (pool.find((item) => item.kind === preferred.kind && item.category !== first.category) ??
+        preferred)
       : preferred;
   }
   const remaining = listings.filter((listing) => !featured.some((item) => item.id === listing.id));
@@ -147,7 +149,10 @@ function ListingsResults({
           <div className="creative-results-caption">
             <div className="creative-results-summary">
               <p aria-live="polite" aria-atomic="true">
-                {scene && <b>{scene.label} / </b>}共 <strong>{listings.length}</strong> 条上架帖子
+                {scene && <b>{scene.label} / </b>}共 <strong>{listings.length}</strong> 条
+                {listings.some((item) => item.ownerId === EXAMPLE_OWNER)
+                  ? '供需（含示例）'
+                  : '上架帖子'}
               </p>
             </div>
           </div>
@@ -403,6 +408,10 @@ export function ExplorePage() {
 }
 
 export function PublishPage() {
+  const query = new URLSearchParams(useLocation().search);
+  const category = LISTING_CATEGORIES.find((c) => c === query.get('category'));
+  const kind = query.get('kind');
+
   const { activeUserId } = useSession();
   const api = useApi();
   const navigate = useNavigate();
@@ -426,6 +435,9 @@ export function PublishPage() {
         <div className="creative-publish-form">
           <ListingForm
             key={activeUserId}
+            preset={
+              category && (kind === 'offer' || kind === 'need') ? { category, kind } : undefined
+            }
             onSubmit={(input) => api.createListing(input)}
             onSaved={(listing) =>
               navigate(`/listings/${listing.id}`, {
@@ -521,6 +533,7 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
 
   const listing = result?.ok ? result.data : undefined;
   const own = listing?.ownerId === activeUserId;
+  const example = listing?.ownerId === EXAMPLE_OWNER;
   const artwork = listing ? listingArtwork(listing) : 'type';
   return (
     <section
@@ -564,7 +577,7 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                     {kindLabel(listing.kind)}
                   </span>
                   <span className="listing-status" data-active={listing.active}>
-                    {listing.active ? '已上架' : '已下架'}
+                    {example ? '示例 · 不可预约' : listing.active ? '已上架' : '已下架'}
                   </span>
                 </div>
                 <h3>{listing.title}</h3>
@@ -584,6 +597,22 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                   </h4>
                   <p className="listing-description">{listing.description}</p>
                 </div>
+                {example && (
+                  <div className="listings-actions">
+                    <Link
+                      className="creative-action is-primary"
+                      to={
+                        '/publish?' +
+                        new URLSearchParams({ kind: listing.kind, category: listing.category })
+                      }
+                    >
+                      <span className="creative-action-label">发布同类帖子</span>
+                      <span className="creative-action-icon" aria-hidden="true">
+                        ↗
+                      </span>
+                    </Link>
+                  </div>
+                )}
                 {own && !editing && (
                   <div className="listings-actions">
                     <button
@@ -687,7 +716,8 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                 帖子已下架，其他同学无法新建预约；已有预约不受影响。
               </CreativeFeedback>
             )}
-            {!own &&
+            {!example &&
+              !own &&
               listing.active &&
               (activeUserId ? (
                 <ListingBooking kind={listing.kind}>{bookingRequest}</ListingBooking>
@@ -704,34 +734,36 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                 这是你的帖子，不能预约自己的帖子。
               </p>
             )}
-            <section className="listing-reviews creative-listing-reviews" aria-label="帖子评价">
-              <header className="creative-listing-reviews-heading">
-                <h3>同学评价</h3>
-              </header>
-              {!reviews ? (
-                <CreativeFeedback kind="loading">正在加载评价…</CreativeFeedback>
-              ) : !reviews.ok ? (
-                <CreativeFeedback
-                  kind="error"
-                  onRetry={() => setReviewAttempt((value) => value + 1)}
-                >
-                  {reviews.error.message}
-                </CreativeFeedback>
-              ) : !reviews.data.length ? (
-                <CreativeFeedback kind="empty">暂时没有评价。</CreativeFeedback>
-              ) : (
-                <ul className="listing-review-list">
-                  {reviews.data.map((review) => (
-                    <li key={review.id}>
-                      <strong>
-                        {nickname(review.authorId)} · {review.rating} / 5 分
-                      </strong>
-                      <p className="listing-description">{review.comment}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            {!example && (
+              <section className="listing-reviews creative-listing-reviews" aria-label="帖子评价">
+                <header className="creative-listing-reviews-heading">
+                  <h3>同学评价</h3>
+                </header>
+                {!reviews ? (
+                  <CreativeFeedback kind="loading">正在加载评价…</CreativeFeedback>
+                ) : !reviews.ok ? (
+                  <CreativeFeedback
+                    kind="error"
+                    onRetry={() => setReviewAttempt((value) => value + 1)}
+                  >
+                    {reviews.error.message}
+                  </CreativeFeedback>
+                ) : !reviews.data.length ? (
+                  <CreativeFeedback kind="empty">暂时没有评价。</CreativeFeedback>
+                ) : (
+                  <ul className="listing-review-list">
+                    {reviews.data.map((review) => (
+                      <li key={review.id}>
+                        <strong>
+                          {nickname(review.authorId)} · {review.rating} / 5 分
+                        </strong>
+                        <p className="listing-description">{review.comment}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
           </>
         )
       )}

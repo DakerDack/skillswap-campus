@@ -1,4 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
+import { EXAMPLE_OWNER } from '../src/shared/contracts';
 import { businessRoutes } from '../src/shared/mocks/business';
 import type { MockStore } from '../src/shared/mocks/store';
 import { fail, type Session } from './auth';
@@ -41,6 +42,11 @@ export async function business(db: D1Database, request: Request, user: Session) 
       )
     )
       return fail('此帖子已下架。', 403);
+  }
+  if (kind === 'listings' && request.method === 'GET') {
+    store.listings.sort(
+      (a, b) => Number(a.ownerId === EXAMPLE_OWNER) - Number(b.ownerId === EXAMPLE_OWNER),
+    );
   }
   const response = await route.resolve(request, user?.name ?? '', { id: path.split('/')[3] });
   if (!response.ok || request.method === 'GET' || !user) return response;

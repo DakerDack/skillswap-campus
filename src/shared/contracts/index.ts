@@ -8,6 +8,9 @@ export interface User {
   nickname: string;
 }
 
+// 含空格，账号注册规则不允许用户占用此标识。
+export const EXAMPLE_OWNER = 'SkillSwap 示例';
+
 export interface Listing {
   id: string;
   ownerId: UserId;
