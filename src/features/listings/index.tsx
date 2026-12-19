@@ -687,9 +687,18 @@ function ListingDetail({ id, bookingRequest }: { id: string; bookingRequest: Rea
                 帖子已下架，其他同学无法新建预约；已有预约不受影响。
               </CreativeFeedback>
             )}
-            {!own && listing.active && (
-              <ListingBooking kind={listing.kind}>{bookingRequest}</ListingBooking>
-            )}
+            {!own &&
+              listing.active &&
+              (activeUserId ? (
+                <ListingBooking kind={listing.kind}>{bookingRequest}</ListingBooking>
+              ) : (
+                <Link
+                  className="creative-action is-primary"
+                  to={'/login?next=' + encodeURIComponent(location.pathname)}
+                >
+                  登录后预约 ↗
+                </Link>
+              ))}
             {own && (
               <p className="listings-lead creative-listing-owner-note">
                 这是你的帖子，不能预约自己的帖子。

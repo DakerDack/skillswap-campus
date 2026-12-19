@@ -10,3 +10,6 @@ package-lock.json
 docs/reference/
 design-handoff/
 artifacts/creative-edition/
+.wrangler/
+dist-accounts/
+artifacts/defense/

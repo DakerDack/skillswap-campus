@@ -1,3 +1,4 @@
+import { accounts, sessionChanged } from '../accounts';
 import { API_ERROR_CODES, type ApiResult, type SkillSwapApi, type UserId } from '../contracts';
 
 let pageRequests: AbortController | undefined;
@@ -36,9 +37,15 @@ export function createApi(getActorId: () => UserId): SkillSwapApi {
       const response = await fetch(`${origin}/api${path}`, {
         method,
         signal: pageRequests?.signal,
-        headers: { 'X-Demo-User': getActorId(), 'Content-Type': 'application/json' },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        headers: {
+          ...(accounts
+            ? { 'X-Account': encodeURIComponent(getActorId()) || '-' }
+            : { 'X-Demo-User': getActorId() }),
+          'Content-Type': 'application/json',
+        },
+        body: accounts && method !== 'GET' ? JSON.stringify(body ?? {}) : JSON.stringify(body),
       });
+      if (accounts && response.status === 401) window.dispatchEvent(new Event(sessionChanged));
       const result: unknown = await response.json();
       if (!isEnvelope(result) || result.ok !== response.ok) throw new Error('Invalid API response');
       return result as ApiResult<T>;

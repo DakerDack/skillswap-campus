@@ -1,5 +1,7 @@
 # SkillSwap Campus
 
+**账号版（独立构建）** 运行 `npm run dev:accounts` 后打开 http://127.0.0.1:8793/register 。账号、帖子、预约和评价保存在本地 D1。课程演示继续使用 `npm run dev` 与 MSW。见[账号模式与发布配置](docs/ACCOUNTS.md)。
+
 校园技能互助与预约履约平台 · Web 编程课程期末大作业 · 题目Ⅰ · 三人小组。
 
 **在线演示：[SkillSwap Campus · Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)。** 用户已确认该站点为正式部署，后续部署由用户本人负责。
