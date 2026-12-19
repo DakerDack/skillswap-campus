@@ -1,6 +1,6 @@
 import { useId, useState, type ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
-import type { Listing } from '../../contracts';
+import { EXAMPLE_OWNER, type Listing } from '../../contracts';
 import { DEMO_USERS } from '../../mocks/seed';
 import { PosterImage } from './PosterImage';
 import { listingArtwork } from './artwork';
@@ -43,7 +43,9 @@ export function FlipSkill({
         <span>
           {String(index).padStart(2, '0')} / {listing.category}
         </span>
-        <span>{listing.active ? '已上架' : '已下架'}</span>
+        <span>
+          {listing.ownerId === EXAMPLE_OWNER ? '示例帖' : listing.active ? '已上架' : '已下架'}
+        </span>
       </div>
       <div className="creative-flip-card">
         <h3 className="creative-flip-accessible-title">{listing.title}</h3>

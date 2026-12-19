@@ -1,4 +1,5 @@
 import {
+  EXAMPLE_OWNER,
   BOOKING_DURATION_MINUTES,
   type ApiErrorCode,
   type Booking,
@@ -196,6 +197,8 @@ export function businessRoutes(store: MockStore) {
     const listing = store.listings.find((item) => item.id === listingId);
     if (!listing) return failure('NOT_FOUND', '帖子不存在。');
     if (!listing.active) return failure('INVALID_STATE', '下架帖子不能新建预约。');
+    if (listing.ownerId === EXAMPLE_OWNER)
+      return failure('INVALID_STATE', '示例帖仅供参考，请选择同学发布的帖子预约。');
     if (listing.ownerId === actorId) return failure('FORBIDDEN', '不能申请自己的帖子。');
     if (
       store.bookings.some(

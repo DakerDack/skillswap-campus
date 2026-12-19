@@ -9,7 +9,7 @@
 - 新增页面 `/login`、`/register`、`/recover`、`/change`。首页、探索和上架详情公开。个人中心、发布、预约、改密需要登录，登录后仅回到站内允许的页面。
 - 账号模式的公开 UserId 是规范化用户名，不含邮箱或密钥。未登录时客户端身份为空串。服务端只认会话 Cookie，忽略 X-Demo-User。业务请求与账号写入携带 X-Account（用户名经 encodeURIComponent，游客为 `-`）检测跨标签页身份错位。失效返回 401，客户端重新获取会话。业务接口保持原有 ApiResult。
 - 账号端点位于 `/api/auth`。GET session 返回 `{ name: string | null }`。POST login、register 接收 name 和 password，recover 另传 proof（恢复码），change 传 proof（原密码）和 password（新密码）。成功返回 name，注册、改密和恢复还返回只显示一次的 recovery。POST logout 清除当前会话，返回空身份。错误使用原有失败信封，限流状态为 429。
-- 真实账号数据库不导入演示数据。预约仅参与双方可读，未登录用户不能写业务数据。下架帖子评价只允许作者及相关预约参与者读取。服务端校验与 D1 存储见[运行说明](docs/ACCOUNTS.md)。
+- 账号版通过 `migrations/0002_examples.sql` 增量导入 60 条示例帖（原 20 条及新增 40 条），不迁移虚构用户、预约或评价。保留含空格的 `SkillSwap 示例` 作为不可注册的展示标识。真实帖优先，示例只读，预约返回 INVALID_STATE。详情的同类发布入口只预选类型和分类。预约仅参与双方可读，未登录用户不能写业务数据。下架帖子评价只允许作者及相关预约参与者读取。服务端校验与 D1 存储见[运行说明](docs/ACCOUNTS.md)。
 
 ## 范围与角色
 

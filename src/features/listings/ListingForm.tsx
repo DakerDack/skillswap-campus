@@ -8,11 +8,13 @@ import { DescriptionTemplate } from './DescriptionTemplate';
 
 export function ListingForm({
   initial,
+  preset,
   onSubmit,
   onSaved,
   onCancel,
 }: {
   initial?: Listing;
+  preset?: Pick<CreateListingInput, 'kind' | 'category'>;
   onSubmit: (input: CreateListingInput) => Promise<ApiResult<Listing>>;
   onSaved: (listing: Listing) => void;
   onCancel?: () => void;
@@ -26,7 +28,7 @@ export function ListingForm({
           category: initial.category,
           description: initial.description,
         }
-      : { kind: 'offer', title: '', category: '', description: '' },
+      : { kind: 'offer', title: '', category: '', description: '', ...preset },
   );
   const [errors, setErrors] = useState<ListingErrors>({});
   const [error, setError] = useState('');
