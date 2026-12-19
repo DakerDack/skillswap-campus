@@ -2,6 +2,15 @@
 
 **状态：公共契约已确定，A/B/C 已集成并上线。** 核查时 main 为 `e1d9a3c`，正式站点为 [Cloudflare Pages](https://skillswap-campus-d8x.pages.dev)，版本与各轮实际验证见 [12 月 8 日记录](docs/PRODUCTION_ACCEPTANCE_2026-12-08.md)。部署由用户本人负责，C 维护测试/CI 与线上验证，工程收尾见 [当前任务](docs/INTEGRATION_READINESS.md)。本轮仅同步状态入口；产品范围以 V1.1 为准，实体、API、状态、权限及下文公共规则均不变。变更签名时同步本文件、类型、Mock 和受影响测试，无需签字审批。
 
+## 账号模式扩展
+
+下文的 MSW、演示身份头和刷新重置只适用于课程模式。账号构建保留已有业务签名、请求字段和状态规则，新增以下约定。
+
+- 新增页面 `/login`、`/register`、`/recover`、`/change`。首页、探索和上架详情公开。个人中心、发布、预约、改密需要登录，登录后仅回到站内允许的页面。
+- 账号模式的公开 UserId 是规范化用户名，不含邮箱或密钥。未登录时客户端身份为空串。服务端只认会话 Cookie，忽略 X-Demo-User。业务请求与账号写入携带 X-Account（用户名经 encodeURIComponent，游客为 `-`）检测跨标签页身份错位。失效返回 401，客户端重新获取会话。业务接口保持原有 ApiResult。
+- 账号端点位于 `/api/auth`。GET session 返回 `{ name: string | null }`。POST login、register 接收 name 和 password，recover 另传 proof（恢复码），change 传 proof（原密码）和 password（新密码）。成功返回 name，注册、改密和恢复还返回只显示一次的 recovery。POST logout 清除当前会话，返回空身份。错误使用原有失败信封，限流状态为 429。
+- 真实账号数据库不导入演示数据。预约仅参与双方可读，未登录用户不能写业务数据。下架帖子评价只允许作者及相关预约参与者读取。服务端校验与 D1 存储见[运行说明](docs/ACCOUNTS.md)。
+
 ## 范围与角色
 
 - 仅 User、Listing（offer/need）、Booking、Review；无真实支付、聊天、仲裁、推荐算法或强制双向交换。

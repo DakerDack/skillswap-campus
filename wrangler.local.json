@@ -1,0 +1,8 @@
+{
+  "name": "skillswap-local",
+  "compatibility_date": "2025-08-01",
+  "pages_build_output_dir": "dist-accounts",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "skillswap-local", "database_id": "skillswap-local" }
+  ]
+}

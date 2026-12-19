@@ -6,6 +6,9 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'artifacts/creative-edition/defense-build-*/**',
+      'dist-accounts/**',
+      '.wrangler/**',
       'coverage/**',
       'playwright-report/**',
       'test-results/**',

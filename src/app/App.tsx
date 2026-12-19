@@ -1,5 +1,16 @@
+import { Account, AccountLinks, AccountControls } from './Account';
+import { accounts } from '../shared/accounts';
 import { Component, lazy, Suspense, type ReactNode } from 'react';
-import { Link, NavLink, Route, Routes, matchPath, useLocation, useParams } from 'react-router-dom';
+import {
+  Navigate,
+  Link,
+  NavLink,
+  Route,
+  Routes,
+  matchPath,
+  useLocation,
+  useParams,
+} from 'react-router-dom';
 import { CreativeFeedback } from '../shared/ui/creative/CreativeFeedback';
 import { DEMO_USERS } from '../shared/mocks/seed';
 import { useSession } from '../shared/session';
@@ -39,7 +50,9 @@ class RouteBoundary extends Component<{ children: ReactNode }> {
     if (!this.state.failed) return this.props.children;
     return (
       <CreativeFeedback kind="error">
-        当前页面无法显示。可以先访问其他页面，刷新会恢复初始演示数据。
+        {accounts
+          ? '当前页面无法显示，请刷新重试。'
+          : '当前页面无法显示。可以先访问其他页面，刷新会恢复初始演示数据。'}
         <button
           className="creative-action is-secondary"
           type="button"
@@ -79,9 +92,13 @@ const nav = [
 
 export function App() {
   const { activeUserId, setActiveUserId } = useSession();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const next = '?next=' + encodeURIComponent(pathname + search);
+  const guard = (page: ReactNode) =>
+    accounts && !activeUserId ? <Navigate replace to={'/login' + next} /> : page;
   const bookingPage = ['/bookings', '/bookings/:id'].some((path) => matchPath(path, pathname));
   const creative =
+    accounts ||
     bookingPage ||
     ['/', '/explore', '/publish', '/listings/:id', '/profile'].some((path) =>
       matchPath(path, pathname),
@@ -119,32 +136,44 @@ export function App() {
             </NavLink>
           ))}
         </nav>
-        <label className="user-switch">
-          <span>演示身份</span>
-          <select
-            aria-label="演示身份"
-            value={activeUserId}
-            onChange={(e) => setActiveUserId(e.target.value)}
-          >
-            {DEMO_USERS.map((user) => (
-              <option key={user.id} value={user.id}>
-                {user.nickname}
-              </option>
-            ))}
-          </select>
-        </label>
+        {accounts ? (
+          <AccountLinks />
+        ) : (
+          <label className="user-switch">
+            <span>演示身份</span>
+            <select
+              aria-label="演示身份"
+              value={activeUserId}
+              onChange={(e) => setActiveUserId(e.target.value)}
+            >
+              {DEMO_USERS.map((user) => (
+                <option key={user.id} value={user.id}>
+                  {user.nickname}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </header>
       <main className={bookingPage ? 'main creative-workflow-main' : 'main'}>
         <RouteBoundary key={pathname}>
           <Suspense fallback={<CreativeFeedback kind="loading">正在加载页面…</CreativeFeedback>}>
             <Routes>
+              {accounts &&
+                (['login', 'change', 'register', 'recover'] as const).map((mode) => (
+                  <Route
+                    key={mode}
+                    path={'/' + mode}
+                    element={<Account mode={mode} key={mode} />}
+                  />
+                ))}
               <Route path="/" element={<CreativeHome />} />
               <Route path="/explore" element={<ExplorePage />} />
-              <Route path="/publish" element={<PublishPage />} />
+              <Route path="/publish" element={guard(<PublishPage />)} />
               <Route path="/listings/:id" element={<ListingRoute />} />
-              <Route path="/bookings" element={<BookingViews />} />
-              <Route path="/bookings/:id" element={<BookingRoute />} />
-              <Route path="/profile" element={<Profile />} />
+              <Route path="/bookings" element={guard(<BookingViews />)} />
+              <Route path="/bookings/:id" element={guard(<BookingRoute />)} />
+              <Route path="/profile" element={guard(<Profile />)} />
               <Route
                 path="*"
                 element={
@@ -179,7 +208,7 @@ export function App() {
             </nav>
             <div className="creative-footer-colophon">
               <span>CAMPUS CREATIVE EDITION</span>
-              <span>同一标签页内演示 · 刷新后恢复初始数据</span>
+              {!accounts && <span>同一标签页内演示 · 刷新后恢复初始数据</span>}
             </div>
           </>
         ) : (
@@ -227,6 +256,7 @@ function Profile() {
           //
         </span>
       </header>
+      {accounts && <AccountControls />}
       <MyListingsPanel />
       <BookingHistoryPanel />
     </div>

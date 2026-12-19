@@ -29,15 +29,24 @@ export function CategoryInput({
   const generatedId = useId();
   const id = props.id ?? generatedId;
   const [editingCustom, setEditingCustom] = useState(false);
+  const focusAtSelection = useRef<Element | null>(null);
   const customInput = useRef<HTMLInputElement>(null);
   const custom =
     editingCustom || Boolean(value && !LISTING_CATEGORIES.some((category) => category === value));
   useEffect(() => {
     if (!editingCustom) return;
     // 等原生菜单关闭并归还焦点后，再进入自定义输入。
-    const frame = requestAnimationFrame(() => customInput.current?.focus());
+    const frame = requestAnimationFrame(() => {
+      // 用户已移到下一栏时，不能把焦点抢回分类框。
+      if (
+        document.activeElement === focusAtSelection.current ||
+        document.activeElement === document.getElementById(id) ||
+        document.activeElement === document.body
+      )
+        customInput.current?.focus();
+    });
     return () => cancelAnimationFrame(frame);
-  }, [editingCustom]);
+  }, [editingCustom, id]);
   return (
     <div className="creative-category-control">
       <select
@@ -51,6 +60,7 @@ export function CategoryInput({
         aria-describedby={props['aria-describedby']}
         onChange={(event) => {
           const next = event.target.value;
+          focusAtSelection.current = document.activeElement;
           setEditingCustom(next === '__custom__');
           onChange(next === '__custom__' ? '' : next);
         }}

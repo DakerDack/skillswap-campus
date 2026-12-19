@@ -13,3 +13,6 @@ artifacts/creative-edition/
 *.local
 .vscode/*
 !.vscode/extensions.json
+.wrangler/
+.dev.vars*
+dist-accounts/
